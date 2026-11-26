@@ -1,8 +1,10 @@
 # 把 C-72自助馆 单文件版压到 GitHub Pages 吃得下的体积。
 # 用法：python 压缩上线.py C-72自助馆_v3.16.html index.html
 #
-# 做法：页面里所有 base64 图片按「实际显示尺寸的 2 倍」重采样，
-# 转成 WebP q86；原图另有备份在 原图_20261110/，源版本文件不覆盖。
+# 做法：页面里所有 base64 图片按显示尺寸的 1.6–2 倍重采样，
+# 转成 WebP q80；原图另有备份在 原图_20261110/，源版本文件不覆盖。
+# v1.2 的 135 款新游让图片量上涨，这组参数把线上包稳在 33MB 左右，
+# 避开 GitHub Pages「Deploy to GitHub Pages」的 10 分钟部署超时。
 
 import re, base64, io, os, sys
 from PIL import Image
@@ -19,12 +21,12 @@ pat = re.compile(r"data:image/([a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)")
 def target_width(w, h):
     # 方形图＝图标，页面最大显示 86px
     if abs(w - h) <= 2 and w <= 400:
-        return 200
+        return 170
     # 竖版海报：弹窗侧栏最大 380px 宽
     if h > w:
-        return 700
+        return 600
     # 横版海报 / banner
-    return 880
+    return 760
 
 
 stats = {"conv": 0, "kept": 0, "before": 0, "after": 0}
@@ -51,7 +53,7 @@ def process(mime, b64):
     if im.mode != "RGB":
         im = im.convert("RGB")
     buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=86, method=6)
+    im.save(buf, "WEBP", quality=80, method=6)
     out = buf.getvalue()
     if len(out) >= len(data):
         stats["kept"] += 1
