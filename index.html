@@ -5078,7 +5078,7 @@ const rawData = [
         { name: "它色：第零类接触", dev: "Infigo Games", cat: "独立", status: "未上线", date: "", tags: ["悬疑","超自然"], intro: "预见到自己的死之后，一种未知的颜色给了你十天寿命和「侵入心智」的能力。", link: "https://store.steampowered.com/app/4683290/%E5%AE%83%E8%89%B2%E7%AC%AC%E9%9B%B6%E7%B1%BB%E6%8E%A5%E8%A7%A6/" },
         { name: "今夜为您特调", lgbt: "lgbt", dev: "隐者灯工作室", cat: "独立", status: "未上线", date: "", dateText: "测试已结束，现在玩不到", tags: ["乙女","JRPG","多结局"], intro: "在 Serenpt 和九位攻略对象周旋的多结局 JRPG，你是教母选中的继承人之一。", link: "https://store.steampowered.com/app/3983620/%E4%BB%8A%E5%A4%9C%E4%B8%BA%E6%82%A8%E7%89%B9%E8%B0%83/" },
         { name: "长乐夜前夕", lgbt: "les", dev: "山雨不知制作组", cat: "独立", status: "未上线", date: "", dateText: "暂无 Demo 与测试", tags: ["古风","剧情"], intro: "古风百合 AVG：一场突如其来的政治联姻把五位女子的命运串在一起，玩家以沈晞的视角在关键节点选心之所向。", link: "https://store.steampowered.com/app/4338420/%E9%95%BF%E4%B9%90%E5%A4%9C%E5%89%8D%E5%A4%95/" },
-        { name: "雨蛙天", dev: "汉谟拉比炒面", cat: "独立", status: "未上线", date: "", dateText: "2027 年 8 月 · 试玩需报名", tags: ["荒诞","冒险"], intro: "一场突如其来的雨把所有淋到的人变成青蛙，从此老师和同学全长得一样——荒诞校园冒险。", link: "https://store.steampowered.com/app/5070880/%E9%9B%A8%E8%9B%99%E5%A4%A9/" },
+        { name: "雨蛙天", dev: "汉谟拉比炒面", cat: "独立", status: "未上线", date: "", demo: true, dateText: "Demo 已上线 · 正式版 2027 年 8 月", tags: ["视觉小说","荒诞","校园","多结局"], intro: "一场突如其来的雨把所有淋到的人变成青蛙，从此老师和同学全长得一样——剧情向多线路荒诞校园视觉小说。", link: "https://store.steampowered.com/app/5070880/%E9%9B%A8%E8%9B%99%E5%A4%A9/", platform: "PC（Steam / Windows · macOS）", note: "免费 Demo 2026-11-26 上线 Steam；Demo 文本量 3 万字、约 1–2 小时；正式版 2027 年夏推出" },
         { name: "崩坏3", dev: "米哈游", cat: "二游", status: "已上线", date: "2016-10-14", tags: ["动作","横版","老牌"], intro: "横版动作手游的元老，崩坏系列第三作：御三家换装甲上阵，连招、闪避、QTE 一路打过去。", link: "https://bh3.mihoyo.com/main", platform: "PC / 移动（2019 桌面版已上线）", note: "2016 年开服，快满十年了，官方一直没停更。" },
         { name: "明日方舟：终末地", dev: "鹰角网络", cat: "二游", status: "已上线", date: "2026-01-22", tags: ["开放世界","策略","建造"], intro: "从塔防走向 3D 开放世界：带队在荒原上建据点、挖矿、打怪，基建与战斗各占一半。", link: "https://endfield.hypergryph.com/#home", platform: "PC / 移动（2026-01-22 全球公测）" },
         { name: "女神异闻录：夜幕魅影", dev: "完美世界", cat: "二游", status: "已上线", date: "2024-04-12", tags: ["回合制","剧情","都市"], intro: "P5 的国服手游续作：白天上学打工、晚上潜入宫殿偷心，回合制战斗配都市日常。", link: "https://p5x.wanmei.com/main.html", platform: "PC / 移动（2024-04-12 公测）" },
@@ -5882,7 +5882,7 @@ const rawData = [
             : '';
         const statusCls = isDead ? 'dead' : isUpcoming ? 'upcoming' : 'online';
         const statusText = statusLabel(game);
-        const hoverText = isDead ? '看看停运说明' : isUpcoming ? '官网预约' : '打包带走';
+        const hoverText = isDead ? '看看停运说明' : isUpcoming ? (isDemo ? '去试玩 Demo' : '官网预约') : '打包带走';
         const hoverHost = isDead ? '停运原因 · 平台' : isUpcoming ? '新窗口打开官网' : '直达官网 / Steam 商品页';
 
         card.innerHTML = `
