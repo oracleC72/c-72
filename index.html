@@ -1,7 +1,25 @@
 <!DOCTYPE html>
 <!--
   ===========================================================================
-  C-72 自助馆 · v4.02（2026-11-28）· 站内日志补 v1.2.2（加载速度），配合线上拆图
+  C-72 自助馆 · v4.04（2026-11-28）· 修手机端亮色模式「先去试玩」看不清 + 弹窗按钮排布
+  基线：v4.03 · 对外版本 v1.2.3（v1.2.2 升小版本）
+  1. 亮色（day / 护眼 eye）主题下弹窗里那颗「先去试玩」原来是半透明白底配米白字，
+     卡片本身是米色 #faf3e7，等于白字写在白纸上，几乎看不见。
+     改成米绿底 #eaf7ef + 墨绿字 #0b6b45 + 1.5px 绿描边，暗色主题两套不受影响；
+  2. 同一个原因，亮色主题下「下载教程」吊签是半透明深块配米色字，
+     在米色卡片上糊成一块影，改成浅牛皮纸底 #f3e6d1 + 棕字 #7a4a1c，悬停仍转橙色；
+  3. 手机（≤760px）弹窗底部原来三颗按钮宽度各走各的:试玩字少就窄、官网字多就宽，
+     还各占一行堆着，看着散。改成「试玩 / 官网」等宽并排一行、
+     教程吊签收成一条细虚线按钮挂在下边，三颗按钮不再错位；
+  4. 电脑端（>760px）按钮仍钉在卡片右上角，版式一律不动。
+  5. 站内「更新日志」新增 v1.2.3 一条，正文照 资料\更新日志.md 原样搬：
+     「修复移动端亮色主题下试玩按钮看不清、弹窗按钮排列错位的问题。」
+     改动只加一段 <style id="v404-mobile-cta"> 与这条日志，其余结构、脚本、数据未动。
+  ===========================================================================
+ -->
+<!--
+  ===========================================================================
+  C-72 自助馆 · v4.03（2026-11-28）· 卡片小票去掉落款「c-72 games」，底部空白收掉
   基线：v4.01 · 对外版本 v1.2.2
   1. 站内「更新日志」新增 v1.2.2，正文照 资料\更新日志.md 原样搬（用户给的原文，一条）；
   2. 代码与 v4.01 一致：卡片封面懒加载、小眼睛全站计数，这版只动日志。
@@ -1638,7 +1656,7 @@
 
         /* --- 打饭小票 --- */
         .receipt {
-            background: #f8f1e2; color: #38302a; margin-top: 12px; padding: 16px;
+            background: #f8f1e2; color: #38302a; margin-top: 12px; padding: 16px 16px 12px;
             border-radius: 2px; font-family: "Courier New", Courier, monospace; position: relative;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
             -webkit-mask-image: linear-gradient(135deg, transparent 4px, black 0) top left, linear-gradient(-135deg, transparent 4px, black 0) top right, linear-gradient(45deg, transparent 4px, black 0) bottom left, linear-gradient(-45deg, transparent 4px, black 0) bottom right;
@@ -4089,6 +4107,77 @@ body.eye .modal-side.plate-light.plate-light::after {
     .gs-d { font-size: .78rem; line-height: 1.76; }
 }
 </style>
+<style id="v404-mobile-cta">
+/* ===== v4.04 · 手机端亮色「先去试玩」看得清 + 弹窗按钮等宽排布 ===== */
+
+/* 亮色主题：试玩按钮改成墨绿描边款，米色卡片上看得清 */
+body.day .modal-main .modal-cta .modal-link.trial,
+body.eye .modal-main .modal-cta .modal-link.trial {
+    background: #eaf7ef;
+    color: #0b6b45;
+    box-shadow: inset 0 0 0 1.5px rgba(21,128,86,.8), 0 4px 12px rgba(70,50,28,.10);
+}
+body.day .modal-main .modal-cta .modal-link.trial:hover,
+body.eye .modal-main .modal-cta .modal-link.trial:hover {
+    background: #d9efdf;
+    color: #074f33;
+    box-shadow: inset 0 0 0 1.5px #15803d;
+}
+
+/* 亮色主题：教程吊签换成浅牛皮纸，别在米色卡片上留一块黑影 */
+body.day .modal-main .cta-tab,
+body.eye .modal-main .cta-tab {
+    background: #f3e6d1;
+    border-color: #c2a17b;
+    color: #7a4a1c;
+}
+body.day .modal-main .cta-tab:hover,
+body.eye .modal-main .cta-tab:hover {
+    background: #ea580c;
+    border-color: #ea580c;
+    color: #fff;
+}
+
+/* 手机：试玩 / 官网 等宽并排一行，教程收成一条细按钮挂下面 */
+@media (max-width: 760px) {
+    body .modal-main .modal-cta {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        max-width: none;
+        align-items: stretch;
+        justify-content: center;
+    }
+    body .modal-main .modal-cta .modal-link,
+    body .modal-main .modal-cta .modal-dead {
+        flex: 1 1 calc(50% - 4px);
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        justify-content: center;
+        text-align: center;
+        padding: 11px 8px;
+        font-size: .92rem;
+        white-space: nowrap;
+        letter-spacing: .02em;
+    }
+    body .modal-main .modal-cta .cta-tab {
+        position: static;
+        flex: 1 1 100%;
+        order: 3;
+        margin-top: 0;
+        padding: 8px 12px;
+        justify-content: center;
+        border: 1px dashed #c2a17b;
+        border-radius: 999px;
+        font-size: .72rem;
+        letter-spacing: .06em;
+    }
+}
+</style>
 </head>
 <body>
 <div id="gx-aura" aria-hidden="true"></div>
@@ -4656,6 +4745,15 @@ body.eye .modal-side.plate-light.plate-light::after {
             </div>
 
                     <div class="notice-panel" id="panel-log" hidden>
+                                <div class="log-block" id="log-v123">
+                                    <div class="log-head">
+                                        <span class="log-ver">v1.2.3</span>
+                                        <span class="log-date">2026-11-28</span>
+                                    </div>
+                                    <ul class="log-list">
+                                        <li>修复移动端亮色主题下试玩按钮看不清、弹窗按钮排列错位的问题。</li>
+                                    </ul>
+                                </div>
                                 <div class="log-block" id="log-v122">
                     <div class="log-head">
                         <span class="log-ver">v1.2.2</span>
@@ -6248,8 +6346,6 @@ const rawData = [
                 </div>
                 ${rows}
 
-                <div class="receipt-divider"></div>
-                <div class="receipt-foot">c-72 games</div>
             </div>
         `;
 
