@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <!--
   ===========================================================================
-  C-72 自助馆 · v4.01（2026-11-28）· 卡片封面改懒加载，给线上拆图做准备
-  基线：v4.00 · 对外版本 v1.2.1（这次是发布方式的改动，不写进站内日志）
+  C-72 自助馆 · v4.02（2026-11-28）· 站内日志补 v1.2.2（加载速度），配合线上拆图
+  基线：v4.01 · 对外版本 v1.2.2
+  1. 站内「更新日志」新增 v1.2.2，正文照 资料\更新日志.md 原样搬（用户给的原文，一条）；
+  2. 代码与 v4.01 一致：卡片封面懒加载、小眼睛全站计数，这版只动日志。
   1. 卡片封面 <img> 加 loading="lazy" decoding="async"：不滚到的卡片先不下图。
      窗口框是 1:1 固定比例、封面居中按 66% 收，所以懒加载不会引起版面跳动；
   2. 站内日志、计数逻辑、界面一律没动，这版只为配合线上"图片拆成独立文件"。
@@ -4654,6 +4656,15 @@ body.eye .modal-side.plate-light.plate-light::after {
             </div>
 
                     <div class="notice-panel" id="panel-log" hidden>
+                                <div class="log-block" id="log-v122">
+                    <div class="log-head">
+                        <span class="log-ver">v1.2.2</span>
+                        <span class="log-date">2026-11-28</span>
+                    </div>
+                    <ul class="log-list">
+                        <li>优化网页加载速度体验：图片改为按需加载，手机端几乎秒开。</li>
+                    </ul>
+                                </div>
 
                                 <div class="log-block" id="log-v121">
                     <div class="log-head">
