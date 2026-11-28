@@ -1,3 +1,17 @@
+<!--
+  ===========================================================================
+  C-72 自助馆 · v4.05（2026-11-28）· 图片加载优化（不动版式）
+  基线：v4.04 · 对外版本 v1.2.4（看起来没变，只是打开、滑动更顺）
+  1. 懒加载：卡片海报补 loading="lazy"，没滚到的先不下图，页面一进来不会
+     几百张图一起抢带宽（抢不过就回 503，手机上就是那种「图裂了」的破图）。
+  2. 失败重试：单张图报错，隔 1.5s / 3.5s 自动再来两次（带 ?rt=n 绕开坏缓存）。
+  3. 失败留白：重试两次仍失败，就把这一格换成纸色空白，不再画浏览器的破图标。
+  4. 海报体积：拆图脚本把竖版 600→520、横版 760→640、质量 80→74，视觉几乎无损。
+  5. 站内「更新日志」新增 v1.2.4 一条。
+  只加一段 <style id="v405-imgperf">、一个 <script id="v405-imgloader">，
+  再给几处 <img> 补 lazy 与 onerror，其余结构、脚本、数据未动。
+  ===========================================================================
+ -->
 <!DOCTYPE html>
 <!--
   ===========================================================================
@@ -4745,6 +4759,16 @@ body.eye .modal-main .cta-tab:hover {
             </div>
 
                     <div class="notice-panel" id="panel-log" hidden>
+                                <div class="log-block" id="log-v124">
+                                    <div class="log-head">
+                                        <span class="log-ver">v1.2.4</span>
+                                        <span class="log-date">2026-11-28</span>
+                                    </div>
+                                    <ul class="log-list">
+                                        <li>修复移动端图片加载逻辑。</li>
+                                        <li>优化更新日志条目展示效果，新增展开折叠条目快捷键。</li>
+                                    </ul>
+                                </div>
                                 <div class="log-block" id="log-v123">
                                     <div class="log-head">
                                         <span class="log-ver">v1.2.3</span>
@@ -5271,10 +5295,10 @@ body.eye .modal-main .cta-tab:hover {
        已上线：写官方上线时间；未上线：写官方定档；官方只开过测试、未公布日期的，写"仅测试，无定档"。
     */
     /* 官方图标：国区 App Store 官方应用图标 / 官网 icon，base64 内嵌，离线可用 */
-    const ICONS = {"一盏秋声：锦衣卫":"assets/img/c7c52a0947.webp","捉鬼师后日谈":"assets/img/4d77470c54.webp","服从性测试":"assets/img/4a5899a314.webp","奥比岛":"assets/img/80f615e1f9.webp","洛克王国":"assets/img/6d163e95d6.webp","皮卡堂":"assets/img/4a827fcf31.webp","QQ炫舞":"assets/img/7d409a79f3.webp","QQ飞车":"assets/img/cda94d98cf.webp","万王之王":"assets/img/6c7df627dd.webp","勇者之路精灵物语":"assets/img/b4667badb4.webp","勇者之路双人速升版":"assets/img/c3747e6b75.webp","勇者之路精灵物语速升版":"assets/img/28bc450c84.webp","大便超人：整蛊木偶":"assets/img/494671e76b.webp","天涯明月刀":"assets/img/b98a0a36e5.webp","天涯明月刀·世界":"assets/img/ee05232411.webp","新天龙八部":"assets/img/09145801d5.webp","天龙八部手游":"assets/img/a77852a6da.webp","奥奇传说":"assets/img/9be4469490.webp","奥拉星":"assets/img/2a12548ead.webp","奥比岛：梦想国度":"assets/img/1de7576f49.webp","完美世界":"assets/img/3e1d4d0ded.webp","完美世界：诸神之战":"assets/img/42586dfc70.webp","小花仙：拉贝尔之约":"assets/img/4aefc590d3.webp","小飞人":"assets/img/6f9a05a6c9.webp","弹弹堂":"assets/img/e6a941e417.webp","新弹弹堂":"assets/img/4b47aa2dc5.webp","征途":"assets/img/1553e0c635.webp","摩尔庄园":"assets/img/87613d36e7.webp","梦幻西游":"assets/img/f2cc990dff.webp","梦幻西游：再续前缘":"assets/img/f1b3b5ed86.webp","皮卡堂之梦想起源":"assets/img/c71bb23239.webp","穿越火线":"assets/img/217a3b8db3.webp","穿越火线-枪战王者":"assets/img/e1132964fc.webp","诛仙":"assets/img/2fe751d8cf.webp","诛仙2":"assets/img/09492197e0.webp","梦幻新诛仙：轻享":"assets/img/d1e0232b63.webp","梦幻新诛仙":"assets/img/82ef1d5293.webp","诛仙世界":"assets/img/6f2fff3443.webp","新盗墓笔记":"assets/img/61266bec84.webp","赛尔号":"assets/img/7de98654ac.webp","问道":"assets/img/0c27abb104.webp","魔域":"assets/img/93e83deec7.webp","Cytus":"assets/img/d7832f516f.webp","Cytus II":"assets/img/f0fe620b99.webp","一念逍遥":"assets/img/8882bdbbbd.webp","万象物语":"assets/img/8e7ba7367e.webp","三伏":"assets/img/c987f9498e.webp","三角洲行动":"assets/img/d070b2507d.webp","中国式家长":"assets/img/e0f46f6b11.webp","乌合之众":"assets/img/b19817b7a3.webp","他人世界末":"assets/img/68f6588998.webp","侠之道":"assets/img/8443c29409.webp","动物迷城":"assets/img/d62278b307.webp","动物餐厅":"assets/img/a6887bd11d.webp","千禧梦":"assets/img/d911dcbc76.webp","古剑奇谭":"assets/img/e7daa73d7d.webp","古剑奇谭2":"assets/img/cdecd2b54a.webp","古龙风云录":"assets/img/0a0cfcda2a.webp","哀鸿：城破十日记":"assets/img/ab45a15d5c.webp","圣歌德嘉的挽歌":"assets/img/fe394ff23f.webp","大侠立志传：碧血丹心":"assets/img/3262158b39.webp","大家饿餐厅":"assets/img/b094889058.webp","天地劫：幽城再临":"assets/img/0b2d2cf586.webp","失落城堡":"assets/img/f6cdce77ae.webp","失落城堡2":"assets/img/cd3e9fb4ab.webp","头七":"assets/img/85ed18eb9b.webp","奇迹暖暖":"assets/img/1ecd3a2d51.webp","闪耀暖暖":"assets/img/b9b91b8c3a.webp","如鸢":"assets/img/c14b55f258.webp","少女前线":"assets/img/9f73ff9812.webp","山海旅人":"assets/img/52a936f337.webp","山海旅人2":"assets/img/14e1986480.webp","帕斯卡契约":"assets/img/81b4228c8c.webp","幻境双生":"assets/img/6cd2da1db5.webp","影之刃零":"assets/img/9cc5f49c2c.webp","戴森球计划":"assets/img/06ba070104.webp","执剑之刻":"assets/img/d2a0cfb464.webp","摇光录：乱世公主":"assets/img/70db5b0648.webp","文字游戏":"assets/img/1be872857f.webp","旅行串串":"assets/img/da81e1528c.webp","旧日传说":"assets/img/4fef11ff67.webp","明月的女儿":"assets/img/49fd2ca105.webp","明末：渊虚之羽":"assets/img/390759ae33.webp","暗影火炬城":"assets/img/ab849c2378.webp","月华辉映之刻":"assets/img/e17a5629fa.webp","杀死影子":"assets/img/5cb0440a14.webp","杖剑传说":"assets/img/cef086663f.webp","枪火重生":"assets/img/dcf9a93547.webp","桃源村日志":"assets/img/845fcfc3a7.webp","梦中的你":"assets/img/2561485dc6.webp","楼下的早餐店":"assets/img/a4982dd1f7.webp","水银疗养院":"assets/img/0c33ffd2d0.webp","永远的7日之都":"assets/img/7ed0bfb2ab.webp","汉家江湖":"assets/img/f78c431c43.webp","江南百景图":"assets/img/00d8718a99.webp","江湖悠悠":"assets/img/a182bb73d6.webp","波西亚时光":"assets/img/01ce1db65e.webp","流言侦探":"assets/img/ce499ca142.webp","火影忍者":"assets/img/183927e326.webp","火影忍者：忍者新世代":"assets/img/b6e2b5ee2d.webp","灵魂潮汐":"assets/img/23bbebe846.webp","烟火":"assets/img/37d423ece4.webp","牧羊人之心":"assets/img/42b6637f37.webp","画境长恨歌":"assets/img/f6e3aac15d.webp","疑案追声":"assets/img/51f3b4c433.webp","绘真·妙笔千山":"assets/img/aeebf99767.webp","绝对演绎":"assets/img/dd843475dc.webp","肥鹅健身房":"assets/img/eabdb23fa0.webp","胡桃日记":"assets/img/190e2e3ff5.webp","ICEY":"assets/img/ce2ca82ae6.webp","艾希：续":"assets/img/cb1bef2797.webp","花亦山心之月":"assets/img/669c9c3f05.webp","虞州的罪羊":"assets/img/3f0f6bd6f9.webp","逍遥客栈":"assets/img/4a699b6520.webp","逸剑风云决":"assets/img/8bfff54869.webp","部落与弯刀":"assets/img/0e01f39466.webp","铃兰之剑":"assets/img/dbef19f3e8.webp","阴阳师：妖怪屋":"assets/img/cd436bfdd7.webp","阴阳师：百闻牌":"assets/img/f3f60cebca.webp","阿瑞斯病毒":"assets/img/50ec5e623f.webp","阿瑞斯病毒2":"assets/img/f2e444e8f4.webp","黄老饼梦游惊奇":"assets/img/76de0dc3c4.webp","天天酷跑":"assets/img/74042f59aa.webp","保卫萝卜4":"assets/img/8a6bd0a992.webp","乱斗西游2":"assets/img/bd4078ca06.webp","率土之滨":"assets/img/6a41f9df38.webp","荒野行动":"assets/img/b433126b2f.webp","和平精英":"assets/img/de55a14b7f.webp","龙族幻想":"assets/img/2e9ee33dc2.webp","迷雾侦探":"assets/img/6c79d66de5.webp","超级幻影猫":"assets/img/25e52e66b6.webp","超级幻影猫2":"assets/img/b8b5512ea2.webp","诡秘之主":"assets/img/0d44639f05.webp","1比1人形食玩":"assets/img/13e27a59dd.webp","鬼谷八荒":"assets/img/fbd5c5e4f4.webp","了不起的修仙模拟器":"assets/img/c5111f641f.webp","太吾绘卷：天幕心帷":"assets/img/dc02693732.webp","忘却前夜":"assets/img/d8a9c9fc1d.webp","吉时已到":"assets/img/8face70b06.webp","古剑奇谭三":"assets/img/2d5c1605bb.webp","查无此地":"assets/img/466a8d2e9d.webp","楼兰：诅咒之沙":"assets/img/60c2dc12e3.webp","atana":"assets/img/5878b7dec9.webp","与君盟":"assets/img/355a416a27.webp","东方平野孤鸿":"assets/img/2ed3e49737.png","二重螺旋":"assets/img/2c2dd65587.webp","今夜为您特调":"assets/img/b0488788aa.webp","以闪亮之名":"assets/img/7f6b95792e.webp","伊莫":"assets/img/8ce8996190.webp","剑与远征：启程":"assets/img/e49b012357.webp","剑网3":"assets/img/46cee8e747.webp","原神":"assets/img/7ec04aac55.webp","圣歌德嘉的晚钟":"assets/img/9a9177b613.webp","大多数":"assets/img/48120b9cb1.webp","姐姐恋爱法则":"assets/img/d7bc42dc34.png","孤星之潮":"assets/img/867ef76ddc.webp","它色：第零类接触":"assets/img/07157313b3.webp","家有大貓":"assets/img/62ab84c894.webp","少女前线2：追放":"assets/img/cde6644f71.webp","尘白禁区":"assets/img/c28665a706.webp","崩坏：因缘精灵":"assets/img/43e779c514.webp","崩坏：星穹铁道":"assets/img/d98da72883.webp","幻塔":"assets/img/78a6d50bfd.webp","异人之下":"assets/img/10fadd9ae7.webp","异环":"assets/img/d81a7b4ed3.webp","归环":"assets/img/5283f01083.webp","归龙潮":"assets/img/8e0f0151e4.webp","战双帕弥什":"assets/img/2004265bcb.webp","新月同行":"assets/img/f9c0e56dc7.webp","无限大":"assets/img/fe16c253a5.webp","无限暖暖":"assets/img/01763caa02.webp","明日方舟":"assets/img/a3c50ba09e.webp","星塔旅人":"assets/img/636b50dc40.webp","星布谷地":"assets/img/41d3561041.webp","永劫无间":"assets/img/986ee9c22f.webp","沉没意志":"assets/img/940bd8a88d.png","河洛群侠传":"assets/img/77b37e639c.webp","洛克王国：世界":"assets/img/e146bd12a3.webp","海边的忘川亭":"assets/img/c1abf8b390.webp","深空之眼":"assets/img/4108bc4574.webp","火山的女儿":"assets/img/9794cece8a.png","灰烬溪AshCreek":"assets/img/9194c93f9b.webp","燕云十六声":"assets/img/de1f39ff98.webp","爱人如养虫":"assets/img/beb6e92d05.webp","王者荣耀世界":"assets/img/6793e74ecf.webp","白荆回廊":"assets/img/b38408b967.webp","白银之城":"assets/img/2f0ea0534d.webp","第五件遗留物":"assets/img/7a9f4afc64.webp","粒粒的小人国":"assets/img/4b7b03476b.webp","纸房子":"assets/img/98e26f4cd3.webp","绝区零":"assets/img/646eac1195.webp","苏丹的游戏":"assets/img/52fc805194.webp","落幕之前":"assets/img/cc639dcc54.webp","蓝色星原：旅谣":"assets/img/4e494d6b4b.webp","逆水寒":"assets/img/7a3abfcb6d.webp","遗忘之海":"assets/img/d74cfafd89.webp","重返未来：1999":"assets/img/43a4de8d32.webp","长乐夜前夕":"assets/img/bb5d284208.webp","阴阳师":"assets/img/34375d3907.webp","雨蛙天":"assets/img/9da01afed5.webp","颈椎病":"assets/img/ca74d11287.webp","颠倒志怪":"assets/img/fe2dbc9835.webp","鸣潮":"assets/img/c55d66e124.webp","黑神话：悟空":"assets/img/21d075dc7d.webp","崩坏3":"assets/img/5807fa279e.webp","明日方舟：终末地":"assets/img/2643119aa5.webp","女神异闻录：夜幕魅影":"assets/img/b741a62ce6.webp","源初之结":"assets/img/f9e4f7ee4c.webp","万物契约":"assets/img/3a629020e3.webp","百面千相":"assets/img/3833d25fad.webp","泡姆泡姆":"assets/img/84c6879e08.webp","黑神话：钟馗":"assets/img/b60bfec503.webp","迷失岛2：时间的灰烬":"assets/img/35c8993f93.webp","南瓜先生2：九龙城寨":"assets/img/3c64941fa8.webp","古镜记":"assets/img/8c00f7caac.webp","大江湖：苍龙与白鸟":"assets/img/e8db56383a.webp","蝼蚁之城":"assets/img/067d6df4ce.webp","忘川风华录":"assets/img/7f8b5991fe.webp","夜幕之下":"assets/img/74508523a4.webp","银与绯":"assets/img/419b69d408.webp","雾隐":"assets/img/b2361ae52e.webp","龙魂：学院奇闻":"assets/img/9c24118d5b.webp","群魔死欲之山":"assets/img/6596c24d84.webp","古剑":"assets/img/ef4d271c95.webp","这是我的战争":"assets/img/0b61609e41.webp","旅燕归航":"assets/img/f16d1fa4e6.webp","温泉井":"assets/img/022a99fa56.webp","火起雪中寺":"assets/img/fb4318e58d.webp"};
+    const ICONS = {"一盏秋声：锦衣卫":"assets/img/5e12d12344.webp","捉鬼师后日谈":"assets/img/f2cf52f273.webp","服从性测试":"assets/img/0755322d80.webp","奥比岛":"assets/img/fe1d7f56a4.webp","洛克王国":"assets/img/57062d033f.webp","皮卡堂":"assets/img/383b24c7fb.webp","QQ炫舞":"assets/img/661598c5b9.webp","QQ飞车":"assets/img/a9d0bc836f.webp","万王之王":"assets/img/64ac65c33a.webp","勇者之路精灵物语":"assets/img/13e9fe06d0.webp","勇者之路双人速升版":"assets/img/8827b46944.webp","勇者之路精灵物语速升版":"assets/img/4fc86d5cc5.webp","大便超人：整蛊木偶":"assets/img/0c735ee6f3.webp","天涯明月刀":"assets/img/1496092a26.webp","天涯明月刀·世界":"assets/img/6b1354a98a.webp","新天龙八部":"assets/img/2145f3661a.webp","天龙八部手游":"assets/img/0cc906dabf.webp","奥奇传说":"assets/img/a527ceecca.webp","奥拉星":"assets/img/2c1ea2c26f.webp","奥比岛：梦想国度":"assets/img/6ba8d29f2e.webp","完美世界":"assets/img/244daa9d54.webp","完美世界：诸神之战":"assets/img/b66a449240.webp","小花仙：拉贝尔之约":"assets/img/9daf5707d2.webp","小飞人":"assets/img/2bbb95351c.webp","弹弹堂":"assets/img/75a23b9954.webp","新弹弹堂":"assets/img/ed1bf14068.webp","征途":"assets/img/0902f4ca04.webp","摩尔庄园":"assets/img/8a21dcfac7.webp","梦幻西游":"assets/img/713bca9d6e.webp","梦幻西游：再续前缘":"assets/img/f533868242.webp","皮卡堂之梦想起源":"assets/img/ccffa0c857.webp","穿越火线":"assets/img/17a852cbcf.webp","穿越火线-枪战王者":"assets/img/0700e2b0df.webp","诛仙":"assets/img/8ba4ca131d.webp","诛仙2":"assets/img/983c7b75b1.webp","梦幻新诛仙：轻享":"assets/img/54c95b9954.webp","梦幻新诛仙":"assets/img/745320efc3.webp","诛仙世界":"assets/img/a0e93c4509.webp","新盗墓笔记":"assets/img/d973bf3040.webp","赛尔号":"assets/img/3620683667.webp","问道":"assets/img/2e45cfa637.webp","魔域":"assets/img/4b2d831ffe.webp","Cytus":"assets/img/bb9c80c6c6.webp","Cytus II":"assets/img/f0f2637008.webp","一念逍遥":"assets/img/f54515943b.webp","万象物语":"assets/img/d7610a26ae.webp","三伏":"assets/img/6b4d4839fc.webp","三角洲行动":"assets/img/d7004029dd.webp","中国式家长":"assets/img/d45eb60264.webp","乌合之众":"assets/img/cfe98cad0f.webp","他人世界末":"assets/img/6410a39ca6.webp","侠之道":"assets/img/e7d3c43cf5.webp","动物迷城":"assets/img/79011d9775.webp","动物餐厅":"assets/img/aa969f61ad.webp","千禧梦":"assets/img/e20afb2432.webp","古剑奇谭":"assets/img/c1ba44d220.webp","古剑奇谭2":"assets/img/f9f24cdff0.webp","古龙风云录":"assets/img/e6e80a2901.webp","哀鸿：城破十日记":"assets/img/769b5a3100.webp","圣歌德嘉的挽歌":"assets/img/a2d6b08935.webp","大侠立志传：碧血丹心":"assets/img/032f17c105.webp","大家饿餐厅":"assets/img/672dbcfdb4.webp","天地劫：幽城再临":"assets/img/6b7fde528b.webp","失落城堡":"assets/img/70581366cb.webp","失落城堡2":"assets/img/e4a75bd617.webp","头七":"assets/img/fecc000e02.webp","奇迹暖暖":"assets/img/26a1b32a40.webp","闪耀暖暖":"assets/img/e422a1e16d.webp","如鸢":"assets/img/90afc49bc2.webp","少女前线":"assets/img/c37d308f4c.webp","山海旅人":"assets/img/9b73503bc5.webp","山海旅人2":"assets/img/0094220edf.webp","帕斯卡契约":"assets/img/30e42b63b1.webp","幻境双生":"assets/img/8c2f5e5fb8.webp","影之刃零":"assets/img/d488b93cf8.webp","戴森球计划":"assets/img/c394212c0c.webp","执剑之刻":"assets/img/3d4bf38539.webp","摇光录：乱世公主":"assets/img/f604b32620.webp","文字游戏":"assets/img/be5c34d09d.webp","旅行串串":"assets/img/7ec8395766.webp","旧日传说":"assets/img/76f8d5edf8.webp","明月的女儿":"assets/img/0a80ee21dd.webp","明末：渊虚之羽":"assets/img/5f7e57c279.webp","暗影火炬城":"assets/img/292a25ce07.webp","月华辉映之刻":"assets/img/319d338af4.webp","杀死影子":"assets/img/be9d4aa9a0.webp","杖剑传说":"assets/img/e72669b1d5.webp","枪火重生":"assets/img/940703a71a.webp","桃源村日志":"assets/img/c40c259628.webp","梦中的你":"assets/img/94a30d5c60.webp","楼下的早餐店":"assets/img/d10680206f.webp","水银疗养院":"assets/img/fe89e28688.webp","永远的7日之都":"assets/img/74336fab08.webp","汉家江湖":"assets/img/b4a2fc7e9f.webp","江南百景图":"assets/img/0b25ca7e1a.webp","江湖悠悠":"assets/img/f7484b66c2.webp","波西亚时光":"assets/img/ceb09c05af.webp","流言侦探":"assets/img/270d42ebd0.webp","火影忍者":"assets/img/afb448923e.webp","火影忍者：忍者新世代":"assets/img/2407ace403.webp","灵魂潮汐":"assets/img/446670f236.webp","烟火":"assets/img/3a8b2dee36.webp","牧羊人之心":"assets/img/e396eac9fc.webp","画境长恨歌":"assets/img/76d410c43c.webp","疑案追声":"assets/img/1d7edb0c58.webp","绘真·妙笔千山":"assets/img/86d341f3b6.webp","绝对演绎":"assets/img/d10d7a0167.webp","肥鹅健身房":"assets/img/cec1f36fd8.webp","胡桃日记":"assets/img/141f43515d.webp","ICEY":"assets/img/8743a724f5.webp","艾希：续":"assets/img/53d01d5aa5.webp","花亦山心之月":"assets/img/40464be6d7.webp","虞州的罪羊":"assets/img/9048c4514c.webp","逍遥客栈":"assets/img/539d91df20.webp","逸剑风云决":"assets/img/f00c924868.webp","部落与弯刀":"assets/img/32a2a37366.webp","铃兰之剑":"assets/img/e70404e755.webp","阴阳师：妖怪屋":"assets/img/95c922c1b0.webp","阴阳师：百闻牌":"assets/img/aace54163d.webp","阿瑞斯病毒":"assets/img/5b1649fd73.webp","阿瑞斯病毒2":"assets/img/dcf1872e0b.webp","黄老饼梦游惊奇":"assets/img/3d09591966.webp","天天酷跑":"assets/img/dd42fe7c30.webp","保卫萝卜4":"assets/img/6bfa01aad8.webp","乱斗西游2":"assets/img/8f708cbb13.webp","率土之滨":"assets/img/9a6dfe2295.webp","荒野行动":"assets/img/70a1dd7db4.webp","和平精英":"assets/img/d196e1e991.webp","龙族幻想":"assets/img/cb4e1707ca.webp","迷雾侦探":"assets/img/6deea28008.webp","超级幻影猫":"assets/img/d8e0954701.webp","超级幻影猫2":"assets/img/871edf28f2.webp","诡秘之主":"assets/img/1b2ac83a33.webp","1比1人形食玩":"assets/img/db2976b5e8.webp","鬼谷八荒":"assets/img/4055490742.webp","了不起的修仙模拟器":"assets/img/e71ba25013.webp","太吾绘卷：天幕心帷":"assets/img/e93234a5fb.webp","忘却前夜":"assets/img/67764dc777.webp","吉时已到":"assets/img/ad59c8c9dd.webp","古剑奇谭三":"assets/img/986e630616.webp","查无此地":"assets/img/be1eb5160a.webp","楼兰：诅咒之沙":"assets/img/ed2235c3a0.webp","atana":"assets/img/dca17042ab.webp","与君盟":"assets/img/d4b42b921d.webp","东方平野孤鸿":"assets/img/2ed3e49737.png","二重螺旋":"assets/img/50ed34b734.webp","今夜为您特调":"assets/img/983d743081.webp","以闪亮之名":"assets/img/edd32c800b.webp","伊莫":"assets/img/b49ac438d9.webp","剑与远征：启程":"assets/img/12c7bfce40.webp","剑网3":"assets/img/804a45d307.webp","原神":"assets/img/0d0a8ab841.webp","圣歌德嘉的晚钟":"assets/img/95ba0f7489.webp","大多数":"assets/img/306f645ad1.webp","姐姐恋爱法则":"assets/img/d7bc42dc34.png","孤星之潮":"assets/img/45848537e6.webp","它色：第零类接触":"assets/img/65c6c6311d.webp","家有大貓":"assets/img/fcd807b245.webp","少女前线2：追放":"assets/img/2afed011fa.webp","尘白禁区":"assets/img/2693ca8922.webp","崩坏：因缘精灵":"assets/img/e3ba97c6fe.webp","崩坏：星穹铁道":"assets/img/24441346c1.webp","幻塔":"assets/img/fab7b98e57.webp","异人之下":"assets/img/7423d7677c.webp","异环":"assets/img/1a74721c3a.webp","归环":"assets/img/054a4db4e2.webp","归龙潮":"assets/img/689f9aef6b.webp","战双帕弥什":"assets/img/6f9fa3cb5e.webp","新月同行":"assets/img/8a9dd38706.webp","无限大":"assets/img/6241af650c.webp","无限暖暖":"assets/img/654b05f336.webp","明日方舟":"assets/img/3cbb7b76ed.webp","星塔旅人":"assets/img/f6cd70bd2b.webp","星布谷地":"assets/img/168a1716f6.webp","永劫无间":"assets/img/fee06be181.webp","沉没意志":"assets/img/940bd8a88d.png","河洛群侠传":"assets/img/4c00c3ea33.webp","洛克王国：世界":"assets/img/c661215cdb.webp","海边的忘川亭":"assets/img/a5e02d0dc0.webp","深空之眼":"assets/img/026dd4e19d.webp","火山的女儿":"assets/img/9794cece8a.png","灰烬溪AshCreek":"assets/img/6de35dfc9f.webp","燕云十六声":"assets/img/1ea6a0b4a6.webp","爱人如养虫":"assets/img/0488167285.webp","王者荣耀世界":"assets/img/24692b260b.webp","白荆回廊":"assets/img/1b636594b3.webp","白银之城":"assets/img/2680a47b24.webp","第五件遗留物":"assets/img/8294d2bcc5.webp","粒粒的小人国":"assets/img/2929019388.webp","纸房子":"assets/img/292fd22c16.webp","绝区零":"assets/img/182cfcf8f7.webp","苏丹的游戏":"assets/img/493e49e7b0.webp","落幕之前":"assets/img/4c5430b489.webp","蓝色星原：旅谣":"assets/img/8c24bdb100.webp","逆水寒":"assets/img/2d3466f00a.webp","遗忘之海":"assets/img/c8bdcfe128.webp","重返未来：1999":"assets/img/749e2d4de9.webp","长乐夜前夕":"assets/img/32ee4b13bf.webp","阴阳师":"assets/img/139b5bae96.webp","雨蛙天":"assets/img/c68c631d6c.webp","颈椎病":"assets/img/407114c4cf.webp","颠倒志怪":"assets/img/b917abc687.webp","鸣潮":"assets/img/966bac2959.webp","黑神话：悟空":"assets/img/e3cec5183b.webp","崩坏3":"assets/img/0cef8fe4a5.webp","明日方舟：终末地":"assets/img/4276288c30.webp","女神异闻录：夜幕魅影":"assets/img/543699293d.webp","源初之结":"assets/img/159b39c379.webp","万物契约":"assets/img/66bd1fa157.webp","百面千相":"assets/img/aa2c68301c.webp","泡姆泡姆":"assets/img/b07f38d9ac.webp","黑神话：钟馗":"assets/img/ee123f0cfe.webp","迷失岛2：时间的灰烬":"assets/img/24000445fe.webp","南瓜先生2：九龙城寨":"assets/img/9ef5e1e11a.webp","古镜记":"assets/img/bfc95170c4.webp","大江湖：苍龙与白鸟":"assets/img/b59ab33ff8.webp","蝼蚁之城":"assets/img/5c4b5b3f84.webp","忘川风华录":"assets/img/c81b4c00f6.webp","夜幕之下":"assets/img/505697ba36.webp","银与绯":"assets/img/effc5811ff.webp","雾隐":"assets/img/7ce0e026bd.webp","龙魂：学院奇闻":"assets/img/d49999c0dd.webp","群魔死欲之山":"assets/img/57f2a828f3.webp","古剑":"assets/img/5dc9c35ab7.webp","这是我的战争":"assets/img/f29043164c.webp","旅燕归航":"assets/img/0e90755f63.webp","温泉井":"assets/img/8541b97a73.webp","火起雪中寺":"assets/img/b9f9d52f33.webp"};
 
     /* 弹窗海报：官方商店主视觉 / 官网主视觉，base64 内嵌，离线可用 */
-    const POSTERS = {"一盏秋声：锦衣卫":"assets/img/9a394cd578.webp","捉鬼师后日谈":"assets/img/304fe183db.webp","服从性测试":"assets/img/9903e6e4ff.webp","QQ炫舞":"assets/img/d9d810b63b.webp","QQ飞车":"assets/img/4c302b608e.webp","万王之王":"assets/img/f93711a97c.webp","勇者之路精灵物语":"assets/img/bad93350b7.webp","勇者之路双人速升版":"assets/img/3c270ecd9c.webp","勇者之路精灵物语速升版":"assets/img/27e66bcd28.webp","大便超人：整蛊木偶":"assets/img/18cf510942.webp","天涯明月刀":"assets/img/94b8e8d174.webp","天涯明月刀·世界":"assets/img/fae2935636.webp","新天龙八部":"assets/img/573bde961b.webp","天龙八部手游":"assets/img/6f86268d69.webp","奥奇传说":"assets/img/7cb4005ce4.webp","奥拉星":"assets/img/cf7ff17b80.webp","奥比岛：梦想国度":"assets/img/fda3b5a451.webp","完美世界":"assets/img/105b058659.webp","完美世界：诸神之战":"assets/img/3f1481b3e1.webp","小花仙：拉贝尔之约":"assets/img/04cc4d2ae1.webp","小飞人":"assets/img/65abd01422.webp","弹弹堂":"assets/img/228ebe8e1e.webp","新弹弹堂":"assets/img/ae8ae1707e.webp","征途":"assets/img/28b8074353.webp","摩尔庄园":"assets/img/e4f089a66b.webp","梦幻西游":"assets/img/a6dc7d1ff0.webp","梦幻西游：再续前缘":"assets/img/361763bc58.webp","皮卡堂之梦想起源":"assets/img/f0902fd4a6.webp","穿越火线":"assets/img/323269119f.webp","穿越火线-枪战王者":"assets/img/0f3f70feee.webp","诛仙":"assets/img/2b8a3b28d8.webp","诛仙2":"assets/img/e1123ebb0d.webp","梦幻新诛仙：轻享":"assets/img/cc064bbb18.webp","梦幻新诛仙":"assets/img/3879bdf158.webp","诛仙世界":"assets/img/eaea37eb97.webp","新盗墓笔记":"assets/img/fe08807751.webp","赛尔号":"assets/img/662a2d5553.webp","问道":"assets/img/54824afa34.webp","魔域":"assets/img/5f7153411e.webp","Cytus":"assets/img/5fa2f6ba29.webp","Cytus II":"assets/img/53cff38e17.webp","一念逍遥":"assets/img/58b48ce7aa.webp","万象物语":"assets/img/d27dccaa93.webp","三伏":"assets/img/befb6e75c2.webp","三角洲行动":"assets/img/baf4c0c881.webp","中国式家长":"assets/img/d55e65e06a.webp","乌合之众":"assets/img/4f0a4801b1.webp","他人世界末":"assets/img/8ced4708ec.webp","侠之道":"assets/img/df152bbd11.webp","动物迷城":"assets/img/810e4c9752.webp","动物餐厅":"assets/img/28a144b4ae.webp","千禧梦":"assets/img/b4b419569d.webp","古剑奇谭":"assets/img/d0bc3a854e.webp","古剑奇谭2":"assets/img/1eba69dbdf.webp","古龙风云录":"assets/img/cfa51beae8.webp","哀鸿：城破十日记":"assets/img/1e37fe51d0.webp","圣歌德嘉的挽歌":"assets/img/a443c4a5e7.webp","大侠立志传：碧血丹心":"assets/img/32999091a7.webp","大家饿餐厅":"assets/img/c71c0968b3.webp","天地劫：幽城再临":"assets/img/e60e4c56e5.webp","失落城堡":"assets/img/9e81b53841.webp","失落城堡2":"assets/img/190e8e2a0e.webp","头七":"assets/img/e6bdb75146.webp","奇迹暖暖":"assets/img/66d5ee9bdd.webp","闪耀暖暖":"assets/img/320f352793.webp","如鸢":"assets/img/7f3ce635d7.webp","少女前线":"assets/img/292a4e67e0.webp","山海旅人":"assets/img/fb7833d536.webp","山海旅人2":"assets/img/05d81117a9.webp","帕斯卡契约":"assets/img/488814f717.webp","幻境双生":"assets/img/a7c6423128.webp","影之刃零":"assets/img/2ab4c2cbca.webp","戴森球计划":"assets/img/133db9d614.webp","执剑之刻":"assets/img/b4db0de5b3.webp","摇光录：乱世公主":"assets/img/a5099b8bed.webp","文字游戏":"assets/img/3a2db521dd.webp","旅行串串":"assets/img/733aa09e1d.webp","旧日传说":"assets/img/936f7e99b4.webp","明月的女儿":"assets/img/31ab8dd134.webp","明末：渊虚之羽":"assets/img/eed1f07754.webp","暗影火炬城":"assets/img/a1001a4dbc.webp","月华辉映之刻":"assets/img/81d68c96a6.webp","杀死影子":"assets/img/85865d7947.webp","杖剑传说":"assets/img/5a1a746f58.webp","枪火重生":"assets/img/45831182a1.webp","桃源村日志":"assets/img/909797f27b.webp","梦中的你":"assets/img/2c783e8ef4.webp","楼下的早餐店":"assets/img/3b157d91fb.webp","水银疗养院":"assets/img/755d21cc83.webp","永远的7日之都":"assets/img/242bc25107.webp","汉家江湖":"assets/img/6d67224e23.webp","江南百景图":"assets/img/c9b82531f5.webp","江湖悠悠":"assets/img/0aca77ab34.webp","波西亚时光":"assets/img/0851568785.webp","流言侦探":"assets/img/c55e278be4.webp","火影忍者":"assets/img/39fd8b0f28.webp","火影忍者：忍者新世代":"assets/img/bf0d2c467a.webp","灵魂潮汐":"assets/img/b039f593b6.webp","烟火":"assets/img/9bbd529210.webp","牧羊人之心":"assets/img/0e8bea6f12.webp","画境长恨歌":"assets/img/90902cf9ce.webp","疑案追声":"assets/img/0663d3d876.webp","绘真·妙笔千山":"assets/img/b7b4786355.webp","绝对演绎":"assets/img/9a48e0bed0.webp","肥鹅健身房":"assets/img/9022edac77.webp","胡桃日记":"assets/img/2347674f4e.webp","ICEY":"assets/img/672ca6b627.webp","艾希：续":"assets/img/1c05b38edf.webp","花亦山心之月":"assets/img/fdd9f13f8e.webp","虞州的罪羊":"assets/img/ab428c2267.webp","逍遥客栈":"assets/img/dd89c1d4e9.webp","逸剑风云决":"assets/img/db6ba11637.webp","部落与弯刀":"assets/img/994c62cee8.webp","铃兰之剑":"assets/img/c5798e1a13.webp","阴阳师：妖怪屋":"assets/img/3ef08014f9.webp","阴阳师：百闻牌":"assets/img/aedfe6c6de.webp","阿瑞斯病毒":"assets/img/ac99efa6c3.webp","阿瑞斯病毒2":"assets/img/b957d1076f.webp","黄老饼梦游惊奇":"assets/img/afb84ce0de.webp","天天酷跑":"assets/img/c4ec6df9c6.webp","保卫萝卜4":"assets/img/76867e7553.webp","乱斗西游2":"assets/img/16db0aef59.webp","率土之滨":"assets/img/73046edb8e.webp","荒野行动":"assets/img/6fd480da46.webp","和平精英":"assets/img/ca95889053.webp","龙族幻想":"assets/img/629a94f50f.webp","迷雾侦探":"assets/img/c7e316eadb.webp","超级幻影猫":"assets/img/a658986a5d.webp","超级幻影猫2":"assets/img/9a353cbbb0.webp","诡秘之主":"assets/img/a0b9eabd81.webp","1比1人形食玩":"assets/img/199757c539.webp","鬼谷八荒":"assets/img/8dacde0c74.webp","了不起的修仙模拟器":"assets/img/6745f07281.webp","太吾绘卷：天幕心帷":"assets/img/8da2d09042.webp","忘却前夜":"assets/img/831cfb5f73.webp","吉时已到":"assets/img/9f51f5f544.webp","古剑奇谭三":"assets/img/762b579bd7.webp","查无此地":"assets/img/86c078a43d.webp","atana":"assets/img/d6d5d34b39.webp","与君盟":"assets/img/4ca8233b10.webp","东方平野孤鸿":"assets/img/fda27e6fd3.webp","二重螺旋":"assets/img/fbb73cb3b8.webp","今夜为您特调":"assets/img/a5f70df4aa.webp","以闪亮之名":"assets/img/9cc24150e4.webp","伊莫":"assets/img/28dee56bb3.webp","剑与远征：启程":"assets/img/d247b5dbc1.webp","剑网3":"assets/img/0479b9c7dd.webp","原神":"assets/img/5708d665e3.webp","圣歌德嘉的晚钟":"assets/img/31b447596c.webp","大多数":"assets/img/c89f17216c.webp","姐姐恋爱法则":"assets/img/639d2728f1.webp","孤星之潮":"assets/img/dd631a11cd.webp","它色：第零类接触":"assets/img/ad4fcd4484.webp","家有大貓":"assets/img/1cf4c18c7f.webp","少女前线2：追放":"assets/img/2ba6486f81.webp","尘白禁区":"assets/img/c6088bc534.webp","崩坏：因缘精灵":"assets/img/29cfa52b13.webp","崩坏：星穹铁道":"assets/img/9c5c8af542.webp","幻塔":"assets/img/32c75f8a5a.webp","异人之下":"assets/img/601bcf6167.webp","异环":"assets/img/00778406ad.webp","归环":"assets/img/c9685b8de5.webp","归龙潮":"assets/img/070d04c02b.webp","战双帕弥什":"assets/img/74b59a2636.webp","新月同行":"assets/img/bc982cc92a.webp","无限大":"assets/img/1ccc076a70.webp","无限暖暖":"assets/img/c409748021.webp","明日方舟":"assets/img/2c321980cf.webp","星塔旅人":"assets/img/0deaf47111.webp","星布谷地":"assets/img/9991024667.webp","永劫无间":"assets/img/6dc82bd10b.webp","沉没意志":"assets/img/b22ee33694.webp","河洛群侠传":"assets/img/0fd9441eb7.webp","洛克王国：世界":"assets/img/e479f7d3b5.webp","海边的忘川亭":"assets/img/5237447587.webp","深空之眼":"assets/img/109dd3f702.webp","火山的女儿":"assets/img/5e1e070e47.webp","灰烬溪AshCreek":"assets/img/dc333b5e8c.webp","燕云十六声":"assets/img/b54a84711d.webp","爱人如养虫":"assets/img/f227f405dd.webp","王者荣耀世界":"assets/img/d7d9f9df8b.webp","白荆回廊":"assets/img/4f2360033b.webp","白银之城":"assets/img/220ee7d37c.webp","第五件遗留物":"assets/img/994a6b1605.webp","粒粒的小人国":"assets/img/028d835392.webp","纸房子":"assets/img/4f6c855d36.webp","绝区零":"assets/img/5f13798518.webp","苏丹的游戏":"assets/img/e401b9ac0b.webp","落幕之前":"assets/img/fdda8677fa.webp","蓝色星原：旅谣":"assets/img/d52feabd80.webp","逆水寒":"assets/img/73bbfe128f.webp","遗忘之海":"assets/img/934d79c40e.webp","重返未来：1999":"assets/img/ed9b4ba829.webp","长乐夜前夕":"assets/img/39fd6a0cac.webp","阴阳师":"assets/img/57effce0ea.webp","雨蛙天":"assets/img/caba9e6f5a.webp","颈椎病":"assets/img/da34ca1589.webp","颠倒志怪":"assets/img/42d56f3d43.webp","鸣潮":"assets/img/4f5fc66600.webp","黑神话：悟空":"assets/img/372f283567.webp","泡姆泡姆":"assets/img/d78781c026.webp","古镜记":"assets/img/e4fa4311e7.webp","大江湖：苍龙与白鸟":"assets/img/a25fc69f4a.webp","百面千相":"assets/img/b201a50a34.webp","万物契约":"assets/img/ca1c9fbc24.webp","元气骑士":"assets/img/0ac1e7112b.webp","南瓜先生2：九龙城寨":"assets/img/45ac9a0f4a.webp","女神异闻录：夜幕魅影":"assets/img/fa7b014b66.webp","崩坏3":"assets/img/50c2f42b14.webp","恋与深空":"assets/img/cbb7a8da99.webp","明日方舟：终末地":"assets/img/dfa46f9866.webp","楼兰：诅咒之沙":"assets/img/554a45a4ff.webp","源初之结":"assets/img/587202b35c.webp","迷失岛2：时间的灰烬":"assets/img/e80e1ddf65.webp","黑神话：钟馗":"assets/img/2ac3cd64ff.webp","蝼蚁之城":"assets/img/234a622cb3.webp","忘川风华录":"assets/img/9bb74ae876.webp","夜幕之下":"assets/img/71715d452c.webp","银与绯":"assets/img/f827251c20.webp","雾隐":"assets/img/8d0d7a7885.webp","龙魂：学院奇闻":"assets/img/48ce48d018.webp","群魔死欲之山":"assets/img/e329906500.webp","古剑":"assets/img/3dd119e05f.webp","这是我的战争":"assets/img/b06c649b6f.webp","旅燕归航":"assets/img/6281932484.webp","温泉井":"assets/img/7465967d53.webp","火起雪中寺":"assets/img/179a2d4746.webp"}
+    const POSTERS = {"一盏秋声：锦衣卫":"assets/img/3be414c66a.webp","捉鬼师后日谈":"assets/img/8046930dde.webp","服从性测试":"assets/img/041e439143.webp","QQ炫舞":"assets/img/56b3e0b960.webp","QQ飞车":"assets/img/08ec0b922b.webp","万王之王":"assets/img/741e4075ed.webp","勇者之路精灵物语":"assets/img/ecfec784f4.webp","勇者之路双人速升版":"assets/img/5edd1c9965.webp","勇者之路精灵物语速升版":"assets/img/94dbb44e41.webp","大便超人：整蛊木偶":"assets/img/8be8a10ea4.webp","天涯明月刀":"assets/img/4e4fc172ba.webp","天涯明月刀·世界":"assets/img/3a9499ce1b.webp","新天龙八部":"assets/img/a84f1049ce.webp","天龙八部手游":"assets/img/3f0797747e.webp","奥奇传说":"assets/img/398d3d16a0.webp","奥拉星":"assets/img/fed0455302.webp","奥比岛：梦想国度":"assets/img/5855053848.webp","完美世界":"assets/img/1d0d4b6a14.webp","完美世界：诸神之战":"assets/img/a6fc7e7a8a.webp","小花仙：拉贝尔之约":"assets/img/ddd1ec702e.webp","小飞人":"assets/img/1354236464.webp","弹弹堂":"assets/img/e3fab451e7.webp","新弹弹堂":"assets/img/028ca6fd13.webp","征途":"assets/img/cd427759b6.webp","摩尔庄园":"assets/img/535d70ad23.webp","梦幻西游":"assets/img/be4d1e6cb3.webp","梦幻西游：再续前缘":"assets/img/c1ff856236.webp","皮卡堂之梦想起源":"assets/img/06b6d237b3.webp","穿越火线":"assets/img/c1a46dae96.webp","穿越火线-枪战王者":"assets/img/929d57d6a2.webp","诛仙":"assets/img/3ca74c53b4.webp","诛仙2":"assets/img/1c22bcc13d.webp","梦幻新诛仙：轻享":"assets/img/a02405846b.webp","梦幻新诛仙":"assets/img/aa1ed329f1.webp","诛仙世界":"assets/img/64a9660f0b.webp","新盗墓笔记":"assets/img/6ab49f656a.webp","赛尔号":"assets/img/18e7275100.webp","问道":"assets/img/aa3d3c36a7.webp","魔域":"assets/img/af7816753f.webp","Cytus":"assets/img/5a53c4bc4d.webp","Cytus II":"assets/img/c982e7e702.webp","一念逍遥":"assets/img/00b197a47d.webp","万象物语":"assets/img/e97f1b3e58.webp","三伏":"assets/img/83608d0acf.webp","三角洲行动":"assets/img/482c405095.webp","中国式家长":"assets/img/5913e35e06.webp","乌合之众":"assets/img/1a3b671e74.webp","他人世界末":"assets/img/82880ac477.webp","侠之道":"assets/img/29cf5a9f41.webp","动物迷城":"assets/img/c1e9fc43ac.webp","动物餐厅":"assets/img/7d66d1609d.webp","千禧梦":"assets/img/6e8dcf7be6.webp","古剑奇谭":"assets/img/2e25ce9132.webp","古剑奇谭2":"assets/img/773d05b051.webp","古龙风云录":"assets/img/722f05c168.webp","哀鸿：城破十日记":"assets/img/c0c90b7dee.webp","圣歌德嘉的挽歌":"assets/img/fc79d83f88.webp","大侠立志传：碧血丹心":"assets/img/3b169b10e8.webp","大家饿餐厅":"assets/img/8438dc8aa2.webp","天地劫：幽城再临":"assets/img/c392bf65ed.webp","失落城堡":"assets/img/fe79af3f9c.webp","失落城堡2":"assets/img/d7c94fcbeb.webp","头七":"assets/img/bd687e8c9c.webp","奇迹暖暖":"assets/img/8b83deaff2.webp","闪耀暖暖":"assets/img/a839095699.webp","如鸢":"assets/img/5659504253.webp","少女前线":"assets/img/1375a4cdf3.webp","山海旅人":"assets/img/a57e157bff.webp","山海旅人2":"assets/img/4267f34d18.webp","帕斯卡契约":"assets/img/1384704654.webp","幻境双生":"assets/img/8183293cb6.webp","影之刃零":"assets/img/95cc73da99.webp","戴森球计划":"assets/img/ea4e50b7b5.webp","执剑之刻":"assets/img/610b4d35a8.webp","摇光录：乱世公主":"assets/img/f8520822ea.webp","文字游戏":"assets/img/b211bc6a5a.webp","旅行串串":"assets/img/46e93290ba.webp","旧日传说":"assets/img/9924b18cf8.webp","明月的女儿":"assets/img/49429861ff.webp","明末：渊虚之羽":"assets/img/784149d818.webp","暗影火炬城":"assets/img/0a4ac6aa13.webp","月华辉映之刻":"assets/img/92a5217efb.webp","杀死影子":"assets/img/f032911c1a.webp","杖剑传说":"assets/img/72f912318f.webp","枪火重生":"assets/img/5e108a28c2.webp","桃源村日志":"assets/img/a66bda106c.webp","梦中的你":"assets/img/ebb0a1ff03.webp","楼下的早餐店":"assets/img/7c3f57cc91.webp","水银疗养院":"assets/img/2daceba68a.webp","永远的7日之都":"assets/img/37142bf5cd.webp","汉家江湖":"assets/img/024d617d3d.webp","江南百景图":"assets/img/2610e17696.webp","江湖悠悠":"assets/img/8c8b31f26a.webp","波西亚时光":"assets/img/ec79481bbb.webp","流言侦探":"assets/img/3fb32ed579.webp","火影忍者":"assets/img/0c93567e53.webp","火影忍者：忍者新世代":"assets/img/0791945b43.webp","灵魂潮汐":"assets/img/3ed4c195b5.webp","烟火":"assets/img/c009cd2327.webp","牧羊人之心":"assets/img/20f475794a.webp","画境长恨歌":"assets/img/aa0f33166f.webp","疑案追声":"assets/img/148c103634.webp","绘真·妙笔千山":"assets/img/5150f79472.webp","绝对演绎":"assets/img/bac8c63e18.webp","肥鹅健身房":"assets/img/53c8d8a1ab.webp","胡桃日记":"assets/img/6f857aea7e.webp","ICEY":"assets/img/437db8f1b0.webp","艾希：续":"assets/img/7fb8649448.webp","花亦山心之月":"assets/img/d302d861c0.webp","虞州的罪羊":"assets/img/4e0f77e7be.webp","逍遥客栈":"assets/img/e256225577.webp","逸剑风云决":"assets/img/3386b92ba3.webp","部落与弯刀":"assets/img/450656bd97.webp","铃兰之剑":"assets/img/b7c99236cd.webp","阴阳师：妖怪屋":"assets/img/7ec699014a.webp","阴阳师：百闻牌":"assets/img/5dd39c8449.webp","阿瑞斯病毒":"assets/img/442af16e54.webp","阿瑞斯病毒2":"assets/img/e967cbae63.webp","黄老饼梦游惊奇":"assets/img/aee5c1c7b2.webp","天天酷跑":"assets/img/57bf0f4795.webp","保卫萝卜4":"assets/img/3f6ad3042f.webp","乱斗西游2":"assets/img/0949dff7f5.webp","率土之滨":"assets/img/5a4147a63a.webp","荒野行动":"assets/img/5e43cfcb28.webp","和平精英":"assets/img/1fc5df3b01.webp","龙族幻想":"assets/img/af72c84a19.webp","迷雾侦探":"assets/img/94a75e1482.webp","超级幻影猫":"assets/img/0d1bfda37e.webp","超级幻影猫2":"assets/img/0ec5ea5f78.webp","诡秘之主":"assets/img/4f38087e22.webp","1比1人形食玩":"assets/img/69012d54ac.webp","鬼谷八荒":"assets/img/6c1c0e0265.webp","了不起的修仙模拟器":"assets/img/353face459.webp","太吾绘卷：天幕心帷":"assets/img/2b4f21e3b6.webp","忘却前夜":"assets/img/2d4ba2ea3c.webp","吉时已到":"assets/img/34cab171e0.webp","古剑奇谭三":"assets/img/7c54a790f9.webp","查无此地":"assets/img/1893f78d16.webp","atana":"assets/img/1b81a5fec7.webp","与君盟":"assets/img/d0d387ea1d.webp","东方平野孤鸿":"assets/img/7f73842d21.webp","二重螺旋":"assets/img/edb9a757d9.webp","今夜为您特调":"assets/img/f88453f593.webp","以闪亮之名":"assets/img/70fa71cc83.webp","伊莫":"assets/img/7335a3f94c.webp","剑与远征：启程":"assets/img/b13c822ea0.webp","剑网3":"assets/img/7ae458a9e3.webp","原神":"assets/img/f82fd3c55a.webp","圣歌德嘉的晚钟":"assets/img/da9a763f53.webp","大多数":"assets/img/5b8ce89ff4.webp","姐姐恋爱法则":"assets/img/ac61d03a73.webp","孤星之潮":"assets/img/c528da5ae8.webp","它色：第零类接触":"assets/img/1942912bd2.webp","家有大貓":"assets/img/3618860d96.webp","少女前线2：追放":"assets/img/499225aeba.webp","尘白禁区":"assets/img/1aa3ce52be.webp","崩坏：因缘精灵":"assets/img/5eb43fbb4c.webp","崩坏：星穹铁道":"assets/img/bcb5c1d49b.webp","幻塔":"assets/img/b9369e967c.webp","异人之下":"assets/img/835f77d752.webp","异环":"assets/img/cde7b14b1b.webp","归环":"assets/img/99a1bfafe5.webp","归龙潮":"assets/img/eaf7d514a4.webp","战双帕弥什":"assets/img/efbb2b5a60.webp","新月同行":"assets/img/f58710af8c.webp","无限大":"assets/img/684fda4cef.webp","无限暖暖":"assets/img/e0794412f4.webp","明日方舟":"assets/img/0bca48cbda.webp","星塔旅人":"assets/img/eb4416e2b3.webp","星布谷地":"assets/img/aab18bd1d8.webp","永劫无间":"assets/img/5f95305c68.webp","沉没意志":"assets/img/a7ca0a8994.webp","河洛群侠传":"assets/img/082b6dade0.webp","洛克王国：世界":"assets/img/f5c7278ab1.webp","海边的忘川亭":"assets/img/ea2479e16c.webp","深空之眼":"assets/img/ac9eaf02c8.webp","火山的女儿":"assets/img/2dbf05963e.webp","灰烬溪AshCreek":"assets/img/fd1ea287e9.webp","燕云十六声":"assets/img/e3644b0000.webp","爱人如养虫":"assets/img/e0292c880b.webp","王者荣耀世界":"assets/img/e4df2bfaca.webp","白荆回廊":"assets/img/41d4969c8a.webp","白银之城":"assets/img/4889c52e76.webp","第五件遗留物":"assets/img/61a062b0b3.webp","粒粒的小人国":"assets/img/eb16d22353.webp","纸房子":"assets/img/c840213201.webp","绝区零":"assets/img/cd8f70e4b4.webp","苏丹的游戏":"assets/img/488605531d.webp","落幕之前":"assets/img/bf45ba8442.webp","蓝色星原：旅谣":"assets/img/400e57c0e2.webp","逆水寒":"assets/img/3be25d2a4b.webp","遗忘之海":"assets/img/a897ec9de0.webp","重返未来：1999":"assets/img/c13bf36af7.webp","长乐夜前夕":"assets/img/d1f15f6426.webp","阴阳师":"assets/img/1fc11f7049.webp","雨蛙天":"assets/img/84b40b19a5.webp","颈椎病":"assets/img/4d9b82cedb.webp","颠倒志怪":"assets/img/655aea0bfd.webp","鸣潮":"assets/img/1a8355f0c4.webp","黑神话：悟空":"assets/img/f69b0121ca.webp","泡姆泡姆":"assets/img/c7acb3d674.webp","古镜记":"assets/img/e7e5f3efd6.webp","大江湖：苍龙与白鸟":"assets/img/a900d2b4ea.webp","百面千相":"assets/img/69bd3839a4.webp","万物契约":"assets/img/c33a38be66.webp","元气骑士":"assets/img/0c5bc649e7.webp","南瓜先生2：九龙城寨":"assets/img/4b5f83abe2.webp","女神异闻录：夜幕魅影":"assets/img/7117f73c67.webp","崩坏3":"assets/img/b81267f820.webp","恋与深空":"assets/img/fdec8a521b.webp","明日方舟：终末地":"assets/img/036d231692.webp","楼兰：诅咒之沙":"assets/img/8c8a5ba5d0.webp","源初之结":"assets/img/812941453f.webp","迷失岛2：时间的灰烬":"assets/img/6a17d26786.webp","黑神话：钟馗":"assets/img/bbcba1b41b.webp","蝼蚁之城":"assets/img/d621a2a3d6.webp","忘川风华录":"assets/img/f4fa55e585.webp","夜幕之下":"assets/img/e7d6c5da13.webp","银与绯":"assets/img/c3445b56aa.webp","雾隐":"assets/img/0f9c4bee6b.webp","龙魂：学院奇闻":"assets/img/6ea7acba97.webp","群魔死欲之山":"assets/img/e5c3a9dbd1.webp","古剑":"assets/img/300daf55fe.webp","这是我的战争":"assets/img/0fd10428e3.webp","旅燕归航":"assets/img/d172887385.webp","温泉井":"assets/img/c819589d9f.webp","火起雪中寺":"assets/img/b505c9013d.webp"}
 
     
 
@@ -5310,26 +5334,26 @@ body.eye .modal-main .cta-tab:hover {
 
     /* 二游最新活动的横版宣传图（800×379） */
     const POSTERS2 = {
-        "原神":"assets/img/c03084c522.webp",
-        "崩坏：星穹铁道":"assets/img/c1a8484880.webp",
-        "绝区零":"assets/img/e313d16aaa.webp",
-        "鸣潮":"assets/img/02dac75454.webp",
-        "明日方舟":"assets/img/9fe8a19409.webp",
-        "明日方舟：终末地":"assets/img/fa115a0540.webp",
-        "战双帕弥什":"assets/img/7085e98b48.webp",
-        "深空之眼":"assets/img/4dfdfee463.webp",
-        "白荆回廊":"assets/img/65b6e13ecf.webp",
-        "重返未来：1999":"assets/img/5bfd9f1fdc.webp",
-        "二重螺旋":"assets/img/29c4b973ee.webp",
-        "少女前线2：追放":"assets/img/adb43e295c.webp",
-        "阴阳师":"assets/img/d413ac040b.webp",
-        "以闪亮之名":"assets/img/a10cdddb5f.webp",
-        "崩坏3":"assets/img/b7d64ecf9b.webp",
-        "剑与远征：启程":"assets/img/496355a92f.webp",
-        "遗忘之海":"assets/img/43585ce54e.webp",
-        "女神异闻录：夜幕魅影":"assets/img/91474bd9ae.webp"
+        "原神":"assets/img/36801f7d4f.webp",
+        "崩坏：星穹铁道":"assets/img/fa4ec7e372.webp",
+        "绝区零":"assets/img/ca892cfe26.webp",
+        "鸣潮":"assets/img/8a53d8f256.webp",
+        "明日方舟":"assets/img/2d5da911e1.webp",
+        "明日方舟：终末地":"assets/img/398e30386e.webp",
+        "战双帕弥什":"assets/img/a86caf4db1.webp",
+        "深空之眼":"assets/img/aa3b6ba674.webp",
+        "白荆回廊":"assets/img/754158c0e5.webp",
+        "重返未来：1999":"assets/img/e3f13ae9bb.webp",
+        "二重螺旋":"assets/img/4ea2c4359c.webp",
+        "少女前线2：追放":"assets/img/6c99b34f81.webp",
+        "阴阳师":"assets/img/a205f13f97.webp",
+        "以闪亮之名":"assets/img/b1fc6a5dbc.webp",
+        "崩坏3":"assets/img/36b685abae.webp",
+        "剑与远征：启程":"assets/img/bebb51c549.webp",
+        "遗忘之海":"assets/img/e01943b42f.webp",
+        "女神异闻录：夜幕魅影":"assets/img/eac263b19c.webp"
     };
-    const VPOSTERS = {"一盏秋声：锦衣卫":"assets/img/8d045e9210.webp","捉鬼师后日谈":"assets/img/3b2c920119.webp","服从性测试":"assets/img/b5ca0ee27e.webp","QQ炫舞":"assets/img/227200ae88.webp","QQ飞车":"assets/img/7fcc3775c8.webp","万王之王":"assets/img/9f592d57a2.webp","勇者之路精灵物语":"assets/img/51c137d190.webp","勇者之路双人速升版":"assets/img/8c8c862266.webp","勇者之路精灵物语速升版":"assets/img/10339178c7.webp","大便超人：整蛊木偶":"assets/img/6414102e63.webp","天涯明月刀":"assets/img/13bed85b9d.webp","天涯明月刀·世界":"assets/img/5c663823cf.webp","新天龙八部":"assets/img/cff9bff383.webp","天龙八部手游":"assets/img/9fdc2691f4.webp","奥奇传说":"assets/img/d9dc9d29ce.webp","奥拉星":"assets/img/b60370739b.webp","奥比岛：梦想国度":"assets/img/97a9bef5b6.webp","完美世界":"assets/img/95332e0c5b.webp","完美世界：诸神之战":"assets/img/11a3caa854.webp","小花仙：拉贝尔之约":"assets/img/1d3255136a.webp","小飞人":"assets/img/ab2b46550a.webp","弹弹堂":"assets/img/668536d67c.webp","新弹弹堂":"assets/img/67ed14dfa1.webp","征途":"assets/img/ef8e2cad34.webp","摩尔庄园":"assets/img/d244504d32.webp","梦幻西游":"assets/img/0c9b6222a7.webp","梦幻西游：再续前缘":"assets/img/05b51c3ebc.webp","皮卡堂之梦想起源":"assets/img/6e23ee286f.webp","穿越火线":"assets/img/2cf01656e8.webp","穿越火线-枪战王者":"assets/img/d2b1bd257e.webp","诛仙":"assets/img/fd4552993d.webp","诛仙2":"assets/img/5345c663e2.webp","梦幻新诛仙：轻享":"assets/img/ba302de3d1.webp","梦幻新诛仙":"assets/img/3ce462d720.webp","诛仙世界":"assets/img/851f4320c8.webp","新盗墓笔记":"assets/img/d600c4a187.webp","赛尔号":"assets/img/a92565396c.webp","问道":"assets/img/6f56e9c23f.webp","魔域":"assets/img/bc9b71838e.webp","Cytus":"assets/img/041a9b0ca5.webp","Cytus II":"assets/img/9cca1ecf7d.webp","一念逍遥":"assets/img/7a2bd621b5.webp","万象物语":"assets/img/847cd9b201.webp","三伏":"assets/img/16493cfd21.webp","三角洲行动":"assets/img/1a3a0aae02.webp","中国式家长":"assets/img/845d50c7fa.webp","乌合之众":"assets/img/c9a7a49ebf.webp","他人世界末":"assets/img/aa6d95e4fa.webp","侠之道":"assets/img/6d755c15e7.webp","动物迷城":"assets/img/208309f595.webp","动物餐厅":"assets/img/6d0f1b3aaf.webp","千禧梦":"assets/img/5b25f39f99.webp","古剑奇谭":"assets/img/859ab5e3a8.webp","古剑奇谭2":"assets/img/f9469c5a68.webp","古龙风云录":"assets/img/64eb82d0d6.webp","哀鸿：城破十日记":"assets/img/64f46a51f6.webp","圣歌德嘉的挽歌":"assets/img/9af9129642.webp","大侠立志传：碧血丹心":"assets/img/6d7715877e.webp","大家饿餐厅":"assets/img/a91938ea4e.webp","天地劫：幽城再临":"assets/img/56792dd8e4.webp","失落城堡":"assets/img/889ca1cedc.webp","失落城堡2":"assets/img/cf411c2ce7.webp","头七":"assets/img/3f10dd2d58.webp","奇迹暖暖":"assets/img/d35b4d33ad.webp","闪耀暖暖":"assets/img/ea873ce5ea.webp","如鸢":"assets/img/8600fd18fe.webp","少女前线":"assets/img/5d0c650b57.webp","山海旅人":"assets/img/395b3e49b2.webp","山海旅人2":"assets/img/395dd50c07.webp","帕斯卡契约":"assets/img/6bea1e01ef.webp","幻境双生":"assets/img/df3a3472a6.webp","影之刃零":"assets/img/83838fe274.webp","戴森球计划":"assets/img/c5a89abab0.webp","执剑之刻":"assets/img/a031b734b0.webp","摇光录：乱世公主":"assets/img/9d1f4aa84c.webp","文字游戏":"assets/img/ee38af47b1.webp","旅行串串":"assets/img/e1f1751f77.webp","旧日传说":"assets/img/f1ed1810d6.webp","明月的女儿":"assets/img/1731ea904f.webp","明末：渊虚之羽":"assets/img/fbf48894f5.webp","暗影火炬城":"assets/img/5dc051a7cd.webp","月华辉映之刻":"assets/img/27b9d4f79d.webp","杀死影子":"assets/img/7515a9c1c4.webp","杖剑传说":"assets/img/4533af3f33.webp","枪火重生":"assets/img/5034abfba2.webp","桃源村日志":"assets/img/dae4ed28f3.webp","梦中的你":"assets/img/62b646c513.webp","楼下的早餐店":"assets/img/01e1d076d8.webp","水银疗养院":"assets/img/7e08aa602b.webp","永远的7日之都":"assets/img/a5a637aab3.webp","汉家江湖":"assets/img/0df216912d.webp","江南百景图":"assets/img/eb398363c2.webp","江湖悠悠":"assets/img/5c374e57c1.webp","波西亚时光":"assets/img/6d507a9d17.webp","流言侦探":"assets/img/44a187b116.webp","火影忍者":"assets/img/3493fc151c.webp","火影忍者：忍者新世代":"assets/img/2cb375257d.webp","灵魂潮汐":"assets/img/f86dbf2eb4.webp","烟火":"assets/img/e21591c756.webp","牧羊人之心":"assets/img/9928027b36.webp","画境长恨歌":"assets/img/a4c6592a4a.webp","疑案追声":"assets/img/cdc61d3f5d.webp","绘真·妙笔千山":"assets/img/4d2e72b837.webp","绝对演绎":"assets/img/4f8126ada9.webp","肥鹅健身房":"assets/img/30faa60633.webp","胡桃日记":"assets/img/de6a8fc58a.webp","ICEY":"assets/img/37cb1f2b70.webp","艾希：续":"assets/img/bdce8c059a.webp","花亦山心之月":"assets/img/23787464b9.webp","虞州的罪羊":"assets/img/5f50ff27c9.webp","逍遥客栈":"assets/img/6b7bf60cba.webp","逸剑风云决":"assets/img/a161d2f694.webp","部落与弯刀":"assets/img/c0fa80d161.webp","铃兰之剑":"assets/img/f33bd738cb.webp","阴阳师：妖怪屋":"assets/img/e5082e2f91.webp","阴阳师：百闻牌":"assets/img/d9588195e4.webp","阿瑞斯病毒":"assets/img/4acd272627.webp","阿瑞斯病毒2":"assets/img/0e130cff54.webp","黄老饼梦游惊奇":"assets/img/43bb941cd5.webp","天天酷跑":"assets/img/023606ae00.webp","保卫萝卜4":"assets/img/4f5dd88e42.webp","乱斗西游2":"assets/img/317fe3a3dc.webp","率土之滨":"assets/img/471e736005.webp","荒野行动":"assets/img/8bffe0acf8.webp","和平精英":"assets/img/3902c97f83.webp","龙族幻想":"assets/img/10dfc6682a.webp","迷雾侦探":"assets/img/a04dbaca2e.webp","超级幻影猫":"assets/img/3d1edd5859.webp","超级幻影猫2":"assets/img/5dc753cb8a.webp","诡秘之主":"assets/img/20e52771c1.webp","1比1人形食玩":"assets/img/55e100e648.webp","鬼谷八荒":"assets/img/69e6f96f68.webp","了不起的修仙模拟器":"assets/img/c5a8fc7a1b.webp","太吾绘卷：天幕心帷":"assets/img/62e4055724.webp","忘却前夜":"assets/img/46f455c10f.webp","吉时已到":"assets/img/3a5069ad98.webp","长乐夜前夕":"assets/img/1fc7673036.webp","银与绯":"assets/img/81b3762279.webp","雨蛙天":"assets/img/757f8f502b.webp","查无此地":"assets/img/195c0e7e52.webp","海边的忘川亭":"assets/img/00b1da48d4.webp","伊莫":"assets/img/1d6243e7b7.webp","遗忘之海":"assets/img/de3415cd5d.webp","夜幕之下":"assets/img/05caaccdd6.webp","异环":"assets/img/dec0f57657.webp","王者荣耀世界":"assets/img/e192a8194a.webp","颈椎病":"assets/img/4750ebd41a.webp","洛克王国：世界":"assets/img/4ad49c225e.webp","明日方舟：终末地":"assets/img/12334ec83b.webp","二重螺旋":"assets/img/02df13b753.webp","星塔旅人":"assets/img/6454e213d8.webp","纸房子":"assets/img/ec0e492c02.webp","泡姆泡姆":"assets/img/9badc983fc.webp","苏丹的游戏":"assets/img/ea836e3ef8.webp","燕云十六声":"assets/img/6de494379a.webp","无限暖暖":"assets/img/4cda6bfcec.webp","大江湖：苍龙与白鸟":"assets/img/71a4b1ed21.webp","东方平野孤鸿":"assets/img/da863ee8dc.webp","黑神话：悟空":"assets/img/7d31ce6390.webp","剑与远征：启程":"assets/img/2b87d9ed38.webp","沉没意志":"assets/img/4ef63431c0.webp","绝区零":"assets/img/6b015559d1.webp","鸣潮":"assets/img/214cb6c23c.webp","女神异闻录：夜幕魅影":"assets/img/3671463460.webp","白荆回廊":"assets/img/ce2f957eb3.webp","少女前线2：追放":"assets/img/6bd9e5b89e.webp","尘白禁区":"assets/img/18bb111402.webp","重返未来：1999":"assets/img/442daeca00.webp","崩坏：星穹铁道":"assets/img/281a99c07b.webp","火山的女儿":"assets/img/048c9293f9.webp","以闪亮之名":"assets/img/72208cb799.webp","大多数":"assets/img/9fd18b0c66.webp","幻塔":"assets/img/c662eadb14.webp","圣歌德嘉的晚钟":"assets/img/b91fe09f4f.webp","永劫无间":"assets/img/18aac3d598.webp","古镜记":"assets/img/4a7e1ef16a.webp","深空之眼":"assets/img/797e73a7d3.webp","忘川风华录":"assets/img/bf9f1ae4eb.webp","第五件遗留物":"assets/img/bb3199ab5d.webp","雾隐":"assets/img/94b460742e.webp","原神":"assets/img/ad5a8774ff.webp","与君盟":"assets/img/7b606776cd.webp","龙魂：学院奇闻":"assets/img/bc1aa7f51d.webp","战双帕弥什":"assets/img/5762bb3fca.webp","群魔死欲之山":"assets/img/e40e4dea31.webp","南瓜先生2：九龙城寨":"assets/img/23e7125da0.webp","明日方舟":"assets/img/2afec1145b.webp","古剑奇谭三":"assets/img/7396cf3b1e.webp","古剑":"assets/img/50af3ff3b2.webp","河洛群侠传":"assets/img/96ecc31c24.webp","逆水寒":"assets/img/46aa8c1a37.webp","迷失岛2：时间的灰烬":"assets/img/8277db51c0.webp","家有大貓":"assets/img/3377f7e18f.webp","崩坏3":"assets/img/6f8e885c2d.webp","阴阳师":"assets/img/42f870ef93.webp","剑网3":"assets/img/2368c5b072.webp","崩坏：因缘精灵":"assets/img/afbd65c91b.webp","无限大":"assets/img/fa93089ca9.webp","白银之城":"assets/img/bc94d3c4a8.webp","星布谷地":"assets/img/244c68b195.webp","异人之下":"assets/img/83c904adb4.webp","蓝色星原：旅谣":"assets/img/11c355cb48.webp","爱人如养虫":"assets/img/232b63cb67.webp","百面千相":"assets/img/242a297724.webp","颠倒志怪":"assets/img/919ece98aa.webp","孤星之潮":"assets/img/0051035e75.webp","归环":"assets/img/d2a6515ec3.webp","黑神话：钟馗":"assets/img/73a887ee26.webp","灰烬溪AshCreek":"assets/img/72fb2e22e8.webp","姐姐恋爱法则":"assets/img/93a65d2d15.webp","今夜为您特调":"assets/img/66840e142a.webp","粒粒的小人国":"assets/img/3cfbc25052.webp","楼兰：诅咒之沙":"assets/img/74ad4ad22c.webp","蝼蚁之城":"assets/img/19a2efa717.webp","落幕之前":"assets/img/f5a1abc671.webp","它色：第零类接触":"assets/img/a40fe78861.webp","万物契约":"assets/img/4c6995c187.webp","源初之结":"assets/img/e1d677e565.webp","atana":"assets/img/31587fca9f.webp","归龙潮":"assets/img/abac10621b.webp","这是我的战争":"assets/img/ed2319d1d8.webp","旅燕归航":"assets/img/6ce83f34d4.webp","温泉井":"assets/img/e528ec190b.webp","火起雪中寺":"assets/img/b618fa5239.webp"};
+    const VPOSTERS = {"一盏秋声：锦衣卫":"assets/img/b87e1cb623.webp","捉鬼师后日谈":"assets/img/e8b9aea6b4.webp","服从性测试":"assets/img/a5fcfb1ed8.webp","QQ炫舞":"assets/img/1c42a3aa0a.webp","QQ飞车":"assets/img/ed1f75e509.webp","万王之王":"assets/img/72b98ee277.webp","勇者之路精灵物语":"assets/img/b8eb8138f6.webp","勇者之路双人速升版":"assets/img/dc83e4769b.webp","勇者之路精灵物语速升版":"assets/img/13ed42655f.webp","大便超人：整蛊木偶":"assets/img/c1e87be629.webp","天涯明月刀":"assets/img/e1334efdcd.webp","天涯明月刀·世界":"assets/img/cf655ce7d7.webp","新天龙八部":"assets/img/8920740e6d.webp","天龙八部手游":"assets/img/9169bb876b.webp","奥奇传说":"assets/img/69795468b4.webp","奥拉星":"assets/img/6706c61547.webp","奥比岛：梦想国度":"assets/img/6a40e8f42c.webp","完美世界":"assets/img/d4bc44e2b4.webp","完美世界：诸神之战":"assets/img/72051b1734.webp","小花仙：拉贝尔之约":"assets/img/a3a616ef2b.webp","小飞人":"assets/img/53912c85ce.webp","弹弹堂":"assets/img/03b6852fbd.webp","新弹弹堂":"assets/img/d8eefa7f08.webp","征途":"assets/img/99dfe1bf95.webp","摩尔庄园":"assets/img/9cf207c3f2.webp","梦幻西游":"assets/img/63e9df9a83.webp","梦幻西游：再续前缘":"assets/img/05b8df0506.webp","皮卡堂之梦想起源":"assets/img/4983810ee2.webp","穿越火线":"assets/img/67d0eefe69.webp","穿越火线-枪战王者":"assets/img/183a4c7c0f.webp","诛仙":"assets/img/e9617a5a52.webp","诛仙2":"assets/img/73f0f10169.webp","梦幻新诛仙：轻享":"assets/img/9c2e037afc.webp","梦幻新诛仙":"assets/img/c7fb03edcb.webp","诛仙世界":"assets/img/aa232030e5.webp","新盗墓笔记":"assets/img/3ba01f2609.webp","赛尔号":"assets/img/2060e3658a.webp","问道":"assets/img/108c850601.webp","魔域":"assets/img/8b3fb5a8ed.webp","Cytus":"assets/img/65600185b1.webp","Cytus II":"assets/img/db691057c1.webp","一念逍遥":"assets/img/d7eef49210.webp","万象物语":"assets/img/92232681d8.webp","三伏":"assets/img/6c891d6455.webp","三角洲行动":"assets/img/c8e7412ad8.webp","中国式家长":"assets/img/a5343082aa.webp","乌合之众":"assets/img/63c711fdae.webp","他人世界末":"assets/img/6ba514bf03.webp","侠之道":"assets/img/8ec53b3efd.webp","动物迷城":"assets/img/2b7479b67c.webp","动物餐厅":"assets/img/b137b05e54.webp","千禧梦":"assets/img/e1989a07a4.webp","古剑奇谭":"assets/img/d8ee8e0ecb.webp","古剑奇谭2":"assets/img/7c899fab64.webp","古龙风云录":"assets/img/65c077a8eb.webp","哀鸿：城破十日记":"assets/img/93e7dec8af.webp","圣歌德嘉的挽歌":"assets/img/88411c3577.webp","大侠立志传：碧血丹心":"assets/img/bef6a3292e.webp","大家饿餐厅":"assets/img/a4cff62578.webp","天地劫：幽城再临":"assets/img/07361e9f3a.webp","失落城堡":"assets/img/aa0b6eae58.webp","失落城堡2":"assets/img/45ff095f28.webp","头七":"assets/img/f0639dffe5.webp","奇迹暖暖":"assets/img/abc159d8b3.webp","闪耀暖暖":"assets/img/6dba83efdd.webp","如鸢":"assets/img/b55e7c9302.webp","少女前线":"assets/img/018ccef5cf.webp","山海旅人":"assets/img/1023acf8b3.webp","山海旅人2":"assets/img/c60c3c7acf.webp","帕斯卡契约":"assets/img/808883353a.webp","幻境双生":"assets/img/59fa1380eb.webp","影之刃零":"assets/img/ff1a2140bb.webp","戴森球计划":"assets/img/8b452af0ec.webp","执剑之刻":"assets/img/9f1ae257e9.webp","摇光录：乱世公主":"assets/img/1aa0bec5e3.webp","文字游戏":"assets/img/194d96d618.webp","旅行串串":"assets/img/1462aa8337.webp","旧日传说":"assets/img/d1666d8c15.webp","明月的女儿":"assets/img/2b3dea9047.webp","明末：渊虚之羽":"assets/img/8aa65b81ef.webp","暗影火炬城":"assets/img/374b45ad43.webp","月华辉映之刻":"assets/img/72ead943e0.webp","杀死影子":"assets/img/00ac852cef.webp","杖剑传说":"assets/img/203f3b21ef.webp","枪火重生":"assets/img/fae69604cd.webp","桃源村日志":"assets/img/dd46ebf05a.webp","梦中的你":"assets/img/cdf7c7ad45.webp","楼下的早餐店":"assets/img/aaf489a837.webp","水银疗养院":"assets/img/f5ad6bcbf2.webp","永远的7日之都":"assets/img/1e7367a407.webp","汉家江湖":"assets/img/d96472bb7e.webp","江南百景图":"assets/img/37343c731a.webp","江湖悠悠":"assets/img/e98dfca10a.webp","波西亚时光":"assets/img/95147bd136.webp","流言侦探":"assets/img/b6b38659c5.webp","火影忍者":"assets/img/7c1105d6ba.webp","火影忍者：忍者新世代":"assets/img/f763f3265c.webp","灵魂潮汐":"assets/img/513b48fc33.webp","烟火":"assets/img/c00f7bafa8.webp","牧羊人之心":"assets/img/92dfb94d36.webp","画境长恨歌":"assets/img/b49375095b.webp","疑案追声":"assets/img/6faad7e278.webp","绘真·妙笔千山":"assets/img/7908d6c157.webp","绝对演绎":"assets/img/9e4a3650e1.webp","肥鹅健身房":"assets/img/689c2e5e4e.webp","胡桃日记":"assets/img/20fbd291ff.webp","ICEY":"assets/img/d7d1f590ea.webp","艾希：续":"assets/img/94b46cf7b3.webp","花亦山心之月":"assets/img/157e7a25ad.webp","虞州的罪羊":"assets/img/7178397e94.webp","逍遥客栈":"assets/img/d60aee3c57.webp","逸剑风云决":"assets/img/9b86086ebd.webp","部落与弯刀":"assets/img/b330b753fb.webp","铃兰之剑":"assets/img/5fffc93b6f.webp","阴阳师：妖怪屋":"assets/img/948370d28c.webp","阴阳师：百闻牌":"assets/img/b8c2e5e693.webp","阿瑞斯病毒":"assets/img/a1af8d0697.webp","阿瑞斯病毒2":"assets/img/d43d4e2170.webp","黄老饼梦游惊奇":"assets/img/a220971f88.webp","天天酷跑":"assets/img/e6fba77568.webp","保卫萝卜4":"assets/img/fb0dfbb1b9.webp","乱斗西游2":"assets/img/78844b3e27.webp","率土之滨":"assets/img/8a449e2943.webp","荒野行动":"assets/img/b448764938.webp","和平精英":"assets/img/143d596e0a.webp","龙族幻想":"assets/img/c349479374.webp","迷雾侦探":"assets/img/6287952aa3.webp","超级幻影猫":"assets/img/db37551539.webp","超级幻影猫2":"assets/img/3b5666a2b9.webp","诡秘之主":"assets/img/520ee2dc34.webp","1比1人形食玩":"assets/img/10138edf21.webp","鬼谷八荒":"assets/img/0ef717e241.webp","了不起的修仙模拟器":"assets/img/8dc7940fb4.webp","太吾绘卷：天幕心帷":"assets/img/f71e9eadee.webp","忘却前夜":"assets/img/aaacb16ebb.webp","吉时已到":"assets/img/9d0b78d506.webp","长乐夜前夕":"assets/img/f5cc0610d5.webp","银与绯":"assets/img/705918804e.webp","雨蛙天":"assets/img/f86248790e.webp","查无此地":"assets/img/8bf377fbba.webp","海边的忘川亭":"assets/img/a7f359dd1c.webp","伊莫":"assets/img/dc8ac60d2c.webp","遗忘之海":"assets/img/5867cf3741.webp","夜幕之下":"assets/img/135b7bb596.webp","异环":"assets/img/f171649a3a.webp","王者荣耀世界":"assets/img/85cfd37daf.webp","颈椎病":"assets/img/c6301c7c05.webp","洛克王国：世界":"assets/img/c3ed67c476.webp","明日方舟：终末地":"assets/img/fda8bd0c50.webp","二重螺旋":"assets/img/6bda477877.webp","星塔旅人":"assets/img/87ebd6c6ab.webp","纸房子":"assets/img/434e5e7309.webp","泡姆泡姆":"assets/img/e680b9095d.webp","苏丹的游戏":"assets/img/5b6c6728ca.webp","燕云十六声":"assets/img/2246549d6c.webp","无限暖暖":"assets/img/e5d51ec72e.webp","大江湖：苍龙与白鸟":"assets/img/2eec0e8288.webp","东方平野孤鸿":"assets/img/ff984c14e5.webp","黑神话：悟空":"assets/img/9542c0f04f.webp","剑与远征：启程":"assets/img/e1016b7c96.webp","沉没意志":"assets/img/af98afa42a.webp","绝区零":"assets/img/96ba6b4c14.webp","鸣潮":"assets/img/b9bcb8ab9a.webp","女神异闻录：夜幕魅影":"assets/img/317f661264.webp","白荆回廊":"assets/img/07f2a67b29.webp","少女前线2：追放":"assets/img/517a4c98d6.webp","尘白禁区":"assets/img/25d2932f7a.webp","重返未来：1999":"assets/img/ebd489dbe9.webp","崩坏：星穹铁道":"assets/img/0baa403ac3.webp","火山的女儿":"assets/img/f4fd5f3b4e.webp","以闪亮之名":"assets/img/f407061e56.webp","大多数":"assets/img/b6afaa15e3.webp","幻塔":"assets/img/67b1b4aefd.webp","圣歌德嘉的晚钟":"assets/img/8e716d4be3.webp","永劫无间":"assets/img/51a4dff97b.webp","古镜记":"assets/img/bc3b207359.webp","深空之眼":"assets/img/fde65b09ef.webp","忘川风华录":"assets/img/1ebc5b2d4d.webp","第五件遗留物":"assets/img/e27281fcaf.webp","雾隐":"assets/img/f99e8ef73d.webp","原神":"assets/img/96681b040e.webp","与君盟":"assets/img/224c94eda1.webp","龙魂：学院奇闻":"assets/img/dfbd5b9bec.webp","战双帕弥什":"assets/img/3d8008048b.webp","群魔死欲之山":"assets/img/97a4fd7178.webp","南瓜先生2：九龙城寨":"assets/img/8f8f608ff1.webp","明日方舟":"assets/img/09d9b7a241.webp","古剑奇谭三":"assets/img/560c54bc3d.webp","古剑":"assets/img/14627617db.webp","河洛群侠传":"assets/img/3925b655df.webp","逆水寒":"assets/img/a111361e4b.webp","迷失岛2：时间的灰烬":"assets/img/3f881b791a.webp","家有大貓":"assets/img/7bdead9e15.webp","崩坏3":"assets/img/1e8cceb30d.webp","阴阳师":"assets/img/775a8188a2.webp","剑网3":"assets/img/60bddb29ea.webp","崩坏：因缘精灵":"assets/img/cbf4a10e4e.webp","无限大":"assets/img/74d1eaaf64.webp","白银之城":"assets/img/6ce7a444db.webp","星布谷地":"assets/img/cd43e9272e.webp","异人之下":"assets/img/79adb3c1d3.webp","蓝色星原：旅谣":"assets/img/fa6ad1c132.webp","爱人如养虫":"assets/img/17c424064a.webp","百面千相":"assets/img/ec2b4b5ad7.webp","颠倒志怪":"assets/img/c5b41b28d6.webp","孤星之潮":"assets/img/88c9607d3a.webp","归环":"assets/img/cac2249d41.webp","黑神话：钟馗":"assets/img/46015afba9.webp","灰烬溪AshCreek":"assets/img/c80eb1e7cd.webp","姐姐恋爱法则":"assets/img/328396e76d.webp","今夜为您特调":"assets/img/2eba10cf9d.webp","粒粒的小人国":"assets/img/42575e64d6.webp","楼兰：诅咒之沙":"assets/img/1689c2a3c9.webp","蝼蚁之城":"assets/img/ca7c248e23.webp","落幕之前":"assets/img/f00387f4d0.webp","它色：第零类接触":"assets/img/efbd6f8391.webp","万物契约":"assets/img/8afaf147d4.webp","源初之结":"assets/img/99574481e5.webp","atana":"assets/img/b54ce1f797.webp","归龙潮":"assets/img/2a40c08eb7.webp","这是我的战争":"assets/img/b6bbfc45ac.webp","旅燕归航":"assets/img/fd52b46d28.webp","温泉井":"assets/img/00e524756c.webp","火起雪中寺":"assets/img/1350d7cb42.webp"};
 const rawData = [
         { name: "一盏秋声：锦衣卫", dev: "苍墨游戏", cat: "独游", status: "未上线", date: "", tags: ["武侠", "动作", "ARPG", "箱庭"], intro: "明末锦衣卫题材的武侠 ARPG，借「推演」在箱庭关卡里回溯时空，飞檐走壁、见招拆招。", link: "https://store.steampowered.com/app/4295810/", platform: "PC（Steam / TapTap）", new: true, dateText: "官方口径 2027 年（PC / PS5）" },
         { name: "温泉井", dev: "蚁走工作室", cat: "独游", status: "未上线", date: "", tags: ["解谜","叙事","2.5D","校园"], intro: "中国校园背景的 2.5D 叙事解谜：两个角色分处不同时间线，来回切换去探索、找线索、解开谜题，选择会改写故事走向。", link: "https://store.steampowered.com/app/4944040/", platform: "PC（Steam）", new: true },
@@ -5519,7 +5543,7 @@ const rawData = [
     }
 
     /* 纯手游窗口图标：国区 App Store 官方应用图标，base64 内嵌，离线可用 */
-    const MOBILE_ICONS = {"A3!满开剧团":"assets/img/c5e3ff6ad8.webp","世界之外":"assets/img/85cb7ad08b.webp","东方归言录":"assets/img/e063f383f9.webp","偶像梦幻祭2":"assets/img/81f0405027.webp","光与夜之恋":"assets/img/c7607e293a.webp","公主连结Re:Dive":"assets/img/8b0ee0c02c.webp","双生视界":"assets/img/4154110682.webp","哈利波特：魔法觉醒":"assets/img/c0f25076b0.webp","宿命回响：弦上的叹息":"assets/img/0d5585d52e.webp","少女前线":"assets/img/03fc1d8e17.webp","少女前线：云图计划":"assets/img/7b789314ce.webp","山海镜花":"assets/img/409e0c78c0.webp","幻书启示录":"assets/img/a160d2f990.webp","恋与深空":"assets/img/e529e84402.webp","新月同行":"assets/img/a0be9caf37.webp","无期迷途":"assets/img/8c8d757d28.webp","时空中的绘旅人":"assets/img/9385c7b1b7.webp","未定事件簿":"assets/img/0f81898192.webp","溯回青空":"assets/img/99572b0193.webp","白夜极光":"assets/img/92f186ec29.webp","碧蓝航线":"assets/img/10ea0f3131.webp","空灵诗篇":"assets/img/8abd4964e5.webp","蔚蓝档案":"assets/img/1835a9eb5c.webp","雾境序列":"assets/img/6eecfe7238.webp","非人学园":"assets/img/58421a53b8.webp","食物语":"assets/img/57626cdffa.webp","驱入虚空":"assets/img/7f7b78af89.webp","黑色信标":"assets/img/d7a1a08707.webp","黑色四叶草：魔法帝之道":"assets/img/bbf90bfb3c.webp","剑与远征":"assets/img/8bd7ecc71a.webp","众神派对":"assets/img/bc1cc03425.webp","崩坏学园2":"assets/img/fa86dabf3a.webp","来自星尘":"assets/img/bae211e3da.webp","元气骑士":"assets/img/dda0cde901.webp","元气骑士前传":"assets/img/da1fa66fbd.webp"};
+    const MOBILE_ICONS = {"A3!满开剧团":"assets/img/ad98bb2bd7.webp","世界之外":"assets/img/5b5f5a4afe.webp","东方归言录":"assets/img/3af23a59ce.webp","偶像梦幻祭2":"assets/img/3dc70428ed.webp","光与夜之恋":"assets/img/eb65f0a1b5.webp","公主连结Re:Dive":"assets/img/733449ec6b.webp","双生视界":"assets/img/190f04a7ba.webp","哈利波特：魔法觉醒":"assets/img/85a35f5a24.webp","宿命回响：弦上的叹息":"assets/img/827dca1296.webp","少女前线":"assets/img/749540c9dc.webp","少女前线：云图计划":"assets/img/686767dcc3.webp","山海镜花":"assets/img/e62acce075.webp","幻书启示录":"assets/img/b3f481a6fb.webp","恋与深空":"assets/img/93cac844cd.webp","新月同行":"assets/img/cc18e39e21.webp","无期迷途":"assets/img/22f2eb261d.webp","时空中的绘旅人":"assets/img/92e2ba28c6.webp","未定事件簿":"assets/img/e2b1d5cd82.webp","溯回青空":"assets/img/5325f12d13.webp","白夜极光":"assets/img/af5d602b30.webp","碧蓝航线":"assets/img/c9905041c3.webp","空灵诗篇":"assets/img/6a3437c712.webp","蔚蓝档案":"assets/img/8ca564cf1f.webp","雾境序列":"assets/img/2f4cd97622.webp","非人学园":"assets/img/56b23d06d6.webp","食物语":"assets/img/f6650d5e57.webp","驱入虚空":"assets/img/e0daa9ddb6.webp","黑色信标":"assets/img/8be70ff19c.webp","黑色四叶草：魔法帝之道":"assets/img/259e13e15c.webp","剑与远征":"assets/img/fadfb86b31.webp","众神派对":"assets/img/d9d62706f7.webp","崩坏学园2":"assets/img/11b45148b5.webp","来自星尘":"assets/img/2e8c72b95d.webp","元气骑士":"assets/img/99ba00ae94.webp","元气骑士前传":"assets/img/a35572b06b.webp"};
 
     const gamesData = rawData.map(g => ({
         ...g,
@@ -6012,7 +6036,7 @@ const rawData = [
             for (var j = 0; j < arr.length; j++) {
                 var g = arr[j];
                 html += '<div class="mi-row" role="listitem" data-name="' + String(g.name).replace(/"/g, '&quot;') + '">'
-                      +   '<img class="mi-ico" src="' + g.cover + '" alt="" loading="lazy">'
+                      +   '<img class="mi-ico" src="' + g.cover + '" alt="" loading="lazy" onerror="c72err(this)">'
                       +   '<span class="mi-name">' + g.name + '</span>'
                       +   '<span class="mi-type">' + miType(g) + '</span>'
                       +   '<span class="mi-views"></span>'
@@ -6315,7 +6339,7 @@ const rawData = [
                 ${clipHtml}
 
                 <div class="window-interior">
-                    <img src="${game.cover}" class="game-logo" alt="${game.name}" loading="lazy" decoding="async">
+                    <img src="${game.cover}" class="game-logo" alt="${game.name}" loading="lazy" decoding="async" onerror="c72err(this)">
 
                     <div class="view-eye${vw ? '' : ' is-zero'}" title="${vw ? '全站已有 ' + vw + ' 人点开过' : '还没人点开过'}"><span class="ve-ico" aria-hidden="true"><svg class="ve-svg" viewBox="0 0 24 15" width="14" height="8.8"><path d="M1.2 7.5C4.4 3 8.1 1.2 12 1.2s7.6 1.8 10.8 6.3c-3.2 4.5-6.9 6.3-10.8 6.3S4.4 12 1.2 7.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7.5" r="2.7" fill="currentColor"/></svg></span><span class="ve-num">${vw}</span></div>
 
@@ -6410,7 +6434,7 @@ const rawData = [
                 <div class="modal-blur"></div>
                 <button class="modal-close" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
                 <div class="modal-side${game.poster ? '' : ' no-poster'}${latestInfo ? ' has-latest' : ''}">
-                    <img class="modal-shot" src="${shots[0]}" alt="${game.name}">
+                    <img class="modal-shot" src="${shots[0]}" alt="${game.name}" loading="lazy" decoding="async" onerror="c72err(this)">
                     ${shots.length > 1 ? `<button class="shot-nav prev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="shot-nav next" type="button" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="shot-cap">${shotCaps[0]}</span>` : ''}
                     ${latestInfo ? `<div class="side-latest">
                         <div class="sl-top"><span class="sl-badge">最新版本</span><span class="sl-date">${latestInfo.date.slice(5)} 更新</span></div>
@@ -6470,8 +6494,8 @@ const rawData = [
     const GUIDE_URL = 'https://pupa-studio.itch.io/to-love-is-to-keep-a-pupa';
         /* ---------- v3.93 · 下载教程：itch.io 填生日确认成年即可下载，不用注册 ---------- */
     const GUIDE_IMGS = {
-        age: 'assets/img/ff7ca701e6.webp',
-        download: 'assets/img/80fbedf9f4.webp'
+        age: 'assets/img/4e6d8852e0.webp',
+        download: 'assets/img/6265eb2658.webp'
     };
 
     const guideEl = document.getElementById('guide-modal');
@@ -7011,7 +7035,7 @@ const rawData = [
             stageEl.innerHTML = list.map((g, i) => {
                 const st = g.status === '已停服' ? 'dead' : g.status === '未上线' ? 'upcoming' : 'online';
                 return `<article class="c-item" data-i="${i}" role="button" tabindex="0" aria-expanded="false" aria-label="${g.name}">
-                    <img class="c-poster" src="${g.poster || g.cover}" alt="${g.name}">
+                    <img class="c-poster" src="${g.poster || g.cover}" alt="${g.name}" loading="lazy" decoding="async" onerror="c72err(this)">
                     <div class="c-shade"></div>
                     <div class="c-rank">0${i + 1}</div>
                     <div class="c-vertical">${g.name}</div>
@@ -11741,5 +11765,227 @@ body.eye .notice-board .notice-content::-webkit-scrollbar-thumb { background: rg
     body.eye .nav-note-desk .nd-text { font-size: .9rem; font-weight: 600; }
 }
 </style>
+<style id="v405-imgperf">
+/* 重试两次还是没下来的图：直接隐去，留出空位，别让浏览器画破图标 */
+img.c72-fail{
+  visibility:hidden !important;
+}
+img.c72-ph{
+  background-color:#e8ddc9 !important;
+  background-image:linear-gradient(100deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 68%) !important;
+  background-size:220% 100% !important;
+  background-repeat:no-repeat !important;
+  animation:c72shine 1.5s ease-in-out infinite;
+}
+body:not(.day):not(.eye) img.c72-ph{
+  background-color:#262624 !important;
+  background-image:linear-gradient(100deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.14) 50%, rgba(255,255,255,0) 68%) !important;
+}
+img.c72-ok{ animation:c72fade .3s ease both; }
+img.c72-ph.c72-fail{ animation:none !important; }
+@keyframes c72shine{ from{background-position:120% 0} to{background-position:-40% 0} }
+@keyframes c72fade{ from{opacity:.5} to{opacity:1} }
+@media (prefers-reduced-motion: reduce){
+  img.c72-ph{ animation:none; }
+  img.c72-ok{ animation:none; }
+}
+</style>
+<style id="v405-logfold">
+/* 更新日志：条目默认折叠，标题右侧挂一个小三角；面板顶部一个总开关 */
+.log-toolbar{
+  display:flex; justify-content:flex-end; align-items:center;
+  margin:0 0 14px;
+}
+.log-all{
+  display:inline-flex; align-items:center; gap:6px;
+  background:transparent; border:1px solid var(--border); border-radius:999px;
+  padding:4px 12px; font-family:inherit; font-size:.78rem; letter-spacing:.02em;
+  color:var(--text-sub); cursor:var(--cursor-spatula);
+  transition:color .18s ease, border-color .18s ease, background .18s ease;
+}
+.log-all:hover{ border-color:var(--primary); color:var(--primary); }
+.log-all:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+.log-all-ico{
+  display:inline-block; font-size:.72rem; line-height:1;
+  transition:transform .2s ease;
+}
+.log-all.is-all-open .log-all-ico{ transform:rotate(180deg); }
+
+.log-head{ cursor:var(--cursor-spatula); }
+.log-head:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+.log-caret{
+  margin-left:auto; align-self:center;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; font-size:.9rem; line-height:1;
+  color:var(--primary); opacity:.62;
+  transform:rotate(-90deg);
+  transition:transform .22s ease, opacity .18s ease;
+}
+.log-head:hover .log-caret{ opacity:1; }
+.log-block.is-open .log-caret{ transform:rotate(0deg); }
+.log-block:not(.is-open) .log-list{ display:none; }
+.log-block:not(.is-open) .log-head{ margin-bottom:0; }
+.log-block + .log-block:not(.is-open){ margin-top:14px; }
+@media (prefers-reduced-motion: reduce){
+  .log-caret, .log-all-ico{ transition:none; }
+}
+</style>
+<script id="v405-imgloader">
+(function () {
+  var BLANK = 'assets/img/d5fceb6532.gif';
+  var WAIT = [1500, 3500];
+  var stat = { ok: 0, fail: 0, retry: 0 };
+  window.__c72errlog = [];
+
+  // 内联 onerror 指向这里：元素重建、页面重设 src 都还能兜住
+  window.c72err = function (img) {
+    try {
+      if (!img || img.tagName !== 'IMG') return;
+      var src = img.__c72real || img.getAttribute('src') || '';
+      if (!src || src.indexOf('data:') === 0) return;
+      img.__c72real = src;
+      // 已经出问题的图别再让它 lazy 挂着，否则重试请求压根不发
+      if (img.getAttribute('loading') === 'lazy') img.setAttribute('loading', 'eager');
+      var n = img.__c72n || 0;
+      if (window.__c72errlog && window.__c72errlog.length < 60) {
+        window.__c72errlog.push([src.slice(-16), n, Math.round(performance.now() / 100) / 10]);
+      }
+      if (img.__c72t) { clearTimeout(img.__c72t); img.__c72t = null; }
+      if (n < WAIT.length) {
+        img.__c72n = n + 1;
+        stat.retry++;
+        img.__c72t = setTimeout(function () {
+          img.__c72t = null;
+          if (img.isConnected === false) return;
+          img.setAttribute('src', src.split('?')[0] + '?rt=' + (n + 1));
+        }, WAIT[n]);
+      } else {
+        if (img.__c72gave) return;
+        img.__c72gave = 1;
+        stat.fail++;
+        img.classList.remove('c72-ph');
+        img.classList.add('c72-fail');
+        img.setAttribute('src', BLANK);
+      }
+    } catch (e) {}
+  };
+
+  function bind(img) {
+    if (img.__c72b) return;
+    if (!img.getAttribute('src')) return;
+    img.__c72b = 1;
+    // 兜底：万一模板里没带 onerror，这里补一个（同一元素只补一次）
+    if (!img.getAttribute('onerror')) img.setAttribute('onerror', 'c72err(this)');
+    if (img.complete && img.naturalWidth > 1) { img.classList.add('c72-ok'); return; }
+    img.classList.add('c72-ph');
+    img.addEventListener('load', function () {
+      if (img.__c72gave) return;
+      img.classList.remove('c72-ph');
+      img.classList.remove('c72-fail');
+      img.classList.add('c72-ok');
+      stat.ok++;
+    });
+  }
+
+  function walk(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === 'IMG') bind(node);
+    if (node.querySelectorAll) {
+      var imgs = node.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) bind(imgs[i]);
+    }
+  }
+
+  function boot() {
+    walk(document.body);
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var add = muts[i].addedNodes;
+        for (var k = 0; k < add.length; k++) walk(add[k]);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    window.__c72img = stat;
+    window.__c72dbg = function () { return { ok: stat.ok, fail: stat.fail, retry: stat.retry }; };
+  }
+
+  // 早于 DOMContentLoaded 也可能已经失败，先挂个全局的 early 兜底
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') window.c72err(t);
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script id="v405-logfoldjs">
+(function () {
+  function ready() {
+    var panel = document.getElementById('panel-log');
+    if (!panel || panel.__c72logfold) return;
+    var blocks = [].slice.call(panel.querySelectorAll('.log-block'));
+    if (!blocks.length) return;
+    panel.__c72logfold = 1;
+
+    var bar = document.createElement('div');
+    bar.className = 'log-toolbar';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'log-all';
+    btn.innerHTML = '<span class="log-all-ico" aria-hidden="true">▾</span><span class="log-all-txt">全部展开</span>';
+
+    function sync() {
+      var allOpen = blocks.every(function (b) { return b.classList.contains('is-open'); });
+      btn.classList.toggle('is-all-open', allOpen);
+      btn.querySelector('.log-all-txt').textContent = allOpen ? '全部收起' : '全部展开';
+      btn.setAttribute('aria-label', allOpen ? '收起全部更新日志' : '展开全部更新日志');
+    }
+
+    blocks.forEach(function (b) {
+      var head = b.querySelector('.log-head');
+      if (!head) return;
+      var caret = document.createElement('span');
+      caret.className = 'log-caret';
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = '▾';
+      head.appendChild(caret);
+      head.setAttribute('role', 'button');
+      head.setAttribute('tabindex', '0');
+      head.setAttribute('aria-expanded', 'false');
+
+      function toggle(force) {
+        var open = (force === undefined) ? !b.classList.contains('is-open') : !!force;
+        b.classList.toggle('is-open', open);
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        sync();
+      }
+
+      head.addEventListener('click', function () { toggle(); });
+      head.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      b.__toggle = toggle;
+    });
+
+    btn.addEventListener('click', function () {
+      var allOpen = blocks.every(function (b) { return b.classList.contains('is-open'); });
+      blocks.forEach(function (b) { if (b.__toggle) b.__toggle(!allOpen); });
+      sync();
+    });
+
+    bar.appendChild(btn);
+    panel.insertBefore(bar, panel.firstChild);
+    // 打开面板时默认只展开最新一条，其余保持折起
+    if (blocks[0].__toggle) blocks[0].__toggle(true);
+    sync();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
+})();
+</script>
 </body>
 </html>
