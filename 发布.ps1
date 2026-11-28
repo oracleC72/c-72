@@ -1,7 +1,8 @@
 ﻿param(
     [string]$Message = '',
     [string]$Token = $env:GH_TOKEN,
-    [switch]$Single          # 加 -Single 就退回老的「单个 33MB index.html」方式
+    [switch]$Single,          # 加 -Single 就退回老的「单个 33MB index.html」方式
+    [string[]]$ImgArgs = @()  # 透传给拆图脚本，例如 -ImgArgs '--portrait','520','--landscape','640','--q','74','--rebuild','--prune'
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot                       # 这个脚本所在目录 = git 仓库（线上\）
@@ -20,7 +21,9 @@ if ($Single) {
     git -C $root add index.html CNAME
 } else {
     # 默认：index.html 约 0.7MB，图片拆到 assets/img/，按需加载、可以单独缓存。
-    python (Join-Path $root '拆图上线.py') $latest.FullName $root
+    # 拆图默认走增量：库里已有的图直接复用，只有新图/换过参数的图才会重写重传。
+    $pyArgs = @((Join-Path $root '拆图上线.py'), $latest.FullName, $root) + $ImgArgs
+    python @pyArgs
     if ($LASTEXITCODE -ne 0) { throw '拆图失败：检查 python 和 Pillow 是否可用' }
     git -C $root add -A -- index.html assets CNAME
 }
