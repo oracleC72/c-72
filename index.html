@@ -5523,6 +5523,7 @@ body.eye .modal-main .cta-tab:hover {
 
     /* 二游的最新版本：每个词条手工核过官网 / TapTap，date 是版本上线日 */
     const LATEST = {
+        "燕云十六声": { ver: "2.9.5B「清秋乐游原」", date: "2026-12-04", note: "12-04 全新活动「雀有此理」到 12-25 04:59，与雀友同台较艺，可得麻将牌背外观【长乐未央】、题跋【龙七对】、侠名【雀友此理】、置景【灯末阑】；同版本上「花间十二客」套装【凌波踏月】（2580 长鸣珠，可拆分染色）与限时发型【玉露香】，12-25 还有二周年版本「破界」。" },
         "原神": { ver: "7.2「坏灭肇始之时」", date: "2026-11-04", note: "判罚之钉落进至冬，七国势力在雪原集结；7.3「她所眷爱的世界」定在 12-16，魔王任务第七、八幕，至冬女皇安娜丝塔夏进场；12-14 起瑞幸联动。" },
         "崩坏：星穹铁道": { ver: "4.7「此刻，将群星付之一笑」", date: "2026-11-11", note: "4.7 主线与限定卡池一起开，版本活动排到 12 月中；4.8 定在 12-23，和《绝区零》联动，Ellen 与 Astra 进卡池。" },
         "绝区零": { ver: "3.4「长日终尽」", date: "2026-12-02", note: "12-02 上线：新虚狩「挽昼」，联动「知更鸟」登录就送；联动活动「戏梦不知归处」到 2027-01-20，卡芙卡 2027-01-01 进调频。" },
@@ -6636,6 +6637,8 @@ const rawData = [
         const isUpcoming = game.status === '未上线';
         const isDead = game.status === '已停服';
         // 因为新版本 / 新活动被顶上前排的：挂一枚角标，免得看着像刚上线
+        const recentAct = (game.status === '已上线' && game.date) ? activityDate(game) : '';
+        const bumped = !!recentAct && recentAct !== game.date;
         const actClip = bumped ? `<div class="act-clip">新活动更新 ${recentAct.slice(5)}</div>` : '';
         const statusCls = isDead ? 'dead' : isUpcoming ? 'upcoming' : 'online';
         const statusText = statusLabel(game);
