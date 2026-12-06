@@ -4130,6 +4130,14 @@ body.eye .modal-side.plate-light.plate-light::after {
     letter-spacing: .01em; padding-top: 4px;
 }
 .log-block.is-open .log-brief { color: var(--primary); margin-bottom: 12px; }
+/* v4.16 补丁 · 亮色 / 护眼主题下这句正文别再用夜里的浅灰，换成深墨 */
+body.day .log-brief { color: #43331f; }
+body.eye .log-brief { color: #2f3d28; }
+body.day .log-brief::before { background: #b98f4e; }
+body.eye .log-brief::before { background: #7f9270; }
+body.day .log-block:not(.is-open) .log-head:hover + .log-brief { color: #ea580c; }
+body.eye .log-block:not(.is-open) .log-head:hover + .log-brief { color: #417a4e; }
+body.day .log-brief-toggle, body.eye .log-brief-toggle { opacity: 0.8; }
 .log-block:not(.is-open) .log-brief { cursor: var(--cursor-spatula); }
 .log-block:not(.is-open) .log-head:hover + .log-brief { color: #fb923c; }
 /* v4.15 · 带正文的条目：正文前一颗圆点、后面一颗圆形小三角，点了就地展开
