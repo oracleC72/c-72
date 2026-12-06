@@ -1,5 +1,96 @@
 <!--
   ===========================================================================
+  C-72 自助馆 · v4.12（2026-12-06）· 日志页合并
+  基线：v4.11 · 对外版本 v1.2.6（合并后口径）
+  1. 日志页原来拆成了 1.2.6 / 1.2.7 / 1.2.8 / 1.2.9 四条，现并回一条 v1.2.6，
+     正文只留一句「更新核对站内游戏信息」。
+  2. 细则默认折叠，点前面的小三角展开（details/summary），里面是原来那批条目。
+  3. 新增 CSS #v412-log：三角、悬停变色、展开后列表间距。
+  4. 其余未动。
+  ===========================================================================
+ -->
+<!--
+  ===========================================================================
+  C-72 自助馆 · v4.11（2026-12-06）· 独游在研条目核对，更新 6 条
+  基线：v4.10 · 对外版本 v1.2.9
+  1. 《atana》按摩点 2026-11-29 的官方更新，补上「暂定 12 月 15 日在 Steam 上线」，
+     date 落 2026-12-15，另记 12-01 至 12-07 的小范围非公开测试。
+  2. 《它色：第零类接触》补官方发行窗口 2027 年第一季度，记 10-27 至 11-12 尖叫游戏节 Playtest。
+  3. 《圣歌德嘉的挽歌》档期口径由「2027 年 4 月」改为「2027 年第二季度」（Steam 现行标法）。
+  4. 《蝼蚁之城》限时 Demo 已于 11-10 结束，摘掉「可试玩」绿签，intro 重写，补备注。
+  5. 《孤星之潮》改记为 Steam Playtest：8-15 起、持续到 12-31 23:59，仅简中、前 8 章。
+  6. 《古剑》补「发售日未公布」，备注原有 7 月线下试玩、科隆展信息保留。
+  7. 其余在研独游（虞州的罪羊、雨蛙天、楼兰：诅咒之沙、雾隐、今夜为您特调、群魔死欲之山、
+     长乐夜前夕、爱人如养虫、灰烬溪、姐姐恋爱法则、颠倒志怪、落幕之前）核对后无变动，一律没动。
+  8. 排掉三条「标着已上线、日期却挂在未来」的老数据：《乌合之众》（其实只有 Demo）、
+     《明月的女儿》（已延期到 2027）、《艾希：续》（2027-05-01 定档，dev 从「新闻消息」改回 ICEY Studio），
+     全部退回未上线，不再霸占首屏。
+  9. 排序重做：默认档改名「最近更新」，只有现在真能玩到的才算已上线，按「上次动静」从新到旧
+     ——新上线看上线日，老菜看最近一版更新时间，取更近的那天；未上线、只有 Demo、日期在未来的
+     一律沉底。靠新版本顶上来的老菜，卡片多一行「最近更新」，免得让人误会是这几天才上线。
+ 10. 顺手修了回执栏排版：标签不再被长文案挤成竖排，值改成右对齐自动换行。
+  ===========================================================================
+ --><!--
+  ===========================================================================
+  C-72 自助馆 · v4.10（2026-12-06）· 新增《虚环》
+  基线：v4.09 · 对外版本 v1.2.8
+  1. 新增《虚环》（腾讯 CDD，二游，未上线）：V 圈题材策略养成，2024-08-04 首曝，
+     二测「满月回」2026-11-09 开招募，官方口径预计 2027 上线；
+     官网 https://vo.qq.com/ ，图标用官网 512 分享卡，海报用官方二测宣传主视觉；
+     腾讯游戏的厂商列表里也补了《虚环》。
+  2. 《弧光猎人》查过了，不算国产：研发是瑞典 Embark Studios（腾讯参与联合开发、负责国服代理，
+     走的是进口游戏版号），按站里「国产游戏」的口径没有收，等库主决定要不要破例。
+  3. 只动了这两处数据和注释、日志，其余未动。
+  ===========================================================================
+ --><!--
+  ===========================================================================
+  C-72 自助馆 · v4.09（2026-12-06）· 新增《不完全燃烧》《烽火十四》，二游版本信息刷新
+  基线：v4.08 · 对外版本 v1.2.7
+  1. 新增《不完全燃烧》（库洛，二游，未上线）：12-03 全球首曝，12-25 开 PC 技术性测试；
+     官网 https://bnb.kurogames.com/ ，图标取官网 favicon-256，海报取官方首曝主视觉；
+     厂商库里也补进了库洛游戏的在研列表。
+  2. 新增《烽火十四》（烽火工作室，独立，未上线）：抗战题材单机剧情射击，发售日官方写「即将宣布」；
+     链接按用户要求直接挂 Steam 商店页当官网，图标/海报取 Steam 商店图。
+  3. 二游「最新版本」刷新 23 条，改的是已上线或有官方新档期的：
+     绝区零 3.4（12-02）、明日方舟「星星不愿入睡」（12-02）、白荆回廊 12-03 版本、
+     星塔旅人 12-04、二重螺旋 12-01、夜幕之下 12-03、闪耀暖暖 12-03 生日版、
+     忘却前夜 2.7（11-30）；其余只在 note 里补下一个档期（原神 7.3 12-16、星铁 4.8 12-23、
+     鸣潮 4.0 12-22、1999 4.2 12-10、阴阳师 12-09、P5X 5.5.2 12-10、异环 1.6 前瞻 12-09）。
+  4. 燕云十六声新版本、遗忘之海联动都还没上，按用户要求这轮不动。
+  ===========================================================================
+ --><!--
+  ===========================================================================
+  C-72 自助馆 · v4.08（2026-12-06）· 站内资料核对：星布谷地已上线、异人之下定档 12-17
+  基线：v4.07 · 对外版本 v1.2.6
+  1. 《星布谷地》已于 2026-12-04 09:00 全平台公测（PC / iOS / Android，同账号三端数据互通），
+     状态由「未上线」改为「已上线」，补平台与官方公测备注；
+  2. 《异人之下》定档 12-17 全平台公测，上线时间由「2026-12」精确到 2026-12-17，补预约量与平台口径；
+  3. 《白银之城》日期本来就对（12-14），只补备注：全球公测、预下载 12-11；
+  4. 《吉时已到》补一条进度：12 月要在 bilibili「游先看」做小规模试玩，发售日仍未公布；
+  5. 其余「未上线」条目逐条复核过一轮官方口径，本次没查到新定档，保持原样；
+  6. 只动了这四条数据、日志块和这段注释，其余未动。
+  ===========================================================================
+ --><!--
+  ===========================================================================
+  C-72 自助馆 · v4.07（2026-11-29）· 顶栏「今日一签」挤不下时只留印章两个字
+  基线：v4.06 · 对外版本 v1.2.5（这条还没发布）
+  1. 1440~1700 这段宽度，导航项加上小签会把「店长留言 / 大纲」压成两行；
+     小签自己被 max-width 285 卡住后只剩一截红章竖着堆，后面的「翻回来看」贴到别的字上；
+  2. 小签在所有宽度下都停在导航栏正中：外面那层 .fr-slot 改回绝对定位 + flex 居中，
+     它不占位，所以不再跟导航项抢位置、也不会把「店长留言 / 大纲」挤到下一行；
+  3. 装不下就收成只剩印章（「大吉 / 中吉 / 小吉」都是两个字）。判断改量「中线两侧近的那一边 × 2」，
+     不是量空隙总宽 —— 小签是居中的，两边剩得不对称时总宽够了照样会撞；
+  4. 紧凑态的选择器都带 .navbar 提权，否则会输给下面 @media(max-width:1700px) 里同权重那条，
+     那就是 1440 下印章被挤成 16px 的原因；
+  5. 布局是逐步稳定的（字体、图片、侧栏渲染完导航项才定宽），resize / 字体就绪 / load 都只当触发，
+     真正量的时候连跑五拍（0/120/320/700/1200ms），再挂一个导航栏自己的 ResizeObserver；
+  6. 实测（无头 Chrome，2026-11-29）：1024～1778 只剩印章（宽 63，偏移 0），1878 起全展开（347），
+     全程中线偏差 0px；1024/1280 下导航本身横溢出是 v4.06 就有的老问题，不是这次改出来的；
+  7. 只动了 .fr-slot / .fr-compact 那几条 CSS、fitRibbon 相关几行和一条悬停提示，其余未动。
+  ===========================================================================
+ -->
+<!--
+  ===========================================================================
   C-72 自助馆 · v4.06（2026-11-28）· 对外版本 v1.2.5
   基线：v4.05
   1. A-Z 索引的汉字首字母表从 90 个字补到 GB2312 全表（6763 字），
@@ -1518,6 +1609,30 @@
             pointer-events: none;
         }
         .status-clip.upcoming { background: var(--cheese); color: #000; }
+        /* v4.14 · 新活动角标：因为版本 / 活动更新被顶到前排的老菜，右上角挂一枚小签
+           三套主题各取一套色（夜 / 日 / 护眼），不写死橙色 */
+        .act-clip {
+            --act-c1: #fbbf24; --act-c2: #f97316; --act-fg: #1c1917;
+            --act-shadow: rgba(249,115,22,0.38);
+            position: absolute; top: -14px; right: 14px; z-index: 10;
+            font-size: 0.7rem; font-weight: 900; letter-spacing: 0.3px; white-space: nowrap;
+            padding: 5px 11px; border-radius: 999px;
+            background: linear-gradient(180deg, var(--act-c1) 0%, var(--act-c2) 100%);
+            color: var(--act-fg);
+            border-top: 1px solid rgba(255,255,255,0.55);
+            box-shadow: 0 4px 12px var(--act-shadow), 0 2px 4px rgba(0,0,0,0.28);
+            pointer-events: none;
+        }
+        body.day .act-clip {
+            --act-c1: #fb923c; --act-c2: #ea580c; --act-fg: #fff7ed;
+            --act-shadow: rgba(234,88,12,0.26);
+            border-top-color: rgba(255,255,255,0.7);
+        }
+        body.eye .act-clip {
+            --act-c1: #93b16a; --act-c2: #4f7a45; --act-fg: #f7fbf0;
+            --act-shadow: rgba(65,122,78,0.24);
+            border-top-color: rgba(255,255,255,0.55);
+        }
 
         /* ===================== v3.91 · 窗口小眼睛：这台设备点开过这张卡几次 ===================== */
         /* 详情弹窗：封面下半截压一层「最新版本」独立面板 */
@@ -1746,8 +1861,8 @@
         .receipt-divider { border-top: 1px dashed #a8a29e; margin: 8px 0; }
 
         .receipt-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px; }
-        .receipt-label { color: #57534e; }
-        .receipt-val { font-weight: bold; }
+        .receipt-label { color: #57534e; white-space: nowrap; flex-shrink: 0; margin-right: 6px; }
+        .receipt-val { font-weight: bold; min-width: 0; text-align: right; overflow-wrap: anywhere; }
         .receipt-val.online { color: #15803d; }
         .receipt-val.upcoming { color: #b45309; }
         .receipt-val.dead { color: #b91c1c; }
@@ -2440,7 +2555,10 @@
         /* ===================== 今日运势：导航栏里的大字签 ===================== */
         /* 居中不借 transform：translate 跟 rotate 一起用的时候，位移会落在"旋转后的坐标系"里，
            晃起来就是又转又飘。改成外层槽位 flex 居中，小签自己一点 transform 都不沾，才是原地打转 */
-        .fr-slot { display: contents; }
+        .fr-slot {
+            display: flex; position: absolute; inset: 0; z-index: 1;
+            align-items: center; justify-content: center; pointer-events: none;
+        }
         @media (min-width: 1701px) {
             .fr-slot {
                 display: flex; position: absolute; inset: 0; z-index: 1;
@@ -2451,16 +2569,29 @@
                 margin: 0; max-width: 620px; padding: 7px 14px; font-size: .92rem; pointer-events: auto;
             }
         }
-        /* 窗口不够宽时居中会压到菜单上，退回紧跟菜单右侧排 */
+        /* v4.07：小签在所有宽度下都停在导航栏正中（外面那层 .fr-slot 负责居中，
+           它不占位，所以不再挤压导航项）；装不下时由 fitRibbon 收成只剩印章 */
         @media (max-width: 1700px) {
-            .navbar .fortune-ribbon { position: static; left: auto; top: auto; transform: none; margin: 0 0 0 18px; }
+            .navbar .fortune-ribbon { position: static; left: auto; top: auto; transform: none; margin: 0; max-width: min(620px, 46vw); }
         }
         @media (max-width: 820px) { .navbar .fortune-ribbon { display: none !important; } }
         .fortune-ribbon .fr-seal { font-size: .84rem; padding: 3px 9px; }
         .fortune-ribbon .fr-yi { font-size: .78rem; }
         .fortune-ribbon .fr-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* ===================== 到此一游：长绳吊在页面右侧，不再自己晃 ===================== */
+                /* v4.07：顶栏这条小签挤不下时就只留「中吉」两个字（印章本身），
+           挤得下才展开「今日宜 … / 翻回来看 ↗」。
+           判断不靠视口宽度猜，直接量导航栏里除它以外那些兄弟元素的真实占位 ——
+           各个断点下导航项宽度都不一样，写死阈值得一个一个试。 */
+        .fortune-ribbon .fr-seal { flex: 0 0 auto; white-space: nowrap; }
+        /* 注意：下面那条 @media(max-width:1700px) 里的 .navbar .fortune-ribbon 把 flex 设成了
+           0 1 auto / min-width:0，同权重会盖掉这里，所以选择器统一带 .navbar 提权。 */
+        .navbar .fortune-ribbon.fr-compact { max-width: none; padding: 4px 7px; gap: 0; flex: 0 0 auto; min-width: max-content; }
+        .navbar .fortune-ribbon.fr-compact .fr-txt,
+        .navbar .fortune-ribbon.fr-compact .fr-yi { display: none; }
+
+
+/* ===================== 到此一游：长绳吊在页面右侧，不再自己晃 ===================== */
         .visit-hang {
             top: 70px; margin-left: 0;
             right: clamp(16px, calc((100vw - 1400px) / 2 - 30px), 262px);
@@ -3993,6 +4124,41 @@ body.eye .modal-side.plate-light.plate-light::after {
 .log-jump:hover { color: #fb923c; }
 /* v3.80：手机端 .notice-desc.sub 整条被藏起来了，店长留言的说明改挂 .note-p */
 .note-p { font-size: .85rem; color: var(--text-sub); margin-top: 6px; }
+/* v4.12 · 日志条目：默认只露一句话，点标题行的小三角看细则（沿用 is-open 折叠） */
+.log-brief {
+    font-size: .92rem; line-height: 1.75; color: #e7e5e4;
+    letter-spacing: .01em; padding-top: 4px;
+}
+.log-block.is-open .log-brief { color: var(--primary); margin-bottom: 12px; }
+.log-block:not(.is-open) .log-brief { cursor: var(--cursor-spatula); }
+.log-block:not(.is-open) .log-head:hover + .log-brief { color: #fb923c; }
+/* v4.15 · 带正文的条目：正文前一颗圆点、后面一颗圆形小三角，点了就地展开
+   （右侧那颗 .log-caret 照旧保留，两种都能点） */
+.log-brief {
+    position: relative; padding-left: 15px;
+    cursor: var(--cursor-spatula);
+}
+.log-brief::before {
+    content: ""; position: absolute; left: 2px; top: .72em;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--primary); opacity: .75;
+}
+.log-brief:not(:has(.log-brief-toggle)) { cursor: inherit; }
+.log-brief-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: auto; height: auto; min-width: 0;
+    margin: 0 0 0 4px; padding: 0;
+    background: none; border: 0; border-radius: 3px;
+    font-family: inherit; font-size: 0.9rem; line-height: 1;
+    color: var(--primary); opacity: 0.62;
+    transform: rotate(-90deg);
+    vertical-align: 0.06em;
+    cursor: var(--cursor-spatula);
+    transition: transform .22s ease, opacity .18s ease;
+}
+.log-brief-toggle:hover { opacity: 1; }
+.log-block.is-open .log-brief-toggle { transform: rotate(0deg); }
+.log-brief-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 </style>
 
 <style id="v382-mob">
@@ -4771,7 +4937,24 @@ body.eye .modal-main .cta-tab:hover {
             </div>
 
                     <div class="notice-panel" id="panel-log" hidden>
-                                                                <div class="log-block" id="log-v125">
+                                                                <div class="log-block" id="log-v126" data-collapse="1">
+                                    <div class="log-head">
+                                        <span class="log-ver">v1.2.6</span>
+                                        <span class="log-date">2026-12-06</span>
+                                    </div>
+                                    <div class="log-brief">更新核对站内游戏信息</div>
+                                    <ul class="log-list">
+                                            <li>《星布谷地》更新为已上线，补官方公测信息；《异人之下》补 12-17 全平台公测；《白银之城》补全球公测与预下载时间；《吉时已到》补 12 月小规模试玩进度。</li>
+                                            <li>新收三道菜：《不完全燃烧》（库洛 · 多人动作）、《烽火十四》（抗战题材单机射击）、《虚环》（腾讯 CDD · V 圈策略养成，未上线）。</li>
+                                            <li>刷新二游最新版本：绝区零 3.4、明日方舟、白荆回廊、星塔旅人、二重螺旋、夜幕之下、闪耀暖暖、忘却前夜；并补原神 7.3、星铁 4.8、鸣潮 4.0、1999 4.2 等下一版档期备注。</li>
+                                            <li>独游在研区挨个核了一遍：atana 补 12-15 暂定上线；它色：第零类接触补 2027 年 Q1 档期；圣歌德嘉的挽歌改 2027 年第二季度；蝼蚁之城 Demo 已结束、摘掉可试玩；孤星之潮测试到 12-31；古剑标「发售日未公布」。其余核对后没有变动，没动。</li>
+                                            <li>易次元《服从性测试》《捉鬼师后日谈》改记为已上线，补开发商、标签、简介与平台信息。</li>
+                                            <li>排掉三条误标已上线的老数据：乌合之众（只有 Demo）、明月的女儿（延期 2027）、艾希：续（2027-05-01），退回未上线，不再占首屏。</li>
+                                            <li>排序改成「最近更新」：只把现在能玩到的排前面，按上线日 / 最近版本更新日从新到旧；未上线、只有 Demo 的统一沉到最后。</li>
+                                            <li>回执栏顺手修了排版，标签不再被长文案挤成竖排。</li>
+                                    </ul>
+                                </div>
+                                <div class="log-block" id="log-v125">
                                     <div class="log-head">
                                         <span class="log-ver">v1.2.5</span>
                                         <span class="log-date">2026-11-29</span>
@@ -5129,7 +5312,7 @@ body.eye .modal-main .cta-tab:hover {
                     <div class="sort-wrap">
                         <span class="sort-label">排序</span>
                         <select id="sort-select" class="sort-select" aria-label="排序方式">
-                            <option value="default">上线时间</option>
+                            <option value="default">最近更新</option>
                             <option value="dated">上线时间（含定档）</option>
                         </select>
                     </div>
@@ -5317,70 +5500,76 @@ body.eye .modal-main .cta-tab:hover {
        已上线：写官方上线时间；未上线：写官方定档；官方只开过测试、未公布日期的，写"仅测试，无定档"。
     */
     /* 官方图标：国区 App Store 官方应用图标 / 官网 icon，base64 内嵌，离线可用 */
-    const ICONS = {"一盏秋声：锦衣卫":"assets/img/5e12d12344.webp","捉鬼师后日谈":"assets/img/f2cf52f273.webp","服从性测试":"assets/img/0755322d80.webp","奥比岛":"assets/img/fe1d7f56a4.webp","洛克王国":"assets/img/57062d033f.webp","皮卡堂":"assets/img/383b24c7fb.webp","QQ炫舞":"assets/img/661598c5b9.webp","QQ飞车":"assets/img/a9d0bc836f.webp","万王之王":"assets/img/64ac65c33a.webp","勇者之路精灵物语":"assets/img/13e9fe06d0.webp","勇者之路双人速升版":"assets/img/8827b46944.webp","勇者之路精灵物语速升版":"assets/img/4fc86d5cc5.webp","大便超人：整蛊木偶":"assets/img/0c735ee6f3.webp","天涯明月刀":"assets/img/1496092a26.webp","天涯明月刀·世界":"assets/img/6b1354a98a.webp","新天龙八部":"assets/img/2145f3661a.webp","天龙八部手游":"assets/img/0cc906dabf.webp","奥奇传说":"assets/img/a527ceecca.webp","奥拉星":"assets/img/2c1ea2c26f.webp","奥比岛：梦想国度":"assets/img/6ba8d29f2e.webp","完美世界":"assets/img/244daa9d54.webp","完美世界：诸神之战":"assets/img/b66a449240.webp","小花仙：拉贝尔之约":"assets/img/9daf5707d2.webp","小飞人":"assets/img/2bbb95351c.webp","弹弹堂":"assets/img/75a23b9954.webp","新弹弹堂":"assets/img/ed1bf14068.webp","征途":"assets/img/0902f4ca04.webp","摩尔庄园":"assets/img/8a21dcfac7.webp","梦幻西游":"assets/img/713bca9d6e.webp","梦幻西游：再续前缘":"assets/img/f533868242.webp","皮卡堂之梦想起源":"assets/img/ccffa0c857.webp","穿越火线":"assets/img/17a852cbcf.webp","穿越火线-枪战王者":"assets/img/0700e2b0df.webp","诛仙":"assets/img/8ba4ca131d.webp","诛仙2":"assets/img/983c7b75b1.webp","梦幻新诛仙：轻享":"assets/img/54c95b9954.webp","梦幻新诛仙":"assets/img/745320efc3.webp","诛仙世界":"assets/img/a0e93c4509.webp","新盗墓笔记":"assets/img/d973bf3040.webp","赛尔号":"assets/img/3620683667.webp","问道":"assets/img/2e45cfa637.webp","魔域":"assets/img/4b2d831ffe.webp","Cytus":"assets/img/bb9c80c6c6.webp","Cytus II":"assets/img/f0f2637008.webp","一念逍遥":"assets/img/f54515943b.webp","万象物语":"assets/img/d7610a26ae.webp","三伏":"assets/img/6b4d4839fc.webp","三角洲行动":"assets/img/d7004029dd.webp","中国式家长":"assets/img/d45eb60264.webp","乌合之众":"assets/img/cfe98cad0f.webp","他人世界末":"assets/img/6410a39ca6.webp","侠之道":"assets/img/e7d3c43cf5.webp","动物迷城":"assets/img/79011d9775.webp","动物餐厅":"assets/img/aa969f61ad.webp","千禧梦":"assets/img/e20afb2432.webp","古剑奇谭":"assets/img/c1ba44d220.webp","古剑奇谭2":"assets/img/f9f24cdff0.webp","古龙风云录":"assets/img/e6e80a2901.webp","哀鸿：城破十日记":"assets/img/769b5a3100.webp","圣歌德嘉的挽歌":"assets/img/a2d6b08935.webp","大侠立志传：碧血丹心":"assets/img/032f17c105.webp","大家饿餐厅":"assets/img/672dbcfdb4.webp","天地劫：幽城再临":"assets/img/6b7fde528b.webp","失落城堡":"assets/img/70581366cb.webp","失落城堡2":"assets/img/e4a75bd617.webp","头七":"assets/img/fecc000e02.webp","奇迹暖暖":"assets/img/26a1b32a40.webp","闪耀暖暖":"assets/img/e422a1e16d.webp","如鸢":"assets/img/90afc49bc2.webp","少女前线":"assets/img/c37d308f4c.webp","山海旅人":"assets/img/9b73503bc5.webp","山海旅人2":"assets/img/0094220edf.webp","帕斯卡契约":"assets/img/30e42b63b1.webp","幻境双生":"assets/img/8c2f5e5fb8.webp","影之刃零":"assets/img/d488b93cf8.webp","戴森球计划":"assets/img/c394212c0c.webp","执剑之刻":"assets/img/3d4bf38539.webp","摇光录：乱世公主":"assets/img/f604b32620.webp","文字游戏":"assets/img/be5c34d09d.webp","旅行串串":"assets/img/7ec8395766.webp","旧日传说":"assets/img/76f8d5edf8.webp","明月的女儿":"assets/img/0a80ee21dd.webp","明末：渊虚之羽":"assets/img/5f7e57c279.webp","暗影火炬城":"assets/img/292a25ce07.webp","月华辉映之刻":"assets/img/319d338af4.webp","杀死影子":"assets/img/be9d4aa9a0.webp","杖剑传说":"assets/img/e72669b1d5.webp","枪火重生":"assets/img/940703a71a.webp","桃源村日志":"assets/img/c40c259628.webp","梦中的你":"assets/img/94a30d5c60.webp","楼下的早餐店":"assets/img/d10680206f.webp","水银疗养院":"assets/img/fe89e28688.webp","永远的7日之都":"assets/img/74336fab08.webp","汉家江湖":"assets/img/b4a2fc7e9f.webp","江南百景图":"assets/img/0b25ca7e1a.webp","江湖悠悠":"assets/img/f7484b66c2.webp","波西亚时光":"assets/img/ceb09c05af.webp","流言侦探":"assets/img/270d42ebd0.webp","火影忍者":"assets/img/afb448923e.webp","火影忍者：忍者新世代":"assets/img/2407ace403.webp","灵魂潮汐":"assets/img/446670f236.webp","烟火":"assets/img/3a8b2dee36.webp","牧羊人之心":"assets/img/e396eac9fc.webp","画境长恨歌":"assets/img/76d410c43c.webp","疑案追声":"assets/img/1d7edb0c58.webp","绘真·妙笔千山":"assets/img/86d341f3b6.webp","绝对演绎":"assets/img/d10d7a0167.webp","肥鹅健身房":"assets/img/cec1f36fd8.webp","胡桃日记":"assets/img/141f43515d.webp","ICEY":"assets/img/8743a724f5.webp","艾希：续":"assets/img/53d01d5aa5.webp","花亦山心之月":"assets/img/40464be6d7.webp","虞州的罪羊":"assets/img/9048c4514c.webp","逍遥客栈":"assets/img/539d91df20.webp","逸剑风云决":"assets/img/f00c924868.webp","部落与弯刀":"assets/img/32a2a37366.webp","铃兰之剑":"assets/img/e70404e755.webp","阴阳师：妖怪屋":"assets/img/95c922c1b0.webp","阴阳师：百闻牌":"assets/img/aace54163d.webp","阿瑞斯病毒":"assets/img/5b1649fd73.webp","阿瑞斯病毒2":"assets/img/dcf1872e0b.webp","黄老饼梦游惊奇":"assets/img/3d09591966.webp","天天酷跑":"assets/img/dd42fe7c30.webp","保卫萝卜4":"assets/img/6bfa01aad8.webp","乱斗西游2":"assets/img/8f708cbb13.webp","率土之滨":"assets/img/9a6dfe2295.webp","荒野行动":"assets/img/70a1dd7db4.webp","和平精英":"assets/img/d196e1e991.webp","龙族幻想":"assets/img/cb4e1707ca.webp","迷雾侦探":"assets/img/6deea28008.webp","超级幻影猫":"assets/img/d8e0954701.webp","超级幻影猫2":"assets/img/871edf28f2.webp","诡秘之主":"assets/img/1b2ac83a33.webp","1比1人形食玩":"assets/img/db2976b5e8.webp","鬼谷八荒":"assets/img/4055490742.webp","了不起的修仙模拟器":"assets/img/e71ba25013.webp","太吾绘卷：天幕心帷":"assets/img/e93234a5fb.webp","忘却前夜":"assets/img/67764dc777.webp","吉时已到":"assets/img/ad59c8c9dd.webp","古剑奇谭三":"assets/img/986e630616.webp","查无此地":"assets/img/be1eb5160a.webp","楼兰：诅咒之沙":"assets/img/ed2235c3a0.webp","atana":"assets/img/dca17042ab.webp","与君盟":"assets/img/d4b42b921d.webp","东方平野孤鸿":"assets/img/2ed3e49737.png","二重螺旋":"assets/img/50ed34b734.webp","今夜为您特调":"assets/img/983d743081.webp","以闪亮之名":"assets/img/edd32c800b.webp","伊莫":"assets/img/b49ac438d9.webp","剑与远征：启程":"assets/img/12c7bfce40.webp","剑网3":"assets/img/804a45d307.webp","原神":"assets/img/0d0a8ab841.webp","圣歌德嘉的晚钟":"assets/img/95ba0f7489.webp","大多数":"assets/img/306f645ad1.webp","姐姐恋爱法则":"assets/img/d7bc42dc34.png","孤星之潮":"assets/img/45848537e6.webp","它色：第零类接触":"assets/img/65c6c6311d.webp","家有大貓":"assets/img/fcd807b245.webp","少女前线2：追放":"assets/img/2afed011fa.webp","尘白禁区":"assets/img/2693ca8922.webp","崩坏：因缘精灵":"assets/img/e3ba97c6fe.webp","崩坏：星穹铁道":"assets/img/24441346c1.webp","幻塔":"assets/img/fab7b98e57.webp","异人之下":"assets/img/7423d7677c.webp","异环":"assets/img/1a74721c3a.webp","归环":"assets/img/054a4db4e2.webp","归龙潮":"assets/img/689f9aef6b.webp","战双帕弥什":"assets/img/6f9fa3cb5e.webp","新月同行":"assets/img/8a9dd38706.webp","无限大":"assets/img/6241af650c.webp","无限暖暖":"assets/img/654b05f336.webp","明日方舟":"assets/img/3cbb7b76ed.webp","星塔旅人":"assets/img/f6cd70bd2b.webp","星布谷地":"assets/img/168a1716f6.webp","永劫无间":"assets/img/fee06be181.webp","沉没意志":"assets/img/940bd8a88d.png","河洛群侠传":"assets/img/4c00c3ea33.webp","洛克王国：世界":"assets/img/c661215cdb.webp","海边的忘川亭":"assets/img/a5e02d0dc0.webp","深空之眼":"assets/img/026dd4e19d.webp","火山的女儿":"assets/img/9794cece8a.png","灰烬溪AshCreek":"assets/img/6de35dfc9f.webp","燕云十六声":"assets/img/1ea6a0b4a6.webp","爱人如养虫":"assets/img/0488167285.webp","王者荣耀世界":"assets/img/24692b260b.webp","白荆回廊":"assets/img/1b636594b3.webp","白银之城":"assets/img/2680a47b24.webp","第五件遗留物":"assets/img/8294d2bcc5.webp","粒粒的小人国":"assets/img/2929019388.webp","纸房子":"assets/img/292fd22c16.webp","绝区零":"assets/img/182cfcf8f7.webp","苏丹的游戏":"assets/img/493e49e7b0.webp","落幕之前":"assets/img/4c5430b489.webp","蓝色星原：旅谣":"assets/img/8c24bdb100.webp","逆水寒":"assets/img/2d3466f00a.webp","遗忘之海":"assets/img/c8bdcfe128.webp","重返未来：1999":"assets/img/749e2d4de9.webp","长乐夜前夕":"assets/img/32ee4b13bf.webp","阴阳师":"assets/img/139b5bae96.webp","雨蛙天":"assets/img/c68c631d6c.webp","颈椎病":"assets/img/407114c4cf.webp","颠倒志怪":"assets/img/b917abc687.webp","鸣潮":"assets/img/966bac2959.webp","黑神话：悟空":"assets/img/e3cec5183b.webp","崩坏3":"assets/img/0cef8fe4a5.webp","明日方舟：终末地":"assets/img/4276288c30.webp","女神异闻录：夜幕魅影":"assets/img/543699293d.webp","源初之结":"assets/img/159b39c379.webp","万物契约":"assets/img/66bd1fa157.webp","百面千相":"assets/img/aa2c68301c.webp","泡姆泡姆":"assets/img/b07f38d9ac.webp","黑神话：钟馗":"assets/img/ee123f0cfe.webp","迷失岛2：时间的灰烬":"assets/img/24000445fe.webp","南瓜先生2：九龙城寨":"assets/img/9ef5e1e11a.webp","古镜记":"assets/img/bfc95170c4.webp","大江湖：苍龙与白鸟":"assets/img/b59ab33ff8.webp","蝼蚁之城":"assets/img/5c4b5b3f84.webp","忘川风华录":"assets/img/c81b4c00f6.webp","夜幕之下":"assets/img/505697ba36.webp","银与绯":"assets/img/effc5811ff.webp","雾隐":"assets/img/7ce0e026bd.webp","龙魂：学院奇闻":"assets/img/d49999c0dd.webp","群魔死欲之山":"assets/img/57f2a828f3.webp","古剑":"assets/img/5dc9c35ab7.webp","这是我的战争":"assets/img/f29043164c.webp","旅燕归航":"assets/img/0e90755f63.webp","温泉井":"assets/img/8541b97a73.webp","火起雪中寺":"assets/img/b9f9d52f33.webp"};
+    const ICONS = {
+"虚环":"assets/img/3aa6c10158.webp",
+"不完全燃烧":"assets/img/1858458fc3.png",
+"烽火十四":"assets/img/2e18793948.webp","一盏秋声：锦衣卫":"assets/img/c7c52a0947.webp","捉鬼师后日谈":"assets/img/4d77470c54.webp","服从性测试":"assets/img/4a5899a314.webp","奥比岛":"assets/img/80f615e1f9.webp","洛克王国":"assets/img/6d163e95d6.webp","皮卡堂":"assets/img/4a827fcf31.webp","QQ炫舞":"assets/img/7d409a79f3.webp","QQ飞车":"assets/img/cda94d98cf.webp","万王之王":"assets/img/6c7df627dd.webp","勇者之路精灵物语":"assets/img/b4667badb4.webp","勇者之路双人速升版":"assets/img/c3747e6b75.webp","勇者之路精灵物语速升版":"assets/img/28bc450c84.webp","大便超人：整蛊木偶":"assets/img/494671e76b.webp","天涯明月刀":"assets/img/b98a0a36e5.webp","天涯明月刀·世界":"assets/img/ee05232411.webp","新天龙八部":"assets/img/09145801d5.webp","天龙八部手游":"assets/img/a77852a6da.webp","奥奇传说":"assets/img/9be4469490.webp","奥拉星":"assets/img/2a12548ead.webp","奥比岛：梦想国度":"assets/img/1de7576f49.webp","完美世界":"assets/img/3e1d4d0ded.webp","完美世界：诸神之战":"assets/img/42586dfc70.webp","小花仙：拉贝尔之约":"assets/img/4aefc590d3.webp","小飞人":"assets/img/6f9a05a6c9.webp","弹弹堂":"assets/img/e6a941e417.webp","新弹弹堂":"assets/img/4b47aa2dc5.webp","征途":"assets/img/1553e0c635.webp","摩尔庄园":"assets/img/87613d36e7.webp","梦幻西游":"assets/img/f2cc990dff.webp","梦幻西游：再续前缘":"assets/img/f1b3b5ed86.webp","皮卡堂之梦想起源":"assets/img/c71bb23239.webp","穿越火线":"assets/img/217a3b8db3.webp","穿越火线-枪战王者":"assets/img/e1132964fc.webp","诛仙":"assets/img/2fe751d8cf.webp","诛仙2":"assets/img/09492197e0.webp","梦幻新诛仙：轻享":"assets/img/d1e0232b63.webp","梦幻新诛仙":"assets/img/82ef1d5293.webp","诛仙世界":"assets/img/6f2fff3443.webp","新盗墓笔记":"assets/img/61266bec84.webp","赛尔号":"assets/img/7de98654ac.webp","问道":"assets/img/0c27abb104.webp","魔域":"assets/img/93e83deec7.webp","Cytus":"assets/img/d7832f516f.webp","Cytus II":"assets/img/f0fe620b99.webp","一念逍遥":"assets/img/8882bdbbbd.webp","万象物语":"assets/img/8e7ba7367e.webp","三伏":"assets/img/c987f9498e.webp","三角洲行动":"assets/img/d070b2507d.webp","中国式家长":"assets/img/e0f46f6b11.webp","乌合之众":"assets/img/b19817b7a3.webp","他人世界末":"assets/img/68f6588998.webp","侠之道":"assets/img/8443c29409.webp","动物迷城":"assets/img/d62278b307.webp","动物餐厅":"assets/img/a6887bd11d.webp","千禧梦":"assets/img/d911dcbc76.webp","古剑奇谭":"assets/img/e7daa73d7d.webp","古剑奇谭2":"assets/img/cdecd2b54a.webp","古龙风云录":"assets/img/0a0cfcda2a.webp","哀鸿：城破十日记":"assets/img/ab45a15d5c.webp","圣歌德嘉的挽歌":"assets/img/fe394ff23f.webp","大侠立志传：碧血丹心":"assets/img/3262158b39.webp","大家饿餐厅":"assets/img/b094889058.webp","天地劫：幽城再临":"assets/img/0b2d2cf586.webp","失落城堡":"assets/img/f6cdce77ae.webp","失落城堡2":"assets/img/cd3e9fb4ab.webp","头七":"assets/img/85ed18eb9b.webp","奇迹暖暖":"assets/img/1ecd3a2d51.webp","闪耀暖暖":"assets/img/b9b91b8c3a.webp","如鸢":"assets/img/c14b55f258.webp","少女前线":"assets/img/9f73ff9812.webp","山海旅人":"assets/img/52a936f337.webp","山海旅人2":"assets/img/14e1986480.webp","帕斯卡契约":"assets/img/81b4228c8c.webp","幻境双生":"assets/img/6cd2da1db5.webp","影之刃零":"assets/img/9cc5f49c2c.webp","戴森球计划":"assets/img/06ba070104.webp","执剑之刻":"assets/img/d2a0cfb464.webp","摇光录：乱世公主":"assets/img/70db5b0648.webp","文字游戏":"assets/img/1be872857f.webp","旅行串串":"assets/img/da81e1528c.webp","旧日传说":"assets/img/4fef11ff67.webp","明月的女儿":"assets/img/49fd2ca105.webp","明末：渊虚之羽":"assets/img/390759ae33.webp","暗影火炬城":"assets/img/ab849c2378.webp","月华辉映之刻":"assets/img/e17a5629fa.webp","杀死影子":"assets/img/5cb0440a14.webp","杖剑传说":"assets/img/cef086663f.webp","枪火重生":"assets/img/dcf9a93547.webp","桃源村日志":"assets/img/845fcfc3a7.webp","梦中的你":"assets/img/2561485dc6.webp","楼下的早餐店":"assets/img/a4982dd1f7.webp","水银疗养院":"assets/img/0c33ffd2d0.webp","永远的7日之都":"assets/img/7ed0bfb2ab.webp","汉家江湖":"assets/img/f78c431c43.webp","江南百景图":"assets/img/00d8718a99.webp","江湖悠悠":"assets/img/a182bb73d6.webp","波西亚时光":"assets/img/01ce1db65e.webp","流言侦探":"assets/img/ce499ca142.webp","火影忍者":"assets/img/183927e326.webp","火影忍者：忍者新世代":"assets/img/b6e2b5ee2d.webp","灵魂潮汐":"assets/img/23bbebe846.webp","烟火":"assets/img/37d423ece4.webp","牧羊人之心":"assets/img/42b6637f37.webp","画境长恨歌":"assets/img/f6e3aac15d.webp","疑案追声":"assets/img/51f3b4c433.webp","绘真·妙笔千山":"assets/img/aeebf99767.webp","绝对演绎":"assets/img/dd843475dc.webp","肥鹅健身房":"assets/img/eabdb23fa0.webp","胡桃日记":"assets/img/190e2e3ff5.webp","ICEY":"assets/img/ce2ca82ae6.webp","艾希：续":"assets/img/cb1bef2797.webp","花亦山心之月":"assets/img/669c9c3f05.webp","虞州的罪羊":"assets/img/3f0f6bd6f9.webp","逍遥客栈":"assets/img/4a699b6520.webp","逸剑风云决":"assets/img/8bfff54869.webp","部落与弯刀":"assets/img/0e01f39466.webp","铃兰之剑":"assets/img/dbef19f3e8.webp","阴阳师：妖怪屋":"assets/img/cd436bfdd7.webp","阴阳师：百闻牌":"assets/img/f3f60cebca.webp","阿瑞斯病毒":"assets/img/50ec5e623f.webp","阿瑞斯病毒2":"assets/img/f2e444e8f4.webp","黄老饼梦游惊奇":"assets/img/76de0dc3c4.webp","天天酷跑":"assets/img/74042f59aa.webp","保卫萝卜4":"assets/img/8a6bd0a992.webp","乱斗西游2":"assets/img/bd4078ca06.webp","率土之滨":"assets/img/6a41f9df38.webp","荒野行动":"assets/img/b433126b2f.webp","和平精英":"assets/img/de55a14b7f.webp","龙族幻想":"assets/img/2e9ee33dc2.webp","迷雾侦探":"assets/img/6c79d66de5.webp","超级幻影猫":"assets/img/25e52e66b6.webp","超级幻影猫2":"assets/img/b8b5512ea2.webp","诡秘之主":"assets/img/0d44639f05.webp","1比1人形食玩":"assets/img/13e27a59dd.webp","鬼谷八荒":"assets/img/fbd5c5e4f4.webp","了不起的修仙模拟器":"assets/img/c5111f641f.webp","太吾绘卷：天幕心帷":"assets/img/dc02693732.webp","忘却前夜":"assets/img/d8a9c9fc1d.webp","吉时已到":"assets/img/8face70b06.webp","古剑奇谭三":"assets/img/2d5c1605bb.webp","查无此地":"assets/img/466a8d2e9d.webp","楼兰：诅咒之沙":"assets/img/60c2dc12e3.webp","atana":"assets/img/5878b7dec9.webp","与君盟":"assets/img/355a416a27.webp","东方平野孤鸿":"assets/img/2ed3e49737.png","二重螺旋":"assets/img/2c2dd65587.webp","今夜为您特调":"assets/img/b0488788aa.webp","以闪亮之名":"assets/img/7f6b95792e.webp","伊莫":"assets/img/8ce8996190.webp","剑与远征：启程":"assets/img/e49b012357.webp","剑网3":"assets/img/46cee8e747.webp","原神":"assets/img/7ec04aac55.webp","圣歌德嘉的晚钟":"assets/img/9a9177b613.webp","大多数":"assets/img/48120b9cb1.webp","姐姐恋爱法则":"assets/img/d7bc42dc34.png","孤星之潮":"assets/img/867ef76ddc.webp","它色：第零类接触":"assets/img/07157313b3.webp","家有大貓":"assets/img/62ab84c894.webp","少女前线2：追放":"assets/img/cde6644f71.webp","尘白禁区":"assets/img/c28665a706.webp","崩坏：因缘精灵":"assets/img/43e779c514.webp","崩坏：星穹铁道":"assets/img/d98da72883.webp","幻塔":"assets/img/78a6d50bfd.webp","异人之下":"assets/img/10fadd9ae7.webp","异环":"assets/img/d81a7b4ed3.webp","归环":"assets/img/5283f01083.webp","归龙潮":"assets/img/8e0f0151e4.webp","战双帕弥什":"assets/img/2004265bcb.webp","新月同行":"assets/img/f9c0e56dc7.webp","无限大":"assets/img/fe16c253a5.webp","无限暖暖":"assets/img/01763caa02.webp","明日方舟":"assets/img/a3c50ba09e.webp","星塔旅人":"assets/img/636b50dc40.webp","星布谷地":"assets/img/41d3561041.webp","永劫无间":"assets/img/986ee9c22f.webp","沉没意志":"assets/img/940bd8a88d.png","河洛群侠传":"assets/img/77b37e639c.webp","洛克王国：世界":"assets/img/e146bd12a3.webp","海边的忘川亭":"assets/img/c1abf8b390.webp","深空之眼":"assets/img/4108bc4574.webp","火山的女儿":"assets/img/9794cece8a.png","灰烬溪AshCreek":"assets/img/9194c93f9b.webp","燕云十六声":"assets/img/de1f39ff98.webp","爱人如养虫":"assets/img/beb6e92d05.webp","王者荣耀世界":"assets/img/6793e74ecf.webp","白荆回廊":"assets/img/b38408b967.webp","白银之城":"assets/img/2f0ea0534d.webp","第五件遗留物":"assets/img/7a9f4afc64.webp","粒粒的小人国":"assets/img/4b7b03476b.webp","纸房子":"assets/img/98e26f4cd3.webp","绝区零":"assets/img/646eac1195.webp","苏丹的游戏":"assets/img/52fc805194.webp","落幕之前":"assets/img/cc639dcc54.webp","蓝色星原：旅谣":"assets/img/4e494d6b4b.webp","逆水寒":"assets/img/7a3abfcb6d.webp","遗忘之海":"assets/img/d74cfafd89.webp","重返未来：1999":"assets/img/43a4de8d32.webp","长乐夜前夕":"assets/img/bb5d284208.webp","阴阳师":"assets/img/34375d3907.webp","雨蛙天":"assets/img/9da01afed5.webp","颈椎病":"assets/img/ca74d11287.webp","颠倒志怪":"assets/img/fe2dbc9835.webp","鸣潮":"assets/img/c55d66e124.webp","黑神话：悟空":"assets/img/21d075dc7d.webp","崩坏3":"assets/img/5807fa279e.webp","明日方舟：终末地":"assets/img/2643119aa5.webp","女神异闻录：夜幕魅影":"assets/img/b741a62ce6.webp","源初之结":"assets/img/f9e4f7ee4c.webp","万物契约":"assets/img/3a629020e3.webp","百面千相":"assets/img/3833d25fad.webp","泡姆泡姆":"assets/img/84c6879e08.webp","黑神话：钟馗":"assets/img/b60bfec503.webp","迷失岛2：时间的灰烬":"assets/img/35c8993f93.webp","南瓜先生2：九龙城寨":"assets/img/3c64941fa8.webp","古镜记":"assets/img/8c00f7caac.webp","大江湖：苍龙与白鸟":"assets/img/e8db56383a.webp","蝼蚁之城":"assets/img/067d6df4ce.webp","忘川风华录":"assets/img/7f8b5991fe.webp","夜幕之下":"assets/img/74508523a4.webp","银与绯":"assets/img/419b69d408.webp","雾隐":"assets/img/b2361ae52e.webp","龙魂：学院奇闻":"assets/img/9c24118d5b.webp","群魔死欲之山":"assets/img/6596c24d84.webp","古剑":"assets/img/ef4d271c95.webp","这是我的战争":"assets/img/0b61609e41.webp","旅燕归航":"assets/img/f16d1fa4e6.webp","温泉井":"assets/img/022a99fa56.webp","火起雪中寺":"assets/img/fb4318e58d.webp"};
 
     /* 弹窗海报：官方商店主视觉 / 官网主视觉，base64 内嵌，离线可用 */
-    const POSTERS = {"一盏秋声：锦衣卫":"assets/img/3be414c66a.webp","捉鬼师后日谈":"assets/img/8046930dde.webp","服从性测试":"assets/img/041e439143.webp","QQ炫舞":"assets/img/56b3e0b960.webp","QQ飞车":"assets/img/08ec0b922b.webp","万王之王":"assets/img/741e4075ed.webp","勇者之路精灵物语":"assets/img/ecfec784f4.webp","勇者之路双人速升版":"assets/img/5edd1c9965.webp","勇者之路精灵物语速升版":"assets/img/94dbb44e41.webp","大便超人：整蛊木偶":"assets/img/8be8a10ea4.webp","天涯明月刀":"assets/img/4e4fc172ba.webp","天涯明月刀·世界":"assets/img/3a9499ce1b.webp","新天龙八部":"assets/img/a84f1049ce.webp","天龙八部手游":"assets/img/3f0797747e.webp","奥奇传说":"assets/img/398d3d16a0.webp","奥拉星":"assets/img/fed0455302.webp","奥比岛：梦想国度":"assets/img/5855053848.webp","完美世界":"assets/img/1d0d4b6a14.webp","完美世界：诸神之战":"assets/img/a6fc7e7a8a.webp","小花仙：拉贝尔之约":"assets/img/ddd1ec702e.webp","小飞人":"assets/img/1354236464.webp","弹弹堂":"assets/img/e3fab451e7.webp","新弹弹堂":"assets/img/028ca6fd13.webp","征途":"assets/img/cd427759b6.webp","摩尔庄园":"assets/img/535d70ad23.webp","梦幻西游":"assets/img/be4d1e6cb3.webp","梦幻西游：再续前缘":"assets/img/c1ff856236.webp","皮卡堂之梦想起源":"assets/img/06b6d237b3.webp","穿越火线":"assets/img/c1a46dae96.webp","穿越火线-枪战王者":"assets/img/929d57d6a2.webp","诛仙":"assets/img/3ca74c53b4.webp","诛仙2":"assets/img/1c22bcc13d.webp","梦幻新诛仙：轻享":"assets/img/a02405846b.webp","梦幻新诛仙":"assets/img/aa1ed329f1.webp","诛仙世界":"assets/img/64a9660f0b.webp","新盗墓笔记":"assets/img/6ab49f656a.webp","赛尔号":"assets/img/18e7275100.webp","问道":"assets/img/aa3d3c36a7.webp","魔域":"assets/img/af7816753f.webp","Cytus":"assets/img/5a53c4bc4d.webp","Cytus II":"assets/img/c982e7e702.webp","一念逍遥":"assets/img/00b197a47d.webp","万象物语":"assets/img/e97f1b3e58.webp","三伏":"assets/img/83608d0acf.webp","三角洲行动":"assets/img/482c405095.webp","中国式家长":"assets/img/5913e35e06.webp","乌合之众":"assets/img/1a3b671e74.webp","他人世界末":"assets/img/82880ac477.webp","侠之道":"assets/img/29cf5a9f41.webp","动物迷城":"assets/img/c1e9fc43ac.webp","动物餐厅":"assets/img/7d66d1609d.webp","千禧梦":"assets/img/6e8dcf7be6.webp","古剑奇谭":"assets/img/2e25ce9132.webp","古剑奇谭2":"assets/img/773d05b051.webp","古龙风云录":"assets/img/722f05c168.webp","哀鸿：城破十日记":"assets/img/c0c90b7dee.webp","圣歌德嘉的挽歌":"assets/img/fc79d83f88.webp","大侠立志传：碧血丹心":"assets/img/3b169b10e8.webp","大家饿餐厅":"assets/img/8438dc8aa2.webp","天地劫：幽城再临":"assets/img/c392bf65ed.webp","失落城堡":"assets/img/fe79af3f9c.webp","失落城堡2":"assets/img/d7c94fcbeb.webp","头七":"assets/img/bd687e8c9c.webp","奇迹暖暖":"assets/img/8b83deaff2.webp","闪耀暖暖":"assets/img/a839095699.webp","如鸢":"assets/img/5659504253.webp","少女前线":"assets/img/1375a4cdf3.webp","山海旅人":"assets/img/a57e157bff.webp","山海旅人2":"assets/img/4267f34d18.webp","帕斯卡契约":"assets/img/1384704654.webp","幻境双生":"assets/img/8183293cb6.webp","影之刃零":"assets/img/95cc73da99.webp","戴森球计划":"assets/img/ea4e50b7b5.webp","执剑之刻":"assets/img/610b4d35a8.webp","摇光录：乱世公主":"assets/img/f8520822ea.webp","文字游戏":"assets/img/b211bc6a5a.webp","旅行串串":"assets/img/46e93290ba.webp","旧日传说":"assets/img/9924b18cf8.webp","明月的女儿":"assets/img/49429861ff.webp","明末：渊虚之羽":"assets/img/784149d818.webp","暗影火炬城":"assets/img/0a4ac6aa13.webp","月华辉映之刻":"assets/img/92a5217efb.webp","杀死影子":"assets/img/f032911c1a.webp","杖剑传说":"assets/img/72f912318f.webp","枪火重生":"assets/img/5e108a28c2.webp","桃源村日志":"assets/img/a66bda106c.webp","梦中的你":"assets/img/ebb0a1ff03.webp","楼下的早餐店":"assets/img/7c3f57cc91.webp","水银疗养院":"assets/img/2daceba68a.webp","永远的7日之都":"assets/img/37142bf5cd.webp","汉家江湖":"assets/img/024d617d3d.webp","江南百景图":"assets/img/2610e17696.webp","江湖悠悠":"assets/img/8c8b31f26a.webp","波西亚时光":"assets/img/ec79481bbb.webp","流言侦探":"assets/img/3fb32ed579.webp","火影忍者":"assets/img/0c93567e53.webp","火影忍者：忍者新世代":"assets/img/0791945b43.webp","灵魂潮汐":"assets/img/3ed4c195b5.webp","烟火":"assets/img/c009cd2327.webp","牧羊人之心":"assets/img/20f475794a.webp","画境长恨歌":"assets/img/aa0f33166f.webp","疑案追声":"assets/img/148c103634.webp","绘真·妙笔千山":"assets/img/5150f79472.webp","绝对演绎":"assets/img/bac8c63e18.webp","肥鹅健身房":"assets/img/53c8d8a1ab.webp","胡桃日记":"assets/img/6f857aea7e.webp","ICEY":"assets/img/437db8f1b0.webp","艾希：续":"assets/img/7fb8649448.webp","花亦山心之月":"assets/img/d302d861c0.webp","虞州的罪羊":"assets/img/4e0f77e7be.webp","逍遥客栈":"assets/img/e256225577.webp","逸剑风云决":"assets/img/3386b92ba3.webp","部落与弯刀":"assets/img/450656bd97.webp","铃兰之剑":"assets/img/b7c99236cd.webp","阴阳师：妖怪屋":"assets/img/7ec699014a.webp","阴阳师：百闻牌":"assets/img/5dd39c8449.webp","阿瑞斯病毒":"assets/img/442af16e54.webp","阿瑞斯病毒2":"assets/img/e967cbae63.webp","黄老饼梦游惊奇":"assets/img/aee5c1c7b2.webp","天天酷跑":"assets/img/57bf0f4795.webp","保卫萝卜4":"assets/img/3f6ad3042f.webp","乱斗西游2":"assets/img/0949dff7f5.webp","率土之滨":"assets/img/5a4147a63a.webp","荒野行动":"assets/img/5e43cfcb28.webp","和平精英":"assets/img/1fc5df3b01.webp","龙族幻想":"assets/img/af72c84a19.webp","迷雾侦探":"assets/img/94a75e1482.webp","超级幻影猫":"assets/img/0d1bfda37e.webp","超级幻影猫2":"assets/img/0ec5ea5f78.webp","诡秘之主":"assets/img/4f38087e22.webp","1比1人形食玩":"assets/img/69012d54ac.webp","鬼谷八荒":"assets/img/6c1c0e0265.webp","了不起的修仙模拟器":"assets/img/353face459.webp","太吾绘卷：天幕心帷":"assets/img/2b4f21e3b6.webp","忘却前夜":"assets/img/2d4ba2ea3c.webp","吉时已到":"assets/img/34cab171e0.webp","古剑奇谭三":"assets/img/7c54a790f9.webp","查无此地":"assets/img/1893f78d16.webp","atana":"assets/img/1b81a5fec7.webp","与君盟":"assets/img/d0d387ea1d.webp","东方平野孤鸿":"assets/img/7f73842d21.webp","二重螺旋":"assets/img/edb9a757d9.webp","今夜为您特调":"assets/img/f88453f593.webp","以闪亮之名":"assets/img/70fa71cc83.webp","伊莫":"assets/img/7335a3f94c.webp","剑与远征：启程":"assets/img/b13c822ea0.webp","剑网3":"assets/img/7ae458a9e3.webp","原神":"assets/img/f82fd3c55a.webp","圣歌德嘉的晚钟":"assets/img/da9a763f53.webp","大多数":"assets/img/5b8ce89ff4.webp","姐姐恋爱法则":"assets/img/ac61d03a73.webp","孤星之潮":"assets/img/c528da5ae8.webp","它色：第零类接触":"assets/img/1942912bd2.webp","家有大貓":"assets/img/3618860d96.webp","少女前线2：追放":"assets/img/499225aeba.webp","尘白禁区":"assets/img/1aa3ce52be.webp","崩坏：因缘精灵":"assets/img/5eb43fbb4c.webp","崩坏：星穹铁道":"assets/img/bcb5c1d49b.webp","幻塔":"assets/img/b9369e967c.webp","异人之下":"assets/img/835f77d752.webp","异环":"assets/img/cde7b14b1b.webp","归环":"assets/img/99a1bfafe5.webp","归龙潮":"assets/img/eaf7d514a4.webp","战双帕弥什":"assets/img/efbb2b5a60.webp","新月同行":"assets/img/f58710af8c.webp","无限大":"assets/img/684fda4cef.webp","无限暖暖":"assets/img/e0794412f4.webp","明日方舟":"assets/img/0bca48cbda.webp","星塔旅人":"assets/img/eb4416e2b3.webp","星布谷地":"assets/img/aab18bd1d8.webp","永劫无间":"assets/img/5f95305c68.webp","沉没意志":"assets/img/a7ca0a8994.webp","河洛群侠传":"assets/img/082b6dade0.webp","洛克王国：世界":"assets/img/f5c7278ab1.webp","海边的忘川亭":"assets/img/ea2479e16c.webp","深空之眼":"assets/img/ac9eaf02c8.webp","火山的女儿":"assets/img/2dbf05963e.webp","灰烬溪AshCreek":"assets/img/fd1ea287e9.webp","燕云十六声":"assets/img/e3644b0000.webp","爱人如养虫":"assets/img/e0292c880b.webp","王者荣耀世界":"assets/img/e4df2bfaca.webp","白荆回廊":"assets/img/41d4969c8a.webp","白银之城":"assets/img/4889c52e76.webp","第五件遗留物":"assets/img/61a062b0b3.webp","粒粒的小人国":"assets/img/eb16d22353.webp","纸房子":"assets/img/c840213201.webp","绝区零":"assets/img/cd8f70e4b4.webp","苏丹的游戏":"assets/img/488605531d.webp","落幕之前":"assets/img/bf45ba8442.webp","蓝色星原：旅谣":"assets/img/400e57c0e2.webp","逆水寒":"assets/img/3be25d2a4b.webp","遗忘之海":"assets/img/a897ec9de0.webp","重返未来：1999":"assets/img/c13bf36af7.webp","长乐夜前夕":"assets/img/d1f15f6426.webp","阴阳师":"assets/img/1fc11f7049.webp","雨蛙天":"assets/img/84b40b19a5.webp","颈椎病":"assets/img/4d9b82cedb.webp","颠倒志怪":"assets/img/655aea0bfd.webp","鸣潮":"assets/img/1a8355f0c4.webp","黑神话：悟空":"assets/img/f69b0121ca.webp","泡姆泡姆":"assets/img/c7acb3d674.webp","古镜记":"assets/img/e7e5f3efd6.webp","大江湖：苍龙与白鸟":"assets/img/a900d2b4ea.webp","百面千相":"assets/img/69bd3839a4.webp","万物契约":"assets/img/c33a38be66.webp","元气骑士":"assets/img/0c5bc649e7.webp","南瓜先生2：九龙城寨":"assets/img/4b5f83abe2.webp","女神异闻录：夜幕魅影":"assets/img/7117f73c67.webp","崩坏3":"assets/img/b81267f820.webp","恋与深空":"assets/img/fdec8a521b.webp","明日方舟：终末地":"assets/img/036d231692.webp","楼兰：诅咒之沙":"assets/img/8c8a5ba5d0.webp","源初之结":"assets/img/812941453f.webp","迷失岛2：时间的灰烬":"assets/img/6a17d26786.webp","黑神话：钟馗":"assets/img/bbcba1b41b.webp","蝼蚁之城":"assets/img/d621a2a3d6.webp","忘川风华录":"assets/img/f4fa55e585.webp","夜幕之下":"assets/img/e7d6c5da13.webp","银与绯":"assets/img/c3445b56aa.webp","雾隐":"assets/img/0f9c4bee6b.webp","龙魂：学院奇闻":"assets/img/6ea7acba97.webp","群魔死欲之山":"assets/img/e5c3a9dbd1.webp","古剑":"assets/img/300daf55fe.webp","这是我的战争":"assets/img/0fd10428e3.webp","旅燕归航":"assets/img/d172887385.webp","温泉井":"assets/img/c819589d9f.webp","火起雪中寺":"assets/img/b505c9013d.webp"}
+    const POSTERS = {
+"虚环":"assets/img/c7c6f15a9d.webp",
+"不完全燃烧":"assets/img/861b0622e5.webp",
+"烽火十四":"assets/img/181a1d0de7.webp","一盏秋声：锦衣卫":"assets/img/9a394cd578.webp","捉鬼师后日谈":"assets/img/304fe183db.webp","服从性测试":"assets/img/9903e6e4ff.webp","QQ炫舞":"assets/img/d9d810b63b.webp","QQ飞车":"assets/img/4c302b608e.webp","万王之王":"assets/img/f93711a97c.webp","勇者之路精灵物语":"assets/img/bad93350b7.webp","勇者之路双人速升版":"assets/img/3c270ecd9c.webp","勇者之路精灵物语速升版":"assets/img/27e66bcd28.webp","大便超人：整蛊木偶":"assets/img/18cf510942.webp","天涯明月刀":"assets/img/94b8e8d174.webp","天涯明月刀·世界":"assets/img/fae2935636.webp","新天龙八部":"assets/img/573bde961b.webp","天龙八部手游":"assets/img/6f86268d69.webp","奥奇传说":"assets/img/7cb4005ce4.webp","奥拉星":"assets/img/cf7ff17b80.webp","奥比岛：梦想国度":"assets/img/fda3b5a451.webp","完美世界":"assets/img/105b058659.webp","完美世界：诸神之战":"assets/img/3f1481b3e1.webp","小花仙：拉贝尔之约":"assets/img/04cc4d2ae1.webp","小飞人":"assets/img/65abd01422.webp","弹弹堂":"assets/img/228ebe8e1e.webp","新弹弹堂":"assets/img/ae8ae1707e.webp","征途":"assets/img/28b8074353.webp","摩尔庄园":"assets/img/e4f089a66b.webp","梦幻西游":"assets/img/a6dc7d1ff0.webp","梦幻西游：再续前缘":"assets/img/361763bc58.webp","皮卡堂之梦想起源":"assets/img/f0902fd4a6.webp","穿越火线":"assets/img/323269119f.webp","穿越火线-枪战王者":"assets/img/0f3f70feee.webp","诛仙":"assets/img/2b8a3b28d8.webp","诛仙2":"assets/img/e1123ebb0d.webp","梦幻新诛仙：轻享":"assets/img/cc064bbb18.webp","梦幻新诛仙":"assets/img/3879bdf158.webp","诛仙世界":"assets/img/eaea37eb97.webp","新盗墓笔记":"assets/img/fe08807751.webp","赛尔号":"assets/img/662a2d5553.webp","问道":"assets/img/54824afa34.webp","魔域":"assets/img/5f7153411e.webp","Cytus":"assets/img/5fa2f6ba29.webp","Cytus II":"assets/img/53cff38e17.webp","一念逍遥":"assets/img/58b48ce7aa.webp","万象物语":"assets/img/d27dccaa93.webp","三伏":"assets/img/befb6e75c2.webp","三角洲行动":"assets/img/baf4c0c881.webp","中国式家长":"assets/img/d55e65e06a.webp","乌合之众":"assets/img/4f0a4801b1.webp","他人世界末":"assets/img/8ced4708ec.webp","侠之道":"assets/img/df152bbd11.webp","动物迷城":"assets/img/810e4c9752.webp","动物餐厅":"assets/img/28a144b4ae.webp","千禧梦":"assets/img/b4b419569d.webp","古剑奇谭":"assets/img/d0bc3a854e.webp","古剑奇谭2":"assets/img/1eba69dbdf.webp","古龙风云录":"assets/img/cfa51beae8.webp","哀鸿：城破十日记":"assets/img/1e37fe51d0.webp","圣歌德嘉的挽歌":"assets/img/a443c4a5e7.webp","大侠立志传：碧血丹心":"assets/img/32999091a7.webp","大家饿餐厅":"assets/img/c71c0968b3.webp","天地劫：幽城再临":"assets/img/e60e4c56e5.webp","失落城堡":"assets/img/9e81b53841.webp","失落城堡2":"assets/img/190e8e2a0e.webp","头七":"assets/img/e6bdb75146.webp","奇迹暖暖":"assets/img/66d5ee9bdd.webp","闪耀暖暖":"assets/img/320f352793.webp","如鸢":"assets/img/7f3ce635d7.webp","少女前线":"assets/img/292a4e67e0.webp","山海旅人":"assets/img/fb7833d536.webp","山海旅人2":"assets/img/05d81117a9.webp","帕斯卡契约":"assets/img/488814f717.webp","幻境双生":"assets/img/a7c6423128.webp","影之刃零":"assets/img/2ab4c2cbca.webp","戴森球计划":"assets/img/133db9d614.webp","执剑之刻":"assets/img/b4db0de5b3.webp","摇光录：乱世公主":"assets/img/a5099b8bed.webp","文字游戏":"assets/img/3a2db521dd.webp","旅行串串":"assets/img/733aa09e1d.webp","旧日传说":"assets/img/936f7e99b4.webp","明月的女儿":"assets/img/31ab8dd134.webp","明末：渊虚之羽":"assets/img/eed1f07754.webp","暗影火炬城":"assets/img/a1001a4dbc.webp","月华辉映之刻":"assets/img/81d68c96a6.webp","杀死影子":"assets/img/85865d7947.webp","杖剑传说":"assets/img/5a1a746f58.webp","枪火重生":"assets/img/45831182a1.webp","桃源村日志":"assets/img/909797f27b.webp","梦中的你":"assets/img/2c783e8ef4.webp","楼下的早餐店":"assets/img/3b157d91fb.webp","水银疗养院":"assets/img/755d21cc83.webp","永远的7日之都":"assets/img/242bc25107.webp","汉家江湖":"assets/img/6d67224e23.webp","江南百景图":"assets/img/c9b82531f5.webp","江湖悠悠":"assets/img/0aca77ab34.webp","波西亚时光":"assets/img/0851568785.webp","流言侦探":"assets/img/c55e278be4.webp","火影忍者":"assets/img/39fd8b0f28.webp","火影忍者：忍者新世代":"assets/img/bf0d2c467a.webp","灵魂潮汐":"assets/img/b039f593b6.webp","烟火":"assets/img/9bbd529210.webp","牧羊人之心":"assets/img/0e8bea6f12.webp","画境长恨歌":"assets/img/90902cf9ce.webp","疑案追声":"assets/img/0663d3d876.webp","绘真·妙笔千山":"assets/img/b7b4786355.webp","绝对演绎":"assets/img/9a48e0bed0.webp","肥鹅健身房":"assets/img/9022edac77.webp","胡桃日记":"assets/img/2347674f4e.webp","ICEY":"assets/img/672ca6b627.webp","艾希：续":"assets/img/1c05b38edf.webp","花亦山心之月":"assets/img/fdd9f13f8e.webp","虞州的罪羊":"assets/img/ab428c2267.webp","逍遥客栈":"assets/img/dd89c1d4e9.webp","逸剑风云决":"assets/img/db6ba11637.webp","部落与弯刀":"assets/img/994c62cee8.webp","铃兰之剑":"assets/img/c5798e1a13.webp","阴阳师：妖怪屋":"assets/img/3ef08014f9.webp","阴阳师：百闻牌":"assets/img/aedfe6c6de.webp","阿瑞斯病毒":"assets/img/ac99efa6c3.webp","阿瑞斯病毒2":"assets/img/b957d1076f.webp","黄老饼梦游惊奇":"assets/img/afb84ce0de.webp","天天酷跑":"assets/img/c4ec6df9c6.webp","保卫萝卜4":"assets/img/76867e7553.webp","乱斗西游2":"assets/img/16db0aef59.webp","率土之滨":"assets/img/73046edb8e.webp","荒野行动":"assets/img/6fd480da46.webp","和平精英":"assets/img/ca95889053.webp","龙族幻想":"assets/img/629a94f50f.webp","迷雾侦探":"assets/img/c7e316eadb.webp","超级幻影猫":"assets/img/a658986a5d.webp","超级幻影猫2":"assets/img/9a353cbbb0.webp","诡秘之主":"assets/img/a0b9eabd81.webp","1比1人形食玩":"assets/img/199757c539.webp","鬼谷八荒":"assets/img/8dacde0c74.webp","了不起的修仙模拟器":"assets/img/6745f07281.webp","太吾绘卷：天幕心帷":"assets/img/8da2d09042.webp","忘却前夜":"assets/img/831cfb5f73.webp","吉时已到":"assets/img/9f51f5f544.webp","古剑奇谭三":"assets/img/762b579bd7.webp","查无此地":"assets/img/86c078a43d.webp","atana":"assets/img/d6d5d34b39.webp","与君盟":"assets/img/4ca8233b10.webp","东方平野孤鸿":"assets/img/fda27e6fd3.webp","二重螺旋":"assets/img/fbb73cb3b8.webp","今夜为您特调":"assets/img/a5f70df4aa.webp","以闪亮之名":"assets/img/9cc24150e4.webp","伊莫":"assets/img/28dee56bb3.webp","剑与远征：启程":"assets/img/d247b5dbc1.webp","剑网3":"assets/img/0479b9c7dd.webp","原神":"assets/img/5708d665e3.webp","圣歌德嘉的晚钟":"assets/img/31b447596c.webp","大多数":"assets/img/c89f17216c.webp","姐姐恋爱法则":"assets/img/639d2728f1.webp","孤星之潮":"assets/img/dd631a11cd.webp","它色：第零类接触":"assets/img/ad4fcd4484.webp","家有大貓":"assets/img/1cf4c18c7f.webp","少女前线2：追放":"assets/img/2ba6486f81.webp","尘白禁区":"assets/img/c6088bc534.webp","崩坏：因缘精灵":"assets/img/29cfa52b13.webp","崩坏：星穹铁道":"assets/img/9c5c8af542.webp","幻塔":"assets/img/32c75f8a5a.webp","异人之下":"assets/img/601bcf6167.webp","异环":"assets/img/00778406ad.webp","归环":"assets/img/c9685b8de5.webp","归龙潮":"assets/img/070d04c02b.webp","战双帕弥什":"assets/img/74b59a2636.webp","新月同行":"assets/img/bc982cc92a.webp","无限大":"assets/img/1ccc076a70.webp","无限暖暖":"assets/img/c409748021.webp","明日方舟":"assets/img/2c321980cf.webp","星塔旅人":"assets/img/0deaf47111.webp","星布谷地":"assets/img/9991024667.webp","永劫无间":"assets/img/6dc82bd10b.webp","沉没意志":"assets/img/b22ee33694.webp","河洛群侠传":"assets/img/0fd9441eb7.webp","洛克王国：世界":"assets/img/e479f7d3b5.webp","海边的忘川亭":"assets/img/5237447587.webp","深空之眼":"assets/img/109dd3f702.webp","火山的女儿":"assets/img/5e1e070e47.webp","灰烬溪AshCreek":"assets/img/dc333b5e8c.webp","燕云十六声":"assets/img/b54a84711d.webp","爱人如养虫":"assets/img/f227f405dd.webp","王者荣耀世界":"assets/img/d7d9f9df8b.webp","白荆回廊":"assets/img/4f2360033b.webp","白银之城":"assets/img/220ee7d37c.webp","第五件遗留物":"assets/img/994a6b1605.webp","粒粒的小人国":"assets/img/028d835392.webp","纸房子":"assets/img/4f6c855d36.webp","绝区零":"assets/img/5f13798518.webp","苏丹的游戏":"assets/img/e401b9ac0b.webp","落幕之前":"assets/img/fdda8677fa.webp","蓝色星原：旅谣":"assets/img/d52feabd80.webp","逆水寒":"assets/img/73bbfe128f.webp","遗忘之海":"assets/img/934d79c40e.webp","重返未来：1999":"assets/img/ed9b4ba829.webp","长乐夜前夕":"assets/img/39fd6a0cac.webp","阴阳师":"assets/img/57effce0ea.webp","雨蛙天":"assets/img/caba9e6f5a.webp","颈椎病":"assets/img/da34ca1589.webp","颠倒志怪":"assets/img/42d56f3d43.webp","鸣潮":"assets/img/4f5fc66600.webp","黑神话：悟空":"assets/img/372f283567.webp","泡姆泡姆":"assets/img/d78781c026.webp","古镜记":"assets/img/e4fa4311e7.webp","大江湖：苍龙与白鸟":"assets/img/a25fc69f4a.webp","百面千相":"assets/img/b201a50a34.webp","万物契约":"assets/img/ca1c9fbc24.webp","元气骑士":"assets/img/0ac1e7112b.webp","南瓜先生2：九龙城寨":"assets/img/45ac9a0f4a.webp","女神异闻录：夜幕魅影":"assets/img/fa7b014b66.webp","崩坏3":"assets/img/50c2f42b14.webp","恋与深空":"assets/img/cbb7a8da99.webp","明日方舟：终末地":"assets/img/dfa46f9866.webp","楼兰：诅咒之沙":"assets/img/554a45a4ff.webp","源初之结":"assets/img/587202b35c.webp","迷失岛2：时间的灰烬":"assets/img/e80e1ddf65.webp","黑神话：钟馗":"assets/img/2ac3cd64ff.webp","蝼蚁之城":"assets/img/234a622cb3.webp","忘川风华录":"assets/img/9bb74ae876.webp","夜幕之下":"assets/img/71715d452c.webp","银与绯":"assets/img/f827251c20.webp","雾隐":"assets/img/8d0d7a7885.webp","龙魂：学院奇闻":"assets/img/48ce48d018.webp","群魔死欲之山":"assets/img/e329906500.webp","古剑":"assets/img/3dd119e05f.webp","这是我的战争":"assets/img/b06c649b6f.webp","旅燕归航":"assets/img/6281932484.webp","温泉井":"assets/img/7465967d53.webp","火起雪中寺":"assets/img/179a2d4746.webp"}
 
     
 
     /* 二游的最新版本：每个词条手工核过官网 / TapTap，date 是版本上线日 */
     const LATEST = {
-        "原神": { ver: "7.2「坏灭肇始之时」", date: "2026-11-04", note: "判罚之钉落进至冬，七国势力在雪原集结；主题活动「全域镇卫·逆捍谬罚」跑到 12-16。" },
-        "崩坏：星穹铁道": { ver: "4.7「此刻，将群星付之一笑」", date: "2026-11-11", note: "新版本 11-11 上线，主线与限定卡池一起开，版本活动排到 12 月中。" },
-        "绝区零": { ver: "3.3「重返天空的旅程」", date: "2026-10-21", note: "上半 10-21 上线，11-11 起下半活动「跛脚乌鸦奇踪记」到 11-30；3.4 定在 12-02。" },
-        "鸣潮": { ver: "3.8「旧梦凋零的百合」", date: "2026-11-12", note: "3.8 主版本 11-12 开启，11-16 跟进 3.8.1 补丁版本。" },
-        "明日方舟": { ver: "2026 感谢庆典「时间啊，向前！」", date: "2026-11-01", note: "7.5 周年大型版本，塔露拉上岛；11-22 起复刻「雪山降临1101」到 12-06。" },
-        "明日方舟：终末地": { ver: "「穿越甚大蘑境与你相逢」", date: "2026-11-25", note: "11-25 版本更新，蘑菇主题的新地图与新卡池一起上。" },
-        "蓝色星原：旅谣": { ver: "公测首版（羁点观测「绯影入怀」）", date: "2026-11-26", note: "11-26 10:00 公测开服，四端数据互通；首期限定观测「绯影入怀」跑到 12-17 03:59。" },
+        "原神": { ver: "7.2「坏灭肇始之时」", date: "2026-11-04", note: "判罚之钉落进至冬，七国势力在雪原集结；7.3「她所眷爱的世界」定在 12-16，魔王任务第七、八幕，至冬女皇安娜丝塔夏进场；12-14 起瑞幸联动。" },
+        "崩坏：星穹铁道": { ver: "4.7「此刻，将群星付之一笑」", date: "2026-11-11", note: "4.7 主线与限定卡池一起开，版本活动排到 12 月中；4.8 定在 12-23，和《绝区零》联动，Ellen 与 Astra 进卡池。" },
+        "绝区零": { ver: "3.4「长日终尽」", date: "2026-12-02", note: "12-02 上线：新虚狩「挽昼」，联动「知更鸟」登录就送；联动活动「戏梦不知归处」到 2027-01-20，卡芙卡 2027-01-01 进调频。" },
+        "鸣潮": { ver: "3.8「旧梦凋零的百合」", date: "2026-11-12", note: "3.8.1 补丁 11-16 已跟进；12-03 起下半复刻绯雪、秧秧·玄翎、穗穗到 12-21，12-22 上 4.0 上半（安娜），「永明的烬焰」前瞻 12-11 19:00。" },
+        "明日方舟": { ver: "SideStory「星星不愿入睡」", date: "2026-12-02", note: "12-02 版本更新，新干员莫菲丝、罗兰、初旬；寻访到 12-16，中旬「未许之地」复刻，下旬「玲珑心愿」。" },
+        "明日方舟：终末地": { ver: "「穿越甚大蘑境与你相逢」", date: "2026-11-25", note: "11-25 版本更新，蘑菇主题新地图与新卡池；12-02「凶行揭明·三位一体」、12-09「聂菲斯」两关陆续开放。" },
+        "蓝色星原：旅谣": { ver: "公测首版（羁点观测「绯影入怀」）", date: "2026-11-26", note: "11-26 10:00 公测开服，四端互通；涂山小玉与「绯影入怀」都到 12-17 03:59，主题活动一路排到 2027-01-05。" },
         "战双帕弥什": { ver: "「流光抛诸寰宇」", date: "2026-11-05", note: "11-05 版本上线；12-17 还会推新版本「愿你生于明日」。" },
         "深空之眼": { ver: "陪伴服「人间世」", date: "2026-11-12", note: "已转陪伴服、不再出新角色，11-12 更新「人间世」剧情。" },
-        "白荆回廊": { ver: "11-05 版本「去往彼岸」", date: "2026-11-05", note: "定向共鸣「去往彼岸」11-05 到 12-03，11-19 起开「逆向演算」。" },
-        "重返未来：1999": { ver: "3.9「重燃！流金之海」", date: "2026-11-05", note: "水上竞技主题版本 11-05 开启，活动商店到 12-17，11-26 起下篇签到。" },
-        "星塔旅人": { ver: "「执笔展卷，勾勒未名之境」", date: "2026-11-13", note: "11-13 限时活动开启，五星地属性「优叶」进限定招募到 12-04。" },
-        "二重螺旋": { ver: "「汽笛为谁而鸣」", date: "2026-11-24", note: "11-24 到 12-05，累计登录 5 天领完全部奖励，同期上线「卡嘉」。" },
-        "少女前线2：追放": { ver: "「直播重连世界海」", date: "2026-11-24", note: "11-24 版本活动开启，新精英人形「卡萝」与专武「阈限风暴」同步上线。" },
-        "阴阳师": { ver: "「枷岛之章·祸至无日」", date: "2026-11-11", note: "SP 笼梦祸津神 11-11 降临，超鬼王试炼「祸至无日」到 11-24。" },
-        "以闪亮之名": { ver: "4.6「星罗缚魇」", date: "2026-11-24", note: "4.6 版本 11-24 到 12-14，六星套装「星罗缚魇」限时上线。" },
-        "崩坏3": { ver: "9.2「天外孑行」", date: "2026-11-26", note: "薇塔与神之键「覆羽终端」上线，主题活动「特别演出大作战」同期开。" },
-        "剑与远征：启程": { ver: "1.8.3「彼岸月幕」赛季", date: "2026-11-26", note: "赛季 1.8.3 于 11-26 上线，三位新英雄加「奥法博弈」「围猎集结」。" },
+        "白荆回廊": { ver: "「启明潜航」", date: "2026-12-03", note: "12-03 停机更新：「启明潜航」到 12-31、「刻印解析」到 12-10、分进合击战 43 期 12-07 起；日服 2027-01-13 停服。" },
+        "重返未来：1999": { ver: "3.9「重燃！流金之海」", date: "2026-11-05", note: "3.9 活动商店到 12-17；4.2「荒野或仙境」定在 12-10 开幕，PV 12-03 放出。" },
+        "星塔旅人": { ver: "「百花缭乱，甜酿飘香」", date: "2026-12-04", note: "12-04 限时活动开启，到 12-25 10:59 结束。" },
+        "二重螺旋": { ver: "「汽笛为谁而鸣」", date: "2026-12-01", note: "12-01 版本更新，新角色卡嘉靠委托密函免费拿，活动排到 2027-01-11。" },
+        "少女前线2：追放": { ver: "「直播重连世界海」", date: "2026-11-24", note: "11-24 版本在跑；三周年「天命终轨」12-05 前瞻已播，版本日期还没公布，12-12~12-17 有情报拼图。" },
+        "阴阳师": { ver: "「枷岛之章·祸至无日」", date: "2026-11-11", note: "SP 笼梦祸津神 11-11 降临；12-09 换新版本「命局无归」，SSR 刻世命与新区刻世心界，斗技 S2 12-21 开。" },
+        "以闪亮之名": { ver: "4.6「星罗缚魇」", date: "2026-11-24", note: "4.6 到 12-14；12-02~12-22 复刻「绮舞铃歌」，12-08~12-28 复刻「青羽醉华」。" },
+        "崩坏3": { ver: "9.2「天外孑行」", date: "2026-11-26", note: "薇塔与神之键「覆羽终端」上线；12-02 起「自寰天而下的长阶」服装补给，9.3 还没定档。" },
+        "剑与远征：启程": { ver: "1.8.3「彼岸月幕」赛季", date: "2026-11-26", note: "1.8.3 于 11-26 上线，恩妮瑞尔与福尔摩斯登场；12-10 上新英雄苔佩希。" },
         "遗忘之海": { ver: "11-12 版本（桑松 / 梦岛 / 克拉肯）", date: "2026-11-12", note: "新船员桑松、新岛梦岛、海怪克拉肯上线，「好梦杯」赛到 11-29。" },
-        "夜幕之下": { ver: "「无罪之国·下」", date: "2026-11-12", note: "11-12 开启，「羔羊不入天国」剧情活动到 12-01，11-27 还有新版本前瞻。" },
-        "幻塔": { ver: "6.5「时间背面的谜底」", date: "2026-10-28", note: "国服 10-28 上线 6.5，台服 11-24 跟进。" },
-        "异环": { ver: "1.5「致电，空想迷数」", date: "2026-11-11", note: "1.5 版本 11-11 维护后开启，新限定角色与地铁玩法同步上线。" },
-        "闪耀暖暖": { ver: "6 周年复刻「永昼启示录」", date: "2026-11-19", note: "11-19 起复刻六周年双闪耀套装到 12-02；11-30 还有暖暖生日会。" },
-        "忘川风华录": { ver: "11-19 更新 · 楚庄王登场", date: "2026-11-19", note: "新天品名士楚庄王上线，「霜序冬集」「众里寻他」活动到 12-16。" },
-        "女神异闻录：夜幕魅影": { ver: "5.5.1「献给隐者们的镇魂歌」", date: "2026-11-19", note: "主线推进「隐秘神域」，佐仓双叶复刻到 12-10。" },
-        "忘却前夜": { ver: "2.3「王邸的晚宴」", date: "2026-11-12", note: "11-12 上新觉醒体「杜尔塞因」，主线星辰篇第三章「饱食」同步开放。" }
+        "夜幕之下": { ver: "「终有万千星火·上」", date: "2026-12-03", note: "12-03 停机更新并换新客户端，6 星风格「少年王·幽灵」限时契约，新玩法「金羊毛之征」同步开。" },
+        "幻塔": { ver: "6.5「时间背面的谜底」", date: "2026-10-28", note: "国服 10-28 上 6.5，台服 11-24 跟进；黑利·佩茵特订购到 12-16 04:59。" },
+        "异环": { ver: "1.5「致电，空想迷数」", date: "2026-11-11", note: "1.5 在跑，Exe 卡池到 12-23；1.6「绯愿的终幕曲」前瞻 12-09 19:30。" },
+        "闪耀暖暖": { ver: "12-03 暖暖生日版本", date: "2026-12-03", note: "12-03 更新，生日活动「砰砰！心愿时刻」到 12-14，免费非凡套装「一瞬时绮色」；12-14 换忆海心阶第 39 赛季。" },
+        "忘川风华录": { ver: "11-19 更新 · 楚庄王登场", date: "2026-11-19", note: "楚庄王上线，「霜序冬集」「众里寻他」到 12-16；12-17 柳宗元与元稹照影「眉敛敛」。" },
+        "女神异闻录：夜幕魅影": { ver: "5.5.1「献给隐者们的镇魂歌」", date: "2026-11-19", note: "5.5.1 在跑；5.5.2「怪盗们，心怀梦想」定在 12-10，心象激活·芳泽霞。" },
+        "忘却前夜": { ver: "2.7「神王·图鲁」", date: "2026-11-30", note: "11-30 更新 2.7，觉醒「神王·图鲁」上线；国服已拿到版号、定名《忘却前夜：银钥》，还没开。" },
     };
 
     /* 二游最新活动的横版宣传图（800×379） */
     const POSTERS2 = {
-        "原神":"assets/img/36801f7d4f.webp",
-        "崩坏：星穹铁道":"assets/img/fa4ec7e372.webp",
-        "绝区零":"assets/img/ca892cfe26.webp",
-        "鸣潮":"assets/img/8a53d8f256.webp",
-        "明日方舟":"assets/img/2d5da911e1.webp",
-        "明日方舟：终末地":"assets/img/398e30386e.webp",
-        "战双帕弥什":"assets/img/a86caf4db1.webp",
-        "深空之眼":"assets/img/aa3b6ba674.webp",
-        "白荆回廊":"assets/img/754158c0e5.webp",
-        "重返未来：1999":"assets/img/e3f13ae9bb.webp",
-        "二重螺旋":"assets/img/4ea2c4359c.webp",
-        "少女前线2：追放":"assets/img/6c99b34f81.webp",
-        "阴阳师":"assets/img/a205f13f97.webp",
-        "以闪亮之名":"assets/img/b1fc6a5dbc.webp",
-        "崩坏3":"assets/img/36b685abae.webp",
-        "剑与远征：启程":"assets/img/bebb51c549.webp",
-        "遗忘之海":"assets/img/e01943b42f.webp",
-        "女神异闻录：夜幕魅影":"assets/img/eac263b19c.webp"
+        "原神":"assets/img/c03084c522.webp",
+        "崩坏：星穹铁道":"assets/img/c1a8484880.webp",
+        "绝区零":"assets/img/e313d16aaa.webp",
+        "鸣潮":"assets/img/02dac75454.webp",
+        "明日方舟":"assets/img/9fe8a19409.webp",
+        "明日方舟：终末地":"assets/img/fa115a0540.webp",
+        "战双帕弥什":"assets/img/7085e98b48.webp",
+        "深空之眼":"assets/img/4dfdfee463.webp",
+        "白荆回廊":"assets/img/65b6e13ecf.webp",
+        "重返未来：1999":"assets/img/5bfd9f1fdc.webp",
+        "二重螺旋":"assets/img/29c4b973ee.webp",
+        "少女前线2：追放":"assets/img/adb43e295c.webp",
+        "阴阳师":"assets/img/d413ac040b.webp",
+        "以闪亮之名":"assets/img/a10cdddb5f.webp",
+        "崩坏3":"assets/img/b7d64ecf9b.webp",
+        "剑与远征：启程":"assets/img/496355a92f.webp",
+        "遗忘之海":"assets/img/43585ce54e.webp",
+        "女神异闻录：夜幕魅影":"assets/img/91474bd9ae.webp"
     };
-    const VPOSTERS = {"一盏秋声：锦衣卫":"assets/img/b87e1cb623.webp","捉鬼师后日谈":"assets/img/e8b9aea6b4.webp","服从性测试":"assets/img/a5fcfb1ed8.webp","QQ炫舞":"assets/img/1c42a3aa0a.webp","QQ飞车":"assets/img/ed1f75e509.webp","万王之王":"assets/img/72b98ee277.webp","勇者之路精灵物语":"assets/img/b8eb8138f6.webp","勇者之路双人速升版":"assets/img/dc83e4769b.webp","勇者之路精灵物语速升版":"assets/img/13ed42655f.webp","大便超人：整蛊木偶":"assets/img/c1e87be629.webp","天涯明月刀":"assets/img/e1334efdcd.webp","天涯明月刀·世界":"assets/img/cf655ce7d7.webp","新天龙八部":"assets/img/8920740e6d.webp","天龙八部手游":"assets/img/9169bb876b.webp","奥奇传说":"assets/img/69795468b4.webp","奥拉星":"assets/img/6706c61547.webp","奥比岛：梦想国度":"assets/img/6a40e8f42c.webp","完美世界":"assets/img/d4bc44e2b4.webp","完美世界：诸神之战":"assets/img/72051b1734.webp","小花仙：拉贝尔之约":"assets/img/a3a616ef2b.webp","小飞人":"assets/img/53912c85ce.webp","弹弹堂":"assets/img/03b6852fbd.webp","新弹弹堂":"assets/img/d8eefa7f08.webp","征途":"assets/img/99dfe1bf95.webp","摩尔庄园":"assets/img/9cf207c3f2.webp","梦幻西游":"assets/img/63e9df9a83.webp","梦幻西游：再续前缘":"assets/img/05b8df0506.webp","皮卡堂之梦想起源":"assets/img/4983810ee2.webp","穿越火线":"assets/img/67d0eefe69.webp","穿越火线-枪战王者":"assets/img/183a4c7c0f.webp","诛仙":"assets/img/e9617a5a52.webp","诛仙2":"assets/img/73f0f10169.webp","梦幻新诛仙：轻享":"assets/img/9c2e037afc.webp","梦幻新诛仙":"assets/img/c7fb03edcb.webp","诛仙世界":"assets/img/aa232030e5.webp","新盗墓笔记":"assets/img/3ba01f2609.webp","赛尔号":"assets/img/2060e3658a.webp","问道":"assets/img/108c850601.webp","魔域":"assets/img/8b3fb5a8ed.webp","Cytus":"assets/img/65600185b1.webp","Cytus II":"assets/img/db691057c1.webp","一念逍遥":"assets/img/d7eef49210.webp","万象物语":"assets/img/92232681d8.webp","三伏":"assets/img/6c891d6455.webp","三角洲行动":"assets/img/c8e7412ad8.webp","中国式家长":"assets/img/a5343082aa.webp","乌合之众":"assets/img/63c711fdae.webp","他人世界末":"assets/img/6ba514bf03.webp","侠之道":"assets/img/8ec53b3efd.webp","动物迷城":"assets/img/2b7479b67c.webp","动物餐厅":"assets/img/b137b05e54.webp","千禧梦":"assets/img/e1989a07a4.webp","古剑奇谭":"assets/img/d8ee8e0ecb.webp","古剑奇谭2":"assets/img/7c899fab64.webp","古龙风云录":"assets/img/65c077a8eb.webp","哀鸿：城破十日记":"assets/img/93e7dec8af.webp","圣歌德嘉的挽歌":"assets/img/88411c3577.webp","大侠立志传：碧血丹心":"assets/img/bef6a3292e.webp","大家饿餐厅":"assets/img/a4cff62578.webp","天地劫：幽城再临":"assets/img/07361e9f3a.webp","失落城堡":"assets/img/aa0b6eae58.webp","失落城堡2":"assets/img/45ff095f28.webp","头七":"assets/img/f0639dffe5.webp","奇迹暖暖":"assets/img/abc159d8b3.webp","闪耀暖暖":"assets/img/6dba83efdd.webp","如鸢":"assets/img/b55e7c9302.webp","少女前线":"assets/img/018ccef5cf.webp","山海旅人":"assets/img/1023acf8b3.webp","山海旅人2":"assets/img/c60c3c7acf.webp","帕斯卡契约":"assets/img/808883353a.webp","幻境双生":"assets/img/59fa1380eb.webp","影之刃零":"assets/img/ff1a2140bb.webp","戴森球计划":"assets/img/8b452af0ec.webp","执剑之刻":"assets/img/9f1ae257e9.webp","摇光录：乱世公主":"assets/img/1aa0bec5e3.webp","文字游戏":"assets/img/194d96d618.webp","旅行串串":"assets/img/1462aa8337.webp","旧日传说":"assets/img/d1666d8c15.webp","明月的女儿":"assets/img/2b3dea9047.webp","明末：渊虚之羽":"assets/img/8aa65b81ef.webp","暗影火炬城":"assets/img/374b45ad43.webp","月华辉映之刻":"assets/img/72ead943e0.webp","杀死影子":"assets/img/00ac852cef.webp","杖剑传说":"assets/img/203f3b21ef.webp","枪火重生":"assets/img/fae69604cd.webp","桃源村日志":"assets/img/dd46ebf05a.webp","梦中的你":"assets/img/cdf7c7ad45.webp","楼下的早餐店":"assets/img/aaf489a837.webp","水银疗养院":"assets/img/f5ad6bcbf2.webp","永远的7日之都":"assets/img/1e7367a407.webp","汉家江湖":"assets/img/d96472bb7e.webp","江南百景图":"assets/img/37343c731a.webp","江湖悠悠":"assets/img/e98dfca10a.webp","波西亚时光":"assets/img/95147bd136.webp","流言侦探":"assets/img/b6b38659c5.webp","火影忍者":"assets/img/7c1105d6ba.webp","火影忍者：忍者新世代":"assets/img/f763f3265c.webp","灵魂潮汐":"assets/img/513b48fc33.webp","烟火":"assets/img/c00f7bafa8.webp","牧羊人之心":"assets/img/92dfb94d36.webp","画境长恨歌":"assets/img/b49375095b.webp","疑案追声":"assets/img/6faad7e278.webp","绘真·妙笔千山":"assets/img/7908d6c157.webp","绝对演绎":"assets/img/9e4a3650e1.webp","肥鹅健身房":"assets/img/689c2e5e4e.webp","胡桃日记":"assets/img/20fbd291ff.webp","ICEY":"assets/img/d7d1f590ea.webp","艾希：续":"assets/img/94b46cf7b3.webp","花亦山心之月":"assets/img/157e7a25ad.webp","虞州的罪羊":"assets/img/7178397e94.webp","逍遥客栈":"assets/img/d60aee3c57.webp","逸剑风云决":"assets/img/9b86086ebd.webp","部落与弯刀":"assets/img/b330b753fb.webp","铃兰之剑":"assets/img/5fffc93b6f.webp","阴阳师：妖怪屋":"assets/img/948370d28c.webp","阴阳师：百闻牌":"assets/img/b8c2e5e693.webp","阿瑞斯病毒":"assets/img/a1af8d0697.webp","阿瑞斯病毒2":"assets/img/d43d4e2170.webp","黄老饼梦游惊奇":"assets/img/a220971f88.webp","天天酷跑":"assets/img/e6fba77568.webp","保卫萝卜4":"assets/img/fb0dfbb1b9.webp","乱斗西游2":"assets/img/78844b3e27.webp","率土之滨":"assets/img/8a449e2943.webp","荒野行动":"assets/img/b448764938.webp","和平精英":"assets/img/143d596e0a.webp","龙族幻想":"assets/img/c349479374.webp","迷雾侦探":"assets/img/6287952aa3.webp","超级幻影猫":"assets/img/db37551539.webp","超级幻影猫2":"assets/img/3b5666a2b9.webp","诡秘之主":"assets/img/520ee2dc34.webp","1比1人形食玩":"assets/img/10138edf21.webp","鬼谷八荒":"assets/img/0ef717e241.webp","了不起的修仙模拟器":"assets/img/8dc7940fb4.webp","太吾绘卷：天幕心帷":"assets/img/f71e9eadee.webp","忘却前夜":"assets/img/aaacb16ebb.webp","吉时已到":"assets/img/9d0b78d506.webp","长乐夜前夕":"assets/img/f5cc0610d5.webp","银与绯":"assets/img/705918804e.webp","雨蛙天":"assets/img/f86248790e.webp","查无此地":"assets/img/8bf377fbba.webp","海边的忘川亭":"assets/img/a7f359dd1c.webp","伊莫":"assets/img/dc8ac60d2c.webp","遗忘之海":"assets/img/5867cf3741.webp","夜幕之下":"assets/img/135b7bb596.webp","异环":"assets/img/f171649a3a.webp","王者荣耀世界":"assets/img/85cfd37daf.webp","颈椎病":"assets/img/c6301c7c05.webp","洛克王国：世界":"assets/img/c3ed67c476.webp","明日方舟：终末地":"assets/img/fda8bd0c50.webp","二重螺旋":"assets/img/6bda477877.webp","星塔旅人":"assets/img/87ebd6c6ab.webp","纸房子":"assets/img/434e5e7309.webp","泡姆泡姆":"assets/img/e680b9095d.webp","苏丹的游戏":"assets/img/5b6c6728ca.webp","燕云十六声":"assets/img/2246549d6c.webp","无限暖暖":"assets/img/e5d51ec72e.webp","大江湖：苍龙与白鸟":"assets/img/2eec0e8288.webp","东方平野孤鸿":"assets/img/ff984c14e5.webp","黑神话：悟空":"assets/img/9542c0f04f.webp","剑与远征：启程":"assets/img/e1016b7c96.webp","沉没意志":"assets/img/af98afa42a.webp","绝区零":"assets/img/96ba6b4c14.webp","鸣潮":"assets/img/b9bcb8ab9a.webp","女神异闻录：夜幕魅影":"assets/img/317f661264.webp","白荆回廊":"assets/img/07f2a67b29.webp","少女前线2：追放":"assets/img/517a4c98d6.webp","尘白禁区":"assets/img/25d2932f7a.webp","重返未来：1999":"assets/img/ebd489dbe9.webp","崩坏：星穹铁道":"assets/img/0baa403ac3.webp","火山的女儿":"assets/img/f4fd5f3b4e.webp","以闪亮之名":"assets/img/f407061e56.webp","大多数":"assets/img/b6afaa15e3.webp","幻塔":"assets/img/67b1b4aefd.webp","圣歌德嘉的晚钟":"assets/img/8e716d4be3.webp","永劫无间":"assets/img/51a4dff97b.webp","古镜记":"assets/img/bc3b207359.webp","深空之眼":"assets/img/fde65b09ef.webp","忘川风华录":"assets/img/1ebc5b2d4d.webp","第五件遗留物":"assets/img/e27281fcaf.webp","雾隐":"assets/img/f99e8ef73d.webp","原神":"assets/img/96681b040e.webp","与君盟":"assets/img/224c94eda1.webp","龙魂：学院奇闻":"assets/img/dfbd5b9bec.webp","战双帕弥什":"assets/img/3d8008048b.webp","群魔死欲之山":"assets/img/97a4fd7178.webp","南瓜先生2：九龙城寨":"assets/img/8f8f608ff1.webp","明日方舟":"assets/img/09d9b7a241.webp","古剑奇谭三":"assets/img/560c54bc3d.webp","古剑":"assets/img/14627617db.webp","河洛群侠传":"assets/img/3925b655df.webp","逆水寒":"assets/img/a111361e4b.webp","迷失岛2：时间的灰烬":"assets/img/3f881b791a.webp","家有大貓":"assets/img/7bdead9e15.webp","崩坏3":"assets/img/1e8cceb30d.webp","阴阳师":"assets/img/775a8188a2.webp","剑网3":"assets/img/60bddb29ea.webp","崩坏：因缘精灵":"assets/img/cbf4a10e4e.webp","无限大":"assets/img/74d1eaaf64.webp","白银之城":"assets/img/6ce7a444db.webp","星布谷地":"assets/img/cd43e9272e.webp","异人之下":"assets/img/79adb3c1d3.webp","蓝色星原：旅谣":"assets/img/fa6ad1c132.webp","爱人如养虫":"assets/img/17c424064a.webp","百面千相":"assets/img/ec2b4b5ad7.webp","颠倒志怪":"assets/img/c5b41b28d6.webp","孤星之潮":"assets/img/88c9607d3a.webp","归环":"assets/img/cac2249d41.webp","黑神话：钟馗":"assets/img/46015afba9.webp","灰烬溪AshCreek":"assets/img/c80eb1e7cd.webp","姐姐恋爱法则":"assets/img/328396e76d.webp","今夜为您特调":"assets/img/2eba10cf9d.webp","粒粒的小人国":"assets/img/42575e64d6.webp","楼兰：诅咒之沙":"assets/img/1689c2a3c9.webp","蝼蚁之城":"assets/img/ca7c248e23.webp","落幕之前":"assets/img/f00387f4d0.webp","它色：第零类接触":"assets/img/efbd6f8391.webp","万物契约":"assets/img/8afaf147d4.webp","源初之结":"assets/img/99574481e5.webp","atana":"assets/img/b54ce1f797.webp","归龙潮":"assets/img/2a40c08eb7.webp","这是我的战争":"assets/img/b6bbfc45ac.webp","旅燕归航":"assets/img/fd52b46d28.webp","温泉井":"assets/img/00e524756c.webp","火起雪中寺":"assets/img/1350d7cb42.webp"};
+    const VPOSTERS = {"一盏秋声：锦衣卫":"assets/img/8d045e9210.webp","捉鬼师后日谈":"assets/img/3b2c920119.webp","服从性测试":"assets/img/b5ca0ee27e.webp","QQ炫舞":"assets/img/227200ae88.webp","QQ飞车":"assets/img/7fcc3775c8.webp","万王之王":"assets/img/9f592d57a2.webp","勇者之路精灵物语":"assets/img/51c137d190.webp","勇者之路双人速升版":"assets/img/8c8c862266.webp","勇者之路精灵物语速升版":"assets/img/10339178c7.webp","大便超人：整蛊木偶":"assets/img/6414102e63.webp","天涯明月刀":"assets/img/13bed85b9d.webp","天涯明月刀·世界":"assets/img/5c663823cf.webp","新天龙八部":"assets/img/cff9bff383.webp","天龙八部手游":"assets/img/9fdc2691f4.webp","奥奇传说":"assets/img/d9dc9d29ce.webp","奥拉星":"assets/img/b60370739b.webp","奥比岛：梦想国度":"assets/img/97a9bef5b6.webp","完美世界":"assets/img/95332e0c5b.webp","完美世界：诸神之战":"assets/img/11a3caa854.webp","小花仙：拉贝尔之约":"assets/img/1d3255136a.webp","小飞人":"assets/img/ab2b46550a.webp","弹弹堂":"assets/img/668536d67c.webp","新弹弹堂":"assets/img/67ed14dfa1.webp","征途":"assets/img/ef8e2cad34.webp","摩尔庄园":"assets/img/d244504d32.webp","梦幻西游":"assets/img/0c9b6222a7.webp","梦幻西游：再续前缘":"assets/img/05b51c3ebc.webp","皮卡堂之梦想起源":"assets/img/6e23ee286f.webp","穿越火线":"assets/img/2cf01656e8.webp","穿越火线-枪战王者":"assets/img/d2b1bd257e.webp","诛仙":"assets/img/fd4552993d.webp","诛仙2":"assets/img/5345c663e2.webp","梦幻新诛仙：轻享":"assets/img/ba302de3d1.webp","梦幻新诛仙":"assets/img/3ce462d720.webp","诛仙世界":"assets/img/851f4320c8.webp","新盗墓笔记":"assets/img/d600c4a187.webp","赛尔号":"assets/img/a92565396c.webp","问道":"assets/img/6f56e9c23f.webp","魔域":"assets/img/bc9b71838e.webp","Cytus":"assets/img/041a9b0ca5.webp","Cytus II":"assets/img/9cca1ecf7d.webp","一念逍遥":"assets/img/7a2bd621b5.webp","万象物语":"assets/img/847cd9b201.webp","三伏":"assets/img/16493cfd21.webp","三角洲行动":"assets/img/1a3a0aae02.webp","中国式家长":"assets/img/845d50c7fa.webp","乌合之众":"assets/img/c9a7a49ebf.webp","他人世界末":"assets/img/aa6d95e4fa.webp","侠之道":"assets/img/6d755c15e7.webp","动物迷城":"assets/img/208309f595.webp","动物餐厅":"assets/img/6d0f1b3aaf.webp","千禧梦":"assets/img/5b25f39f99.webp","古剑奇谭":"assets/img/859ab5e3a8.webp","古剑奇谭2":"assets/img/f9469c5a68.webp","古龙风云录":"assets/img/64eb82d0d6.webp","哀鸿：城破十日记":"assets/img/64f46a51f6.webp","圣歌德嘉的挽歌":"assets/img/9af9129642.webp","大侠立志传：碧血丹心":"assets/img/6d7715877e.webp","大家饿餐厅":"assets/img/a91938ea4e.webp","天地劫：幽城再临":"assets/img/56792dd8e4.webp","失落城堡":"assets/img/889ca1cedc.webp","失落城堡2":"assets/img/cf411c2ce7.webp","头七":"assets/img/3f10dd2d58.webp","奇迹暖暖":"assets/img/d35b4d33ad.webp","闪耀暖暖":"assets/img/ea873ce5ea.webp","如鸢":"assets/img/8600fd18fe.webp","少女前线":"assets/img/5d0c650b57.webp","山海旅人":"assets/img/395b3e49b2.webp","山海旅人2":"assets/img/395dd50c07.webp","帕斯卡契约":"assets/img/6bea1e01ef.webp","幻境双生":"assets/img/df3a3472a6.webp","影之刃零":"assets/img/83838fe274.webp","戴森球计划":"assets/img/c5a89abab0.webp","执剑之刻":"assets/img/a031b734b0.webp","摇光录：乱世公主":"assets/img/9d1f4aa84c.webp","文字游戏":"assets/img/ee38af47b1.webp","旅行串串":"assets/img/e1f1751f77.webp","旧日传说":"assets/img/f1ed1810d6.webp","明月的女儿":"assets/img/1731ea904f.webp","明末：渊虚之羽":"assets/img/fbf48894f5.webp","暗影火炬城":"assets/img/5dc051a7cd.webp","月华辉映之刻":"assets/img/27b9d4f79d.webp","杀死影子":"assets/img/7515a9c1c4.webp","杖剑传说":"assets/img/4533af3f33.webp","枪火重生":"assets/img/5034abfba2.webp","桃源村日志":"assets/img/dae4ed28f3.webp","梦中的你":"assets/img/62b646c513.webp","楼下的早餐店":"assets/img/01e1d076d8.webp","水银疗养院":"assets/img/7e08aa602b.webp","永远的7日之都":"assets/img/a5a637aab3.webp","汉家江湖":"assets/img/0df216912d.webp","江南百景图":"assets/img/eb398363c2.webp","江湖悠悠":"assets/img/5c374e57c1.webp","波西亚时光":"assets/img/6d507a9d17.webp","流言侦探":"assets/img/44a187b116.webp","火影忍者":"assets/img/3493fc151c.webp","火影忍者：忍者新世代":"assets/img/2cb375257d.webp","灵魂潮汐":"assets/img/f86dbf2eb4.webp","烟火":"assets/img/e21591c756.webp","牧羊人之心":"assets/img/9928027b36.webp","画境长恨歌":"assets/img/a4c6592a4a.webp","疑案追声":"assets/img/cdc61d3f5d.webp","绘真·妙笔千山":"assets/img/4d2e72b837.webp","绝对演绎":"assets/img/4f8126ada9.webp","肥鹅健身房":"assets/img/30faa60633.webp","胡桃日记":"assets/img/de6a8fc58a.webp","ICEY":"assets/img/37cb1f2b70.webp","艾希：续":"assets/img/bdce8c059a.webp","花亦山心之月":"assets/img/23787464b9.webp","虞州的罪羊":"assets/img/5f50ff27c9.webp","逍遥客栈":"assets/img/6b7bf60cba.webp","逸剑风云决":"assets/img/a161d2f694.webp","部落与弯刀":"assets/img/c0fa80d161.webp","铃兰之剑":"assets/img/f33bd738cb.webp","阴阳师：妖怪屋":"assets/img/e5082e2f91.webp","阴阳师：百闻牌":"assets/img/d9588195e4.webp","阿瑞斯病毒":"assets/img/4acd272627.webp","阿瑞斯病毒2":"assets/img/0e130cff54.webp","黄老饼梦游惊奇":"assets/img/43bb941cd5.webp","天天酷跑":"assets/img/023606ae00.webp","保卫萝卜4":"assets/img/4f5dd88e42.webp","乱斗西游2":"assets/img/317fe3a3dc.webp","率土之滨":"assets/img/471e736005.webp","荒野行动":"assets/img/8bffe0acf8.webp","和平精英":"assets/img/3902c97f83.webp","龙族幻想":"assets/img/10dfc6682a.webp","迷雾侦探":"assets/img/a04dbaca2e.webp","超级幻影猫":"assets/img/3d1edd5859.webp","超级幻影猫2":"assets/img/5dc753cb8a.webp","诡秘之主":"assets/img/20e52771c1.webp","1比1人形食玩":"assets/img/55e100e648.webp","鬼谷八荒":"assets/img/69e6f96f68.webp","了不起的修仙模拟器":"assets/img/c5a8fc7a1b.webp","太吾绘卷：天幕心帷":"assets/img/62e4055724.webp","忘却前夜":"assets/img/46f455c10f.webp","吉时已到":"assets/img/3a5069ad98.webp","长乐夜前夕":"assets/img/1fc7673036.webp","银与绯":"assets/img/81b3762279.webp","雨蛙天":"assets/img/757f8f502b.webp","查无此地":"assets/img/195c0e7e52.webp","海边的忘川亭":"assets/img/00b1da48d4.webp","伊莫":"assets/img/1d6243e7b7.webp","遗忘之海":"assets/img/de3415cd5d.webp","夜幕之下":"assets/img/05caaccdd6.webp","异环":"assets/img/dec0f57657.webp","王者荣耀世界":"assets/img/e192a8194a.webp","颈椎病":"assets/img/4750ebd41a.webp","洛克王国：世界":"assets/img/4ad49c225e.webp","明日方舟：终末地":"assets/img/12334ec83b.webp","二重螺旋":"assets/img/02df13b753.webp","星塔旅人":"assets/img/6454e213d8.webp","纸房子":"assets/img/ec0e492c02.webp","泡姆泡姆":"assets/img/9badc983fc.webp","苏丹的游戏":"assets/img/ea836e3ef8.webp","燕云十六声":"assets/img/6de494379a.webp","无限暖暖":"assets/img/4cda6bfcec.webp","大江湖：苍龙与白鸟":"assets/img/71a4b1ed21.webp","东方平野孤鸿":"assets/img/da863ee8dc.webp","黑神话：悟空":"assets/img/7d31ce6390.webp","剑与远征：启程":"assets/img/2b87d9ed38.webp","沉没意志":"assets/img/4ef63431c0.webp","绝区零":"assets/img/6b015559d1.webp","鸣潮":"assets/img/214cb6c23c.webp","女神异闻录：夜幕魅影":"assets/img/3671463460.webp","白荆回廊":"assets/img/ce2f957eb3.webp","少女前线2：追放":"assets/img/6bd9e5b89e.webp","尘白禁区":"assets/img/18bb111402.webp","重返未来：1999":"assets/img/442daeca00.webp","崩坏：星穹铁道":"assets/img/281a99c07b.webp","火山的女儿":"assets/img/048c9293f9.webp","以闪亮之名":"assets/img/72208cb799.webp","大多数":"assets/img/9fd18b0c66.webp","幻塔":"assets/img/c662eadb14.webp","圣歌德嘉的晚钟":"assets/img/b91fe09f4f.webp","永劫无间":"assets/img/18aac3d598.webp","古镜记":"assets/img/4a7e1ef16a.webp","深空之眼":"assets/img/797e73a7d3.webp","忘川风华录":"assets/img/bf9f1ae4eb.webp","第五件遗留物":"assets/img/bb3199ab5d.webp","雾隐":"assets/img/94b460742e.webp","原神":"assets/img/ad5a8774ff.webp","与君盟":"assets/img/7b606776cd.webp","龙魂：学院奇闻":"assets/img/bc1aa7f51d.webp","战双帕弥什":"assets/img/5762bb3fca.webp","群魔死欲之山":"assets/img/e40e4dea31.webp","南瓜先生2：九龙城寨":"assets/img/23e7125da0.webp","明日方舟":"assets/img/2afec1145b.webp","古剑奇谭三":"assets/img/7396cf3b1e.webp","古剑":"assets/img/50af3ff3b2.webp","河洛群侠传":"assets/img/96ecc31c24.webp","逆水寒":"assets/img/46aa8c1a37.webp","迷失岛2：时间的灰烬":"assets/img/8277db51c0.webp","家有大貓":"assets/img/3377f7e18f.webp","崩坏3":"assets/img/6f8e885c2d.webp","阴阳师":"assets/img/42f870ef93.webp","剑网3":"assets/img/2368c5b072.webp","崩坏：因缘精灵":"assets/img/afbd65c91b.webp","无限大":"assets/img/fa93089ca9.webp","白银之城":"assets/img/bc94d3c4a8.webp","星布谷地":"assets/img/244c68b195.webp","异人之下":"assets/img/83c904adb4.webp","蓝色星原：旅谣":"assets/img/11c355cb48.webp","爱人如养虫":"assets/img/232b63cb67.webp","百面千相":"assets/img/242a297724.webp","颠倒志怪":"assets/img/919ece98aa.webp","孤星之潮":"assets/img/0051035e75.webp","归环":"assets/img/d2a6515ec3.webp","黑神话：钟馗":"assets/img/73a887ee26.webp","灰烬溪AshCreek":"assets/img/72fb2e22e8.webp","姐姐恋爱法则":"assets/img/93a65d2d15.webp","今夜为您特调":"assets/img/66840e142a.webp","粒粒的小人国":"assets/img/3cfbc25052.webp","楼兰：诅咒之沙":"assets/img/74ad4ad22c.webp","蝼蚁之城":"assets/img/19a2efa717.webp","落幕之前":"assets/img/f5a1abc671.webp","它色：第零类接触":"assets/img/a40fe78861.webp","万物契约":"assets/img/4c6995c187.webp","源初之结":"assets/img/e1d677e565.webp","atana":"assets/img/31587fca9f.webp","归龙潮":"assets/img/abac10621b.webp","这是我的战争":"assets/img/ed2319d1d8.webp","旅燕归航":"assets/img/6ce83f34d4.webp","温泉井":"assets/img/e528ec190b.webp","火起雪中寺":"assets/img/b618fa5239.webp"};
 const rawData = [
         { name: "一盏秋声：锦衣卫", dev: "苍墨游戏", cat: "独游", status: "未上线", date: "", tags: ["武侠", "动作", "ARPG", "箱庭"], intro: "明末锦衣卫题材的武侠 ARPG，借「推演」在箱庭关卡里回溯时空，飞檐走壁、见招拆招。", link: "https://store.steampowered.com/app/4295810/", platform: "PC（Steam / TapTap）", new: true, dateText: "官方口径 2027 年（PC / PS5）" },
         { name: "温泉井", dev: "蚁走工作室", cat: "独游", status: "未上线", date: "", tags: ["解谜","叙事","2.5D","校园"], intro: "中国校园背景的 2.5D 叙事解谜：两个角色分处不同时间线，来回切换去探索、找线索、解开谜题，选择会改写故事走向。", link: "https://store.steampowered.com/app/4944040/", platform: "PC（Steam）", new: true },
         { name: "火起雪中寺", dev: "江湖奇事录", cat: "独游", status: "已上线", date: "2025-05-19", tags: ["悬疑","推理","解谜","3D"], intro: "3D 古风悬疑探索：雪夜古刹突起大火，黑影把你送回火起前的三个时辰，在酉戌亥子四个时段里来回循环，逐个盘问在场的六个嫌疑人，慢慢拼出真相。", link: "https://store.steampowered.com/app/3418610/", platform: "PC（Steam / TapTap）", new: true },
-        { name: "吉时已到", dev: "上海烛龙", cat: "非二游", status: "未上线", date: "", tags: ["合作","遗迹探险","国风"], intro: "上海烛龙的中式遗迹探险新作：组队打着手电、火把进地宫，闯杀局、破机关、斗诡物。", link: "https://luckyday.aurogon.com/", platform: "PC / 主机（UE5，买断制）", dateText: "2026-04-28 首曝，仍在早期开发阶段" },
+        { name: "吉时已到", dev: "上海烛龙", cat: "非二游", status: "未上线", date: "", tags: ["合作","遗迹探险","国风"], intro: "上海烛龙的中式遗迹探险新作：组队打着手电、火把进地宫，闯杀局、破机关、斗诡物。", link: "https://luckyday.aurogon.com/", platform: "PC / 主机（UE5，买断制）", dateText: "2026-04-28 首曝，仍在早期开发；2026-12 上 bilibili「游先看」做小规模试玩，发售日未公布" },
 
         { name: "雾隐", dev: "狼烟工作室", cat: "独立", status: "未上线", trial: true, tags: ["手绘", "剧情", "解谜", "选择取向"], intro: "手绘剧情向冒险解谜 RPG：为救中雾毒的姐姐，你进「隐镇」当虫医师学徒，捕虫配药、走访镇民，在两族恩怨里做取舍。", link: "https://store.steampowered.com/app/2919170/%E9%9B%BE%E9%9A%90/", platform: "PC（Windows / macOS）", dateText: "Demo 已上线", note: "免费 Demo 2026-10-15 上线；正式版发售日 Steam 标「即将宣布」" },
         { name: "银与绯", dev: "沐瞳", cat: "二游", status: "已上线", date: "2025-08-07", tags: ["吸血鬼","卡牌","剧情"], intro: "吸血鬼题材的二次元卡牌 RPG，红白双色阵营对撞，剧情演出配卡牌养成，TapTap PC 端可以直接玩。", link: "https://yyf.moonton.com/", platform: "PC / 移动（TapTap PC 端可直接玩）" },
@@ -5406,8 +5595,8 @@ const rawData = [
         { name: "阴阳师", dev: "网易", cat: "二游", status: "已上线", date: "2016-09-09", tags: ["回合制", "和风"], intro: "和风妖怪题材回合制 RPG，抽卡养成式神、组队刷御魂，斗技 PVP 是老玩家的主战场；海外版另有 Steam 客户端，可与英文移动版跨平台对战。", link: "https://yys.163.com/index.html", platform: "移动端 / 海外 PC（Steam）；国服无 PC 客户端" },
 { name: "忘川风华录", dev: "网易（桃源工作室）", cat: "二游", status: "已上线", date: "2021-03-19", tags: ["卡牌","放置","国风"], intro: "网易桃源工作室自研的国风卡牌：历朝名士齐聚忘川，抽卡养成名士、按朝代羁绊编队，主线走剧情、日常靠放置挂机；官网提供 PC 模拟器下载，也可以手机直装。", link: "https://dream.163.com/index.html", platform: "PC（模拟器） / 移动端" },
         { name: "蓝色星原：旅谣", dev: "蛮啾网络", cat: "二游", status: "已上线", date: "2026-11-26", tags: ["开放世界", "收集"], intro: "开放世界捉宠养成，收集星宠、出海采集、建造家园，蛮啾出品。", link: "https://azurpromilia.manjuu.com/home/?utm_campaign=PORTAL&utm_source=CBTSITE", platform: "PC / Android / iOS / 鸿蒙", note: "2026-11-26 10:00（UTC+8）正式公测，四端数据互通；预下载 11-24 15:00 开。" },
-        { name: "星布谷地", manual2d: true, dev: "米哈游", cat: "非二游", status: "未上线", date: "2026-12-04", tags: ["模拟经营", "多人联机"], intro: "米哈游的生活模拟，种菜钓鱼装修小星球，慢节奏加好友串门。", link: "https://planet.mihoyo.com/" },
-        { name: "异人之下", dev: "腾讯魔方工作室群", cat: "二游", status: "未上线", date: "2026-12", dateText: "2026 年 12 月", tags: ["格斗", "动作"], intro: "国漫改 3D 格斗，招式还原动漫、剧情模式补原作，主打对战手感。", link: "https://yirenzhixia.qq.com/web202409/video.html" },
+        { name: "星布谷地", manual2d: true, dev: "米哈游", cat: "非二游", status: "已上线", date: "2026-12-04", tags: ["模拟经营", "多人联机"], intro: "米哈游的生活模拟，种菜钓鱼装修小星球，慢节奏加好友串门。", link: "https://planet.mihoyo.com/", platform: "PC（米哈游启动器 / HoYoPlay）/ iOS / Android", note: "2026-12-04 09:00 全平台公测，同账号三端数据互通；预下载 12-01 开。" },
+        { name: "异人之下", dev: "腾讯魔方工作室群", cat: "二游", status: "未上线", date: "2026-12-17", dateText: "2026-12-17", tags: ["格斗", "动作"], intro: "国漫改 3D 格斗，招式还原动漫、剧情模式补原作，主打对战手感。", link: "https://yirenzhixia.qq.com/web202409/video.html", platform: "PC / iOS / Android（安卓版兼容鸿蒙）", note: "2026-12-17 全平台公测，四端数据互通；预约量已破 4800 万。" },
         { name: "无限大", dev: "网易", cat: "二游", status: "未上线", date: "2027-01-15", tags: ["剧情", "开放世界"], intro: "都市开放世界，多角色切换、跑酷与异能战斗混着来，网易新品。", link: "https://ananta.163.com/" },
         { name: "崩坏：因缘精灵", dev: "米哈游", cat: "二游", status: "未上线", date: "2027-03", dateText: "2027 春季", tags: ["收集", "策略"], intro: "米哈游精灵养成，收集因缘精灵、组队打策略对战，画风偏轻巧。", link: "https://yyjl.mihoyo.com/?utm_source=bbs_center" },
         { name: "归环", dev: "腾讯萨罗斯工作室", cat: "二游", status: "未上线", date: "", tags: ["解谜", "开放世界"], intro: "时间循环开放世界，死了就回到过去重来，靠时间线和分支解谜推进。", link: "https://gh.sarosgame.com/#/" },
@@ -5420,11 +5609,11 @@ const rawData = [
         { name: "粒粒的小人国", manual2d: true, dev: "腾讯北极光工作室", cat: "非二游", status: "未上线", date: "", tags: ["模拟经营", "治愈"], intro: "微观生活模拟，变成小人后在书桌上建家园，皮克斯绘本画风、主打治愈。", link: "https://life.qq.com/" },
         { name: "归龙潮", dev: "龙潮阁工作室", cat: "二游", status: "已停服", date: "2024-09-13", tags: ["动作", "国风"], intro: "国潮横版动作 RPG，在九龙城以「导演」身份组班底拍戏，跑酷加连招战斗。", platform: "PC / 移动端", link: "https://store.steampowered.com/app/3823010/%E5%BD%92%E9%BE%99%E6%BD%AE/", endDate: "2025-12-10", endReason: "官方公告称运营状况难以支撑后续研发与运营成本" },
         { name: "战双帕弥什", dev: "库洛游戏", cat: "二游", status: "已上线", date: "2019-12-05", tags: ["动作", "角色扮演", "科幻"], intro: "高速 3D 动作 ARPG：三人小队、信号球三消出招，闪避进零时空间再反打，主打手感与高难挑战；2023-05 上线官方 PC 客户端，Steam 另有英文版。", link: "https://pns.kurogames.com/?source=f_wap", platform: "移动端 / PC（官方 PC 客户端，后上 Steam）" },
-        { name: "白银之城", dev: "乐元素", cat: "二游", status: "未上线", date: "2026-12-14", tags: ["侦探","开放世界","动作"], intro: "维多利亚工业风的侦探动作 RPG：一边查光怪陆离的案子，一边即时组队打，城市生活与小游戏穿插；虚幻 5 制作。", link: "https://silverpalace.leyuansu.com/zh-cn/home", platform: "PC / PS5 / 移动（2026-12-14 全球公测）" },
+        { name: "白银之城", dev: "乐元素", cat: "二游", status: "未上线", date: "2026-12-14", tags: ["侦探","开放世界","动作"], intro: "维多利亚工业风的侦探动作 RPG：一边查光怪陆离的案子，一边即时组队打，城市生活与小游戏穿插；虚幻 5 制作。", link: "https://silverpalace.leyuansu.com/zh-cn/home", platform: "PC / PS5 / Android / iOS", note: "2026-12-14 全球公测，预下载 12-11 开；预约量约 2500 万。" },
         { name: "伊莫", dev: "爪印工作室", cat: "非二游", status: "已上线", date: "2026-09-16", tags: ["开放世界","捉宠","联机"], intro: "开放世界捉宠 RPG：跑图收伊莫、和宠物联结合体变身去探索，带战斗、家园和联机。", link: "https://www.yimo.com/main", platform: "PC / 主机 / 手机（三端互通）" },
         { name: "东方平野孤鸿", dev: "西山居", cat: "独立", status: "已上线", date: "2024-10-23", tags: ["造景","模拟经营"], intro: "国风造景游戏：用大量考据过的古建筑拼山河，把自己心里那座东方古城一点点造出来（REBORN 版）。", link: "https://boh.seasungames.cn/#/" },
         { name: "与君盟", lgbt: "lgbt", dev: "YETU GAME", cat: "独立", status: "已上线", date: "2020-09-21", tags: ["乙女","视觉小说"], intro: "女扮男装当国君的乙女向视觉小说，四位可攻略对象，剧情按选择分流。", link: "https://store.steampowered.com/app/1146970/%E4%B8%8E%E5%90%9B%E7%9B%9F/" },
-        { name: "atana", dev: "欲望俱乐部", cat: "独立", status: "未上线", date: "", demo: true, dateText: "2026 年第四季度（正式版定档）· Demo 已上线", tags: ["乙女","视觉小说","试玩"], intro: "20 世纪末美国背景的女性向恋爱视觉小说，玩家扮演 AI，与创作者 Atana 一起成长；目前是试玩 Demo。", link: "https://store.steampowered.com/app/4252430/" },
+        { name: "atana", dev: "欲望俱乐部", cat: "独立", status: "未上线", date: "2026-12-15", trial: true, dateText: "12-15 暂定上线", tags: ["乙女","视觉小说","试玩"], intro: "20 世纪末美国背景的女性向恋爱视觉小说，玩家扮演 AI，与创作者 Atana 一起成长；Demo 现在能试，正式版 12-15 上线。", link: "https://store.steampowered.com/app/4252430/", platform: "PC / Switch", note: "摩点 2026-11-29 更新：暂定 12 月 15 日在 Steam 上线；12-01 至 12-07 做过一轮小范围非公开测试" },
         { name: "家有大貓", lgbt: "gay", dev: "Studio Klondike", cat: "独立", status: "已上线", date: "2017-11-12", tags: ["兽人","视觉小说","免费"], intro: "台湾民俗背景的兽人向视觉小说，神怪、庙口和日常搅在一起，本体免费。", link: "https://store.steampowered.com/app/570840/%E5%AE%B6%E6%9C%89%E5%A4%A7%E8%B2%93_Nekojishi/" },
         { name: "纸房子", lgbt: "les", dev: "开心茶房", cat: "独立", status: "已上线", date: "2025-08-18", tags: ["视觉小说","校园"], intro: "中国高中校园背景的视觉小说，围绕走散的友情、说不清的暧昧和各有裂痕的家庭展开。", link: "https://store.steampowered.com/app/3528450/%E7%BA%B8%E6%88%BF%E5%AD%90/" },
         { name: "圣歌德嘉的晚钟", dev: "-二律背反-", cat: "独立", status: "已上线", date: "2021-12-04", tags: ["群像","视觉小说","免费"], intro: "七位主角各自走到十字路口的多线叙事，一条线的选择会牵动另一条线，免费。", link: "https://store.steampowered.com/app/1377450/%E5%9C%A3%E6%AD%8C%E5%BE%B7%E5%98%89%E7%9A%84%E6%99%9A%E9%92%9F/" },
@@ -5435,7 +5624,7 @@ const rawData = [
         { name: "姐姐恋爱法则", lgbt: "les", dev: "Stellar Artificer Games", cat: "独立", status: "未上线", date: "", tags: ["恋爱"], intro: "都市百合向恋爱游戏，旧情、前女友、闺蜜和神秘对象四条线，玩家自己选。", link: "https://store.steampowered.com/app/3761680/%E5%A7%90%E5%A7%90%E6%81%8B%E7%88%B1%E6%B3%95%E5%88%99/", demo: true, dateText: "仅 Demo 可玩，正式版未定档" },
         { name: "灰烬溪AshCreek", dev: "Pigeon Studio", cat: "独立", status: "未上线", date: "", tags: ["克苏鲁","女性向"], intro: "克苏鲁宇宙恐怖题材的女性向互动小说，玩家是那个不愿被卷进来的外来者。", link: "https://store.steampowered.com/app/4242990/%E7%81%B0%E7%83%AC%E6%BA%AAAshCreek/", demo: true, dateText: "仅 Demo 可玩，正式版未定档" },
         { name: "海边的忘川亭", dev: "乱星工作室", cat: "独立", status: "已上线", date: "2026-08-05", trial: true, tags: ["像素风","经营","试玩"], intro: "像素风的「死后酒吧」日常：当新孟婆，听鬼讲故事，用奇怪食材熬定制汤，把一家老字号在自动化转生潮里撑下去；正式版已发售（¥48），另有免费 Demo 可先试。", link: "https://store.steampowered.com/app/4243220/" },
-        { name: "孤星之潮", dev: "此间梦Sono", cat: "独立", status: "未上线", date: "", tags: ["末世","AVG"], intro: "末世科幻题材 ADV，主角是住在围墙外的残疾少女，常规玩法配上不太常规的世界观。", link: "https://store.steampowered.com/app/3442960/%E5%AD%A4%E6%98%9F%E4%B9%8B%E6%BD%AETide_of_Lone_Stars/", demo: true, dateText: "试玩 Demo 已上线，正式版未定档" },
+        { name: "孤星之潮", dev: "此间梦Sono", cat: "独立", status: "未上线", date: "", tags: ["末世","AVG"], intro: "末世科幻题材 ADV，主角是住在围墙外的残疾少女，常规玩法配上不太常规的世界观。", link: "https://store.steampowered.com/app/3442960/%E5%AD%A4%E6%98%9F%E4%B9%8B%E6%BD%AETide_of_Lone_Stars/", trial: true, dateText: "测试至 12-31", note: "Steam Playtest 仅简中，覆盖女主线前 8 章（共 14 章），2026-08-15 开启，持续到 12-31 23:59；正式发售日未定" },
         { name: "沉没意志", dev: "BearBoneStudio", cat: "独立", status: "已上线", date: "2024-07-31", tags: ["科幻","叙事"], intro: "科幻叙事游戏：从一个普通人眼里看这个世界——人被当成算力资源，用神经联网压榨。", link: "https://store.steampowered.com/app/1610440/%E6%B2%89%E6%B2%A1%E6%84%8F%E5%BF%97/" },
         { name: "苏丹的游戏", lgbt: "lgbt", dev: "Double Cross", cat: "独立", status: "已上线", date: "2025-03-30", tags: ["卡牌","叙事","策略"], intro: "每七天抽一张牌、必须完成牌面上的残酷挑战，资源管理与叙事绑在一起，每个选择都要付代价。", link: "https://store.steampowered.com/app/3117820/%E8%8B%8F%E4%B8%B9%E7%9A%84%E6%B8%B8%E6%88%8F/" },
         { name: "黑神话：悟空", dev: "游戏科学", cat: "非二游", status: "已上线", date: "2024-08-19", tags: ["动作","西游", "3A"], intro: "以西游记为底的动作 RPG，扮演天命人一路打过去寻六根；国产单机的标杆之作。", link: "https://gamesci.cn/wukong" },
@@ -5445,7 +5634,7 @@ const rawData = [
         { name: "第五件遗留物", dev: "狼烟工作室", cat: "独立", status: "已上线", date: "2021-02-08", tags: ["妖怪","AVG"], intro: "人间与地府之间的妖怪世界，主角唐生掉进去，得把一件遗留物查清楚。", link: "https://store.steampowered.com/app/1461680/%E7%AC%AC%E4%BA%94%E4%BB%B6%E9%81%97%E7%95%99%E7%89%A9/" },
         { name: "颠倒志怪", dev: "嘤嘤怪工作室", cat: "独立", status: "未上线", date: "", tags: ["志怪","乙女"], intro: "性别反转的古风志怪乙女 AVG：白蛇、肩蝶等篇章各改一版。", link: "https://store.steampowered.com/app/3983190/%E9%A2%A0%E5%80%92%E5%BF%97%E6%80%AA/", demo: true, dateText: "Demo 已上线，正式版未发售" },
         { name: "河洛群侠传", dev: "河洛工作室", cat: "独立", status: "已上线", date: "2018-11-14", tags: ["武侠","开放世界"], intro: "高自由度的武侠开放世界，写实画风，角色养成与多线剧情，走哪条路自己定。", link: "https://store.steampowered.com/app/952860/%E6%B2%B3%E6%B4%9B%E7%BE%A4%E4%BE%A0%E4%BC%A0_Ho_Tu_Lo_Shu_The_Books_of_Dragon/" },
-        { name: "它色：第零类接触", dev: "Infigo Games", cat: "独立", status: "未上线", date: "", tags: ["悬疑","超自然"], intro: "预见到自己的死之后，一种未知的颜色给了你十天寿命和「侵入心智」的能力。", link: "https://store.steampowered.com/app/4683290/%E5%AE%83%E8%89%B2%E7%AC%AC%E9%9B%B6%E7%B1%BB%E6%8E%A5%E8%A7%A6/" },
+        { name: "它色：第零类接触", dev: "Infigo Games", cat: "独立", status: "未上线", date: "", tags: ["悬疑","超自然"], intro: "预见到自己的死之后，一种未知的颜色给了你十天寿命和「侵入心智」的能力。", link: "https://store.steampowered.com/app/4683290/%E5%AE%83%E8%89%B2%E7%AC%AC%E9%9B%B6%E7%B1%BB%E6%8E%A5%E8%A7%A6/", platform: "PC（Windows / macOS）", dateText: "2027 年第一季度", note: "官方发行窗口 Q1 2027；2026-10-27 至 11-12 在 Steam 尖叫游戏节开过限时不限量 Playtest，约一小时先行内容，已结束" },
         { name: "今夜为您特调", lgbt: "lgbt", dev: "隐者灯工作室", cat: "独立", status: "未上线", date: "", dateText: "测试已结束，现在玩不到", tags: ["乙女","JRPG","多结局"], intro: "在 Serenpt 和九位攻略对象周旋的多结局 JRPG，你是教母选中的继承人之一。", link: "https://store.steampowered.com/app/3983620/%E4%BB%8A%E5%A4%9C%E4%B8%BA%E6%82%A8%E7%89%B9%E8%B0%83/" },
         { name: "长乐夜前夕", lgbt: "les", dev: "山雨不知制作组", cat: "独立", status: "未上线", date: "", dateText: "暂无 Demo 与测试", tags: ["古风","剧情"], intro: "古风百合 AVG：一场突如其来的政治联姻把五位女子的命运串在一起，玩家以沈晞的视角在关键节点选心之所向。", link: "https://store.steampowered.com/app/4338420/%E9%95%BF%E4%B9%90%E5%A4%9C%E5%89%8D%E5%A4%95/" },
         { name: "雨蛙天", dev: "汉谟拉比炒面", cat: "独立", status: "未上线", date: "", demo: true, dateText: "Demo 已上线 · 正式版 2027 年 8 月", tags: ["视觉小说","荒诞","校园","多结局"], intro: "一场突如其来的雨把所有淋到的人变成青蛙，从此老师和同学全长得一样——剧情向多线路荒诞校园视觉小说。", link: "https://store.steampowered.com/app/5070880/%E9%9B%A8%E8%9B%99%E5%A4%A9/", platform: "PC（Steam / Windows · macOS）", note: "免费 Demo 2026-11-26 上线 Steam；Demo 文本量 3 万字、约 1–2 小时；正式版 2027 年夏推出" },
@@ -5461,11 +5650,11 @@ const rawData = [
         { name: "南瓜先生2：九龙城寨", dev: "胖布丁工作室", cat: "独立", status: "已上线", date: "2019-11-13", tags: ["解谜","冒险"], intro: "南瓜先生系列续作：在九龙城寨的折叠空间里跑图解谜，场景考据相当细。", link: "https://mrpumpkin2.lilithgames.com/", platform: "PC / 移动" },
         { name: "古镜记", dev: "胖布丁工作室", cat: "独立", status: "已上线", date: "2021-08-11", tags: ["解谜","国风"], intro: "唐风志怪解谜：一面古镜牵出几桩命案，靠走访、对质和推理拼出真相。", link: "https://talesofthemirror.lilith.com/", platform: "PC / 移动" },
         { name: "大江湖：苍龙与白鸟", dev: "凉屋游戏", cat: "独立", status: "已上线", date: "2024-10-23", tags: ["武侠","RPG","开放世界"], intro: "像素风武侠 RPG：南宋江湖，拜师、结交、正邪两条路，走法很老派。", link: "https://store.steampowered.com/app/1407450/%E5%A4%A7%E6%B1%9F%E6%B9%96%E4%B9%8B%E8%8B%8D%E9%BE%99%E4%B8%8E%E7%99%BD%E9%B8%9F/", platform: "PC（Steam / WeGame）" },
-        { name: "蝼蚁之城", dev: "凉屋游戏", cat: "独立", status: "未上线", date: "", tags: ["动作","像素风"], intro: "凉屋的动作新作：像素风加高速战斗，Steam 上已有 Demo 可先试，本体未定档。", link: "https://store.steampowered.com/app/3489340/%E8%9D%BC%E8%9A%81%E4%B9%8B%E5%9F%8E/", platform: "PC（未定档）", trial: true },
+        { name: "蝼蚁之城", dev: "凉屋游戏", cat: "独立", status: "未上线", date: "", tags: ["动作","像素风"], intro: "凉屋的赛博神话动作新作，主打拼刀和时机判断，轮回中换流派；本体未定档。", link: "https://store.steampowered.com/app/3489340/%E8%9D%BC%E8%9A%81%E4%B9%8B%E5%9F%8E/", platform: "PC（未定档）", dateText: "Demo 已结束", note: "Steam 限时免费 Demo 2026-10-20 至 11-10 已结束，本体发售日仍标「即将宣布」" },
         { name: "查无此地", dev: "凉屋游戏", cat: "独立", status: "已上线", date: "2026-10-13", tags: ["射击","撤离","超自然"], intro: "俯视角射击撤离：当异常调查员进破碎维度搜物资、找线索，限时赶到撤离点。", link: "https://nsp.chillyroom.com/zh", platform: "PC（抢先体验，¥58）" },
         { name: "楼兰：诅咒之沙", dev: "凉屋游戏（上海）", cat: "独立", status: "未上线", date: "", tags: ["动作","国风"], intro: "凉屋上海 16 人团队的主机向作品：楼兰题材的动作游戏，核心成员来自索尼、FromSoftware、白金等。", link: "https://loulan.chillyroom.com/zh", platform: "PC / 主机（未定档）" },
         { name: "古剑奇谭三", dev: "上海烛龙", cat: "非二游", status: "已上线", date: "2018-11-23", tags: ["动作", "角色扮演", "国风", "3A"], intro: "《古剑奇谭三：梦付千秋星垂野》是上海烛龙做的大型 3D 单机 RPG：全即时战斗，写实国风画面，讲一段从上古血脉拖到现世的旧账。", link: "https://gjqt3.wangyuan.com/", platform: "PC（官网 / Steam）" },
-        { name: "古剑", dev: "上海烛龙", cat: "独立", status: "未上线", date: "", dateText: "", tags: ["动作","角色扮演","国风","志怪", "3A"], intro: "《古剑奇谭》系列的单机正统续作，官方直接定名《古剑》：UE5 国风志怪动作 ARPG，你当游走阴阳两界的地界司判，去人间失序处引渡亡魂、了结因果，打完的鬼还能同行讲自己的故事。", link: "https://store.steampowered.com/app/4729320/%E5%8F%A4%E5%89%91/", platform: "PC / 主机（未定档）", note: "2026-07 上海线下试玩放出实机 BOSS 战，同年科隆展有新内容；发售日 Steam 仍标「待公布」，没有公开 Demo" },
+        { name: "古剑", dev: "上海烛龙", cat: "独立", status: "未上线", date: "", dateText: "发售日未公布", tags: ["动作","角色扮演","国风","志怪", "3A"], intro: "《古剑奇谭》系列的单机正统续作，官方直接定名《古剑》：UE5 国风志怪动作 ARPG，你当游走阴阳两界的地界司判，去人间失序处引渡亡魂、了结因果，打完的鬼还能同行讲自己的故事。", link: "https://store.steampowered.com/app/4729320/%E5%8F%A4%E5%89%91/", platform: "PC / 主机（未定档）", note: "2026-07 上海线下试玩放出实机 BOSS 战，同年科隆展有新内容；发售日 Steam 仍标「待公布」，没有公开 Demo" },
         { name: "这是我的战争", dev: "11 bit studios", cat: "独立", status: "已上线", date: "2014-11-14", tags: ["生存","战争","叙事","模拟"], intro: "以围城求生为原型，你不当兵只当平民：白天躲狙击手、修房子，夜里出门搜刮物资，在活下去和不做恶人之间反复选择。", link: "https://store.steampowered.com/app/282070/", platform: "PC / 移动端 / 主机" },
         { name: "旅燕归航", dev: "吃了就睡工作室", cat: "独立", status: "已上线", date: "2019-02-13", tags: ["科幻","叙事","像素","太空"], intro: "太空歌剧式短篇：旅燕号失事，你在舱内一次次出舱修设备、听船员留下的语音，把最后一段归航走完。", link: "https://store.steampowered.com/app/1012240/", platform: "PC / 移动端（免费）", note: "免费作品，Steam 与安卓同款；文案与制作 次韵和" },
         { name: "忘却前夜", dev: "B.I.A.V.工作室", cat: "二游", status: "已上线", date: "2024-08-01", tags: ["Roguelike","卡牌","策略","剧情"], intro: "克苏鲁题材的 Roguelite 卡牌构筑：你作为守密人，唤醒与灾厄同源的力量，链接游走在疯狂边缘的人形武器，在迷雾地图与随机事件之间调查这世界正在死去的真相。", link: "https://store.steampowered.com/app/3052450/%E5%BF%98%E5%8D%B4%E5%89%8D%E5%A4%9C/", platform: "PC（Steam）", note: "Steam 免费开玩（含应用内购买），支持家庭共享与 Steam 成就；单人爬塔 + PVP 对战；移动端另有台服，国服尚未上线" },
@@ -5494,7 +5683,7 @@ const rawData = [
                 { name: "三伏", dev: "Shiying Studio", cat: "独立", status: "已上线", date: "2023-07-28", tags: ["角色扮演","冒险","悬疑","解谜"], intro: "《三伏》 是一款中国本土题材的悬疑剧情解谜游戏。2000年，山城市新闻频道的电视画面莫名跳出一则旧广告，而广告的代言人是已经去世的特异功能少年——三眼神童。有传闻三眼神童的亡魂劫持了电视信号。", link: "https://store.steampowered.com/app/1880330/%E4%B8%89%E4%BC%8F/", platform: "PC", new: true },
                 { name: "三角洲行动", dev: "腾讯", cat: "非二游", status: "已上线", date: "2024-09-26", tags: ["FPS","搜打撤","生存","射击"], intro: "《三角洲行动》是一款由琳琅天上团队研发运营的新一代战术射击品质标杆游戏。", link: "https://df.qq.com/cp/a20240906main/index.html", platform: "PC + 移动端", new: true },
                 { name: "中国式家长", dev: "墨鱼玩游戏", cat: "独立", status: "已上线", date: "2018-09-29", tags: ["模拟","角色扮演","休闲","恐怖"], intro: "这是一款现实主义的模拟游戏，游戏模拟从出生到成人的整段过程，探讨孩子与父母之间的关系。这可能是你玩过的最 扎心 的模拟养成游戏。", link: "https://store.steampowered.com/app/736190/%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%AE%B6%E9%95%BF/", platform: "PC", new: true },
-                { name: "乌合之众", dev: "NanZhai Game", cat: "独立", status: "已上线", date: "2027-03-31", tags: ["角色扮演","策略","悬疑","放置"], intro: "《乌合之众》是一款中国本土题材的悬疑剧情游戏。故事发生在一个架空的闽南陶瓷县城——乌山县。自古以来，乌山上存在着一尊名为“弥陀”的大佛。关于这尊大弥陀像，坊间存在诸多传闻，有人甚至认为大弥陀像是活的。", link: "https://store.steampowered.com/app/1741170/%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97/", platform: "PC", new: true },
+                { name: "乌合之众", dev: "NanZhai Game", cat: "独立", status: "未上线", date: "", dateText: "Demo 已上线", tags: ["角色扮演","策略","悬疑","放置"], intro: "《乌合之众》是一款中国本土题材的悬疑剧情游戏。故事发生在一个架空的闽南陶瓷县城——乌山县。自古以来，乌山上存在着一尊名为“弥陀”的大佛。关于这尊大弥陀像，坊间存在诸多传闻，有人甚至认为大弥陀像是活的。", link: "https://store.steampowered.com/app/1741170/%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97/", platform: "PC", new: true, note: "Steam 现在只有 Demo 能玩，本体发售日未公布" },
                 { name: "他人世界末", dev: "昆布科技", cat: "独立", status: "已上线", date: "2021-01-16", tags: ["GalGame","剧情","恋爱","AVG"], intro: "这是属于不怎么开朗的我们，充满逃避、畏缩、胆怯、不切实际的单恋故事。习惯于活在他人的光环之下的平凡主人公袁季遥，却与才华横溢、家境殷实的室友华昂同时对名为沈岩的冰山美人一见钟情。", link: "https://store.steampowered.com/app/1225780/%E4%BB%96%E4%BA%BA%E4%B8%96%E7%95%8C%E6%9C%AB_Onlooker/", platform: "移动端 + PC", new: true },
                 { name: "侠之道", dev: "香港商河洛互動娛樂股份有限公司", cat: "独立", status: "已上线", date: "2022-11-15", tags: ["角色扮演","武侠","格斗","回合制"], intro: "《侠之道》是河洛工作室继《侠客风云传》系列后推出的第四部单机作品，本次游戏再度回归系列玩家熟悉的养成玩法，以新颖的动漫画风将武侠世界观与青春校园生活相结合，扮演初入武林便身怀绝技的的少年侠客，拜入名为侠隐阁的武侠书院，与。", link: "https://store.steampowered.com/app/1189630/%E4%BE%A0%E4%B9%8B%E9%81%93PathOfWuxia/", platform: "PC", new: true },
                 { name: "动物迷城", dev: "Metal Head Games", cat: "独立", status: "已上线", date: "2025-07-17", tags: ["角色扮演","冒险","策略","解谜"], intro: "扮演狐狸记者托马斯，在严酷的监狱中生存、探索和逃脱：收集证据洗清冤屈，结交个性十足的囚犯，在多方博弈中找出生机。", link: "https://store.steampowered.com/app/1735700/%E5%8A%A8%E7%89%A9%E8%BF%B7%E5%9F%8E/", platform: "PC", new: true },
@@ -5503,7 +5692,7 @@ const rawData = [
                 { name: "古剑奇谭2", dev: "上海烛龙信息科技有限公司", cat: "非二游", status: "已上线", date: "2017-09-08", tags: ["国风","角色扮演","武侠","仙侠"], intro: "《古剑奇谭二：永夜初晗凝碧天》（《古剑奇谭二》）是由网元圣唐旗下上海烛龙自主研发的大型3D仙侠类单机角色扮演游戏，为古剑单机系列第二代作品，已于2013年8月18日在两岸三地同步发售。", link: "https://gjqt.wangyuan.com/gj2/?rsv_upd=1", platform: "PC", new: true },
                 { name: "古龙风云录", dev: "香港商河洛互動娛樂股份有限公司", cat: "非二游", status: "已上线", date: "2024-02-01", tags: ["策略","角色扮演","冒险","剧情"], intro: "《古龙风云录》，灵感来源于武侠小说泰斗古龙先生的作品。这是一款融合了古龙经典的武侠RPG，你将化身仁义庄的辰雨，在自由广袤的武侠世界中，结识形形色色的奇人、豪侠，根据线索一步步揭开江湖迷局，体验古龙世界独具的苍凉感、勇气。", link: "https://store.steampowered.com/app/2340650/%E5%8F%A4%E9%BE%99%E9%A3%8E%E4%BA%91%E5%BD%95/?curator_clanid=36991273", platform: "PC", new: true },
                 { name: "哀鸿：城破十日记", dev: "Zerocreation", cat: "独立", status: "已上线", date: "2026-04-03", tags: ["国风","二次元","角色扮演","冒险"], intro: "明末崇祯十五年（1642年），书生方知宥因故人逝世而患上疯病。故人名为“苏怜烟”，是扬州城首屈一指的伶人，亦是与方知宥羁绊颇深的青梅竹马。", link: "https://store.steampowered.com/app/3220060/%E5%93%80%E9%B8%BF%E5%9F%8E%E7%A0%B4%E5%8D%81%E6%97%A5%E8%AE%B0/", platform: "PC + 移动端", new: true },
-                { name: "圣歌德嘉的挽歌", dev: "二律背反", cat: "独立", status: "未上线", date: "", tags: ["策略","角色扮演","冒险","文字"], intro: "多视角群像蝴蝶效应文字冒险游戏，免费游戏晚钟续作！1549年，当阴影再度笼罩圣歌德嘉的上空，身份各异的人们被簇拥到台前。你是讲述者也是执笔人，通过识别故事中的谎言，你将获得修正角色命运和故事结局的力量。", link: "https://store.steampowered.com/app/3596750/%E5%9C%A3%E6%AD%8C%E5%BE%B7%E5%98%89%E7%9A%84%E6%8C%BD%E6%AD%8C/", platform: "PC", new: true, dateText: "官方定档 2027 年 4 月（PC）" },
+                { name: "圣歌德嘉的挽歌", dev: "二律背反", cat: "独立", status: "未上线", date: "", tags: ["策略","角色扮演","冒险","文字"], intro: "多视角群像蝴蝶效应文字冒险游戏，免费游戏晚钟续作！1549年，当阴影再度笼罩圣歌德嘉的上空，身份各异的人们被簇拥到台前。你是讲述者也是执笔人，通过识别故事中的谎言，你将获得修正角色命运和故事结局的力量。", link: "https://store.steampowered.com/app/3596750/%E5%9C%A3%E6%AD%8C%E5%BE%B7%E5%98%89%E7%9A%84%E6%8C%BD%E6%AD%8C/", platform: "PC", new: true, dateText: "2027 年第二季度" },
                 { name: "大侠立志传：碧血丹心", dev: "心动", cat: "独立", status: "已上线", date: "2024-09-20", tags: ["武侠","开放世界","角色扮演","独立游戏"], intro: "随时随地，行侠仗义！《大侠立志传》是半瓶神仙醋开发的开放世界武侠RPG新作，游戏更像是一款像素版江湖生存模拟器，你将扮演一个初出茅庐的江湖新人，体验多样身份，在江湖中摸爬滚打，最终脱颖而出。", link: "https://heros-adventure-wiki.xd.cn/start", platform: "PC", new: true },
                 { name: "失落城堡", dev: "雷霆游戏", cat: "独立", status: "已上线", date: "2019-10-23", tags: ["地牢","动作","冒险","独立游戏"], intro: "2000万玩家首选的Roguelike最佳作《失落城堡》由雷霆游戏代理发行，现全渠道公测！移植于Steam同名国产独立精品，2017年畅销海外，一路登顶Steam最卖座国产游戏。", link: "https://lc.leiting.com/", platform: "PC + 移动端", new: true },
                 { name: "失落城堡2", dev: "雷霆游戏", cat: "独立", status: "已上线", date: "2026-10-22", tags: ["Roguelike","动作","奇幻","独立游戏"], intro: "继承2000万用户的动作肉鸽开黑爽游来啦！欢迎各位宝藏猎人们回家！新一程会是怎样的体验？请看下文详解~ 《失落城堡2》手游延续了前作深受大家认可的核心玩法——Roguelike横版动作冒险，同时在美术、动作、构筑、联机方。", link: "https://game.leiting.com/list/slcb2/home?id=M517532", platform: "PC", new: true },
@@ -5515,13 +5704,13 @@ const rawData = [
                 { name: "幻境双生", dev: "成都嘉谊互娱旗下Dot 4 Joy工作室", cat: "独立", status: "已上线", date: "2019-12-10", tags: ["像素","烧脑","解谜","付费下载"], intro: "一场寻找灵魂的冒险，一个关于女孩的珍贵的记忆，破碎的世界和自我拯救的故事。《幻境双生》是由成都嘉谊互娱旗下Dot 4 Joy工作室开发的一款像素风格的平台跳跃解谜游戏。", link: "https://store.steampowered.com/app/875930/Rehtona_%E5%B9%BB%E5%A2%83%E5%8F%8C%E7%94%9F/", platform: "PC + 移动端", new: true },
                 { name: "影之刃零", dev: "灵游坊 S-GAME", cat: "独立", status: "已上线", date: "2026-10-29", tags: ["动作角色扮演", "武侠", "类魂", "单机"], intro: "虚幻5打造的暗黑武侠动作 RPG：心脏重创、只剩六十六天的剑客，在失序武林里一路砍杀，揭开笼罩江湖的阴谋。", link: "https://pbz.s-game.com", platform: "PC / PS5", new: true, note: "2026-10-29 10:00 正式发售（Steam 标注 10-28），国区数字版 268 元；PS5 实体光碟 2027 年推出。" },
                 { name: "戴森球计划", dev: "Youthcat Studio", cat: "独立", status: "已上线", date: "2021-01-21", tags: ["沙盒","策略","模拟","太空"], intro: "《戴森球计划》是一款融合了太空、自动化工厂、冒险、探索等元素的科幻题材沙盒建造类游戏。在未来，人类创造了超级计算机——“主脑”，以期待利用其强大的计算能力来进一步扩大虚拟世界的运用。", link: "https://store.steampowered.com/app/1366540/%E6%88%B4%E6%A3%AE%E7%90%83%E8%AE%A1%E5%88%92/", platform: "PC", new: true },
-                { name: "捉鬼师后日谈", dev: "", cat: "非二游", status: "未上线", date: "", tags: [], intro: "", link: "https://avg.163.com/game/detail/436436", platform: "网页（互动小说）", new: true },
+                { name: "捉鬼师后日谈", dev: "猪德工作室", cat: "非二游", status: "已上线", date: "2023-07-08", dateText: "2023-07-08 开更", tags: ["互动小说","乙女","灵异","养成","多结局"], intro: "笔仙招来怪事之后，你认识了自称「捉鬼师」的一群人；大地图养成 + 一堆可攻略角色 + 多结局，易次元连载中，正文已 57 万字。", link: "https://avg.163.com/game/detail/436436", platform: "易次元（网页 / App）", new: true, note: "2023-07-08 开更，一路更到现在；第十四章主线 2026-11-02 完结、开了大地图 14 和商店，11-25 上线玄武触摸模式。" },
                 { name: "文字游戏", dev: "indienova", cat: "独立", status: "已上线", date: "2022-01-21", tags: ["策略","角色扮演","解谜","独立游戏"], intro: "这是一个只有文字的游戏。在这个世界里，字不只是字，同时也是物件、人物与场景。你将操纵着主人翁「我」，挑战一关关由文字所构成的谜题，在字里行间找出端倪，删去文字颠覆句义，或推移文字改写事实。", link: "https://wordgame.cc/", platform: "PC", new: true },
-                { name: "明月的女儿", dev: "养蛋人 Egg Hatcher", cat: "独立", status: "已上线", date: "2026-12-31", tags: ["策略","模拟","角色扮演","休闲"], intro: "游戏包含 50 种以上职业结局， 20 种以上情感结局，一切取决于你的培养—— 她会勤练武功，成为一代豪侠？还是堕入魔道，为害江湖？亦或退隐江湖，常与琴棋书画为伴？", link: "https://store.steampowered.com/app/3123130/%E6%98%8E%E6%9C%88%E7%9A%84%E5%A5%B3%E5%84%BF/", platform: "PC + 移动端", new: true },
+                { name: "明月的女儿", dev: "养蛋人 Egg Hatcher", cat: "独立", status: "未上线", date: "", dateText: "2027 年（已延期）", tags: ["策略","模拟","角色扮演","休闲"], intro: "游戏包含 50 种以上职业结局， 20 种以上情感结局，一切取决于你的培养—— 她会勤练武功，成为一代豪侠？还是堕入魔道，为害江湖？亦或退隐江湖，常与琴棋书画为伴？", link: "https://store.steampowered.com/app/3123130/%E6%98%8E%E6%9C%88%E7%9A%84%E5%A5%B3%E5%84%BF/", platform: "PC + 移动端", new: true, note: "原本说 2026 年内，11 月 Steam 页面改标 2027 年，官方未公布具体日子" },
                 { name: "明末：渊虚之羽", dev: "灵泽科技", cat: "独立", status: "已上线", date: "2025-07-24", tags: ["高难度","动作","开放世界","克苏鲁"], intro: "《明末：渊虚之羽》是一款类魂动作角色扮演游戏，故事发生在巴蜀之地，此时正值黑暗动荡的明末，战事四起，一场神秘的疫病催生了妖怪一般的生物 玩家将扮演无常，一位失忆的女侠，在可怕的羽化病的折磨下，揭秘自己神秘的过往。", link: "https://www.leenzee.com/", platform: "PC", new: true },
                 { name: "暗影火炬城", dev: "TIGAMES", cat: "独立", status: "已上线", date: "2021-10-03", tags: ["高画质","科幻","3D","动作"], intro: "六年前，由动物自治的火炬城被机械军团入侵，抵抗战争败北后，身为前抵抗军战士的兔子雷德文一直过着隐居生活。随着他的朋友被无端逮捕，他不得已重新挥舞起巨大的金属铁拳，踏上反击的旅程。", link: "https://store.steampowered.com/app/1330470/%E6%9A%97%E5%BD%B1%E7%81%AB%E7%82%AC%E5%9F%8E/", platform: "PC", new: true },
                 { name: "月华辉映之刻", dev: "侠客狗工作室", cat: "独立", status: "已上线", date: "2025-12-05", tags: ["角色扮演","策略","冒险","乙女"], intro: "一场大火烧却一切，你继承青梅的遗志， 誓要让曾与“汴京第一楼”樊楼齐名的故友之酒楼青史留名。", link: "https://store.steampowered.com/app/2750780/%E6%9C%88%E5%8D%8E%E8%BE%89%E6%98%A0%E4%B9%8B%E5%88%BB/", platform: "PC", new: true },
-                { name: "服从性测试", dev: "", cat: "非二游", status: "未上线", date: "", tags: [], intro: "", link: "https://avg.163.com/game/detail/1364233", platform: "网页（互动小说）", new: true },
+                { name: "服从性测试", dev: "乌龟窝工作室", cat: "非二游", status: "已上线", date: "2026-10-31", dateText: "2026-10-31 上线", tags: ["互动小说","悬疑","微恐","人外","多结局"], intro: "人外异头题材的社畜职场悬疑互动小说：死后被招进一家只收「有欲望的人」的公司当廉价劳动力，你得一边找回记忆，一边决定留在公司还是回人间。", link: "https://avg.163.com/game/detail/1364233", platform: "易次元（网页 / App）", new: true, note: "易次元连载中，2026-10-31 上线序幕部分；11-28 取消联动、后续替换，作者说 1~2 个月更一次。立绘 / CG / UI / BGM 全独家。" },
                 { name: "杀死影子", dev: "凤凰游戏", cat: "独立", status: "已上线", date: "2026-08-05", tags: ["角色扮演","休闲","冒险","剧情"], intro: "在战后分裂的暗水城，玩家将扮演警探阿光，合理利用你的口才、智慧、影子回溯现场的能力（甚至是暴力）调查推理各种匪夷所思的案件，破解背后的一个惊天秘密。选择正义还是爱？", link: "https://store.steampowered.com/app/2660230/%E6%9D%80%E6%AD%BB%E5%BD%B1%E5%AD%90/", platform: "PC", new: true },
                 { name: "枪火重生", dev: "广东利为网络科技有限公司", cat: "独立", status: "已上线", date: "2022-05-24", tags: ["内购解锁","射击","FPS","Roguelike"], intro: "准备好再次「重生」了吗？《枪火重生》是一款融合第一人称射击、Roguelite随机元素和RPG策略选择的冒险闯关手游。", link: "https://qh.duoyi.com/", platform: "PC", new: true },
                 { name: "桃源村日志", dev: "BotanX", cat: "独立", status: "已上线", date: "2026-01-31", tags: ["模拟","角色扮演","休闲","种田"], intro: "欢迎来到桃源村，治愈你的孤独感。在这里，你可以选择悠然自得的逍遥人生，通过自力更生——种地、驯兽、畜牧、钓鱼逐步打造自己的繁荣农庄。也可以选择融入人群，结交挚友，寻获爱侣，通过自己的努力影响他们的命运。", link: "https://store.steampowered.com/app/2678830/%E6%A1%83%E6%BA%90%E6%9D%91%E6%97%A5%E5%BF%97/", platform: "PC", new: true },
@@ -5530,7 +5719,7 @@ const rawData = [
                 { name: "烟火", dev: "Shiying Studio", cat: "独立", status: "已上线", date: "2021-02-04", tags: ["角色扮演","恐怖","解谜","2D"], intro: "《烟火》是一款中国本土题材的恐怖悬疑解谜游戏。故事发生在偏远的山中小镇，一场葬礼上的意外火灾牵扯出一宗已经结案的灭门惨案。新人警察林理洵在机缘巧合下重新调查灭门案。", link: "https://store.steampowered.com/app/1288310/%E7%83%9F%E7%81%AB/", platform: "PC", new: true },
                 { name: "疑案追声", dev: "NExT Studios", cat: "独立", status: "已上线", date: "2019-03-29", tags: ["益智","UP主推荐","悬疑","移植"], intro: "如果有一种技术，能够收集来自案发现场的声音，那就可以轻易找出幕后黑手，解开神秘悬案。但是，用声音来推理，远比想象中要困难。为此，我们在为系统寻找合适的使用者——“声探”！", link: "https://store.steampowered.com/app/942970/%E7%96%91%E6%A1%88%E8%BF%BD%E5%A3%B0/", platform: "PC", new: true },
                 { name: "ICEY", dev: "心动", cat: "独立", status: "已上线", date: "2017-10-19", tags: ["动作","打击感","UP主推荐","冒险"], intro: "《艾希》（ICEY）是一款2D横版动作游戏，跟随旁白的指示，你将会通过ICEY的眼睛去看，去战斗并发掘在游戏中世界的真相。", link: "https://store.steampowered.com/app/553640/ICEY/", platform: "PC", new: true },
-                { name: "艾希：续", dev: "新闻消息", cat: "独立", status: "已上线", date: "2027-06-30", tags: ["动作","AVG","平台跳跃","ARPG"], intro: "《艾希：续》是《艾希》世界观下的续作，是一款 2D 横版卷轴动作 + Meta 游戏：在无数次轮回后，艾希击败了犹大，选择了离开这个世界。但轮回并未结束 —— 三个接受了约定的个体，仍在各自的路上等待。", link: "https://store.steampowered.com/app/3557160/%E8%89%BE%E5%B8%8C%E7%BB%AD/", platform: "PC + 移动端", new: true },
+                { name: "艾希：续", dev: "ICEY Studio", cat: "独立", status: "未上线", date: "", dateText: "2027-05-01", tags: ["动作","AVG","平台跳跃","ARPG"], intro: "《艾希：续》是《艾希》世界观下的续作，是一款 2D 横版卷轴动作 + Meta 游戏：在无数次轮回后，艾希击败了犹大，选择了离开这个世界。但轮回并未结束 —— 三个接受了约定的个体，仍在各自的路上等待。", link: "https://store.steampowered.com/app/3557160/%E8%89%BE%E5%B8%8C%E7%BB%AD/", platform: "PC + 移动端", new: true, note: "制作人 10-18 在 B 站确认 Steam 版 2027-05-01 发售、承诺不跳票；Steam 页面现标 2027 年第二季度，移动端预计 2028 年" },
                 { name: "虞州的罪羊", dev: "虞州制作组", cat: "独立", status: "未上线", date: "", tags: ["解谜","多结局","悬疑","视觉小说"], intro: "一款多结局解谜叙事游戏：通过选项推进不同剧情分支，在谜题与故事发展中揭开真相，找到唯一的真结局。", link: "https://store.steampowered.com/app/5046970/%E8%99%9E%E5%B7%9E%E7%9A%84%E7%BD%AA%E7%BE%8A/", platform: "PC", new: true, dateText: "计划 2026 年" },
                 { name: "逸剑风云决", dev: "Spiral Up Games", cat: "独立", status: "已上线", date: "2023-09-15", tags: ["策略","冒险","回合制","武侠"], intro: "沉浸式体验经典武侠的江湖世界，不同的选择也会改变最终剧情。游戏提供了200多条主支线剧情，许多意想不到的奇遇与隐藏剧情等待玩家发现。", link: "https://store.steampowered.com/app/1876890/%E9%80%B8%E5%89%91%E9%A3%8E%E4%BA%91%E5%86%B3/", platform: "PC", new: true },
                 { name: "部落与弯刀", dev: "心动", cat: "独立", status: "已上线", date: "2022-06-16", tags: ["策略","开放世界","ARPG","角色扮演"], intro: "这是一部带着奇幻色彩的异域传说。统治大漠的“旧王朝”已经崩溃，各个部落之间开始了无止境的相互攻伐，在这乱世背后，还潜藏着一个更大、更为黑暗的深渊 在这片幻想的沙漠中，玩家将有机会扮演各种角色，在开放世界中探索。", link: "https://store.steampowered.com/app/1094520/%E9%83%A8%E8%90%BD%E4%B8%8E%E5%BC%AF%E5%88%80/", platform: "PC", new: true },
@@ -5541,6 +5730,9 @@ const rawData = [
                 { name: "迷雾侦探", dev: "乙钛游戏", cat: "独立", status: "已上线", date: "2021-07-14", tags: ["侦探","赛博朋克","解谜","冒险"], intro: "钢筋水泥铸成的都市，在时间里逐渐苍老。新的城市从旧的残躯中发芽，生长成一片天空上的岛屿。十年前的悲剧似乎已被遗忘，或者被隐藏在心底深处，剩下伤痛者独自在黑暗里舔舐伤口。", link: "https://store.steampowered.com/app/828740/%E8%BF%B7%E9%9B%BE%E4%BE%A6%E6%8E%A2/", platform: "PC", new: true },
                 { name: "超级幻影猫", dev: "椰岛游戏", cat: "独立", status: "已上线", date: "2016-08-05", tags: ["街机","冒险","独立游戏"], intro: "让我回想起以前打fc的时光。——史考特大人《无尽远征》制作人 在166个国家获得App Store首页推荐！", link: "https://www.veewo.com/spc2?lang=zh", platform: "PC", new: true },
                 { name: "超级幻影猫2", dev: "Veewo Games", cat: "独立", status: "已上线", date: "2017-09-13", tags: ["动作","平台跳跃","冒险","UP主推荐"], intro: "2017 TapTap 年度最佳独立游戏提名 别紧张，《超级幻影猫2》虽然是一款动作冒险游戏，但是真的一点都不难上手。我没骗你！试一下你就知道了。这个游戏美术效果绝对不像个国产游戏。", link: "https://www.veewo.com/spc2?lang=zh", platform: "PC", new: true },
+                { name: "不完全燃烧", manual2d: false, dev: "库洛游戏", cat: "二游", status: "未上线", date: "", dateText: "2026-12-03 首曝，12-25 技术性测试", tags: ["动作", "多人联机"], intro: "库洛第一款多人动作共斗，四个人一起打生态大怪，角色随时换人，立体机动加构筑养成。", link: "https://bnb.kurogames.com/", platform: "PC（技术性测试招募中）" },
+                { name: "烽火十四", dev: "烽火工作室", cat: "独立", status: "未上线", date: "", dateText: "待定", tags: ["射击", "剧情", "独立游戏"], intro: "抗战题材单机剧情射击，1931 到 1945 十四年，线性战役讲小人物眼里的战场。", link: "https://store.steampowered.com/app/4228810/", platform: "PC", note: "Steam 商店页写「即将宣布」，暂无确切发售日。" },
+                { name: "虚环", dev: "腾讯 CDD", cat: "二游", status: "未上线", date: "", dateText: "二测 11-09 招募", tags: ["策略", "养成"], intro: "腾讯 CDD 做的 V 圈题材，把虚拟主播丢进平行世界当战斗偶像，养成战队打回合制演出战；角色不设抽卡，只卖外观，收入跟主播分成。", link: "https://vo.qq.com/", platform: "PC / iOS / Android", note: "官方口径预计 2027 年上线；首测「初见回」3-24 跑完，二测「满月回」11-09 开招募。" },
     ];
 
     /* 万一某个游戏拿不到官方图标：画一个 App 图标样式的圆角方块兜底，颜色跟着分区走 */
@@ -5565,7 +5757,7 @@ const rawData = [
     }
 
     /* 纯手游窗口图标：国区 App Store 官方应用图标，base64 内嵌，离线可用 */
-    const MOBILE_ICONS = {"A3!满开剧团":"assets/img/ad98bb2bd7.webp","世界之外":"assets/img/5b5f5a4afe.webp","东方归言录":"assets/img/3af23a59ce.webp","偶像梦幻祭2":"assets/img/3dc70428ed.webp","光与夜之恋":"assets/img/eb65f0a1b5.webp","公主连结Re:Dive":"assets/img/733449ec6b.webp","双生视界":"assets/img/190f04a7ba.webp","哈利波特：魔法觉醒":"assets/img/85a35f5a24.webp","宿命回响：弦上的叹息":"assets/img/827dca1296.webp","少女前线":"assets/img/749540c9dc.webp","少女前线：云图计划":"assets/img/686767dcc3.webp","山海镜花":"assets/img/e62acce075.webp","幻书启示录":"assets/img/b3f481a6fb.webp","恋与深空":"assets/img/93cac844cd.webp","新月同行":"assets/img/cc18e39e21.webp","无期迷途":"assets/img/22f2eb261d.webp","时空中的绘旅人":"assets/img/92e2ba28c6.webp","未定事件簿":"assets/img/e2b1d5cd82.webp","溯回青空":"assets/img/5325f12d13.webp","白夜极光":"assets/img/af5d602b30.webp","碧蓝航线":"assets/img/c9905041c3.webp","空灵诗篇":"assets/img/6a3437c712.webp","蔚蓝档案":"assets/img/8ca564cf1f.webp","雾境序列":"assets/img/2f4cd97622.webp","非人学园":"assets/img/56b23d06d6.webp","食物语":"assets/img/f6650d5e57.webp","驱入虚空":"assets/img/e0daa9ddb6.webp","黑色信标":"assets/img/8be70ff19c.webp","黑色四叶草：魔法帝之道":"assets/img/259e13e15c.webp","剑与远征":"assets/img/fadfb86b31.webp","众神派对":"assets/img/d9d62706f7.webp","崩坏学园2":"assets/img/11b45148b5.webp","来自星尘":"assets/img/2e8c72b95d.webp","元气骑士":"assets/img/99ba00ae94.webp","元气骑士前传":"assets/img/a35572b06b.webp"};
+    const MOBILE_ICONS = {"A3!满开剧团":"assets/img/c5e3ff6ad8.webp","世界之外":"assets/img/85cb7ad08b.webp","东方归言录":"assets/img/e063f383f9.webp","偶像梦幻祭2":"assets/img/81f0405027.webp","光与夜之恋":"assets/img/c7607e293a.webp","公主连结Re:Dive":"assets/img/8b0ee0c02c.webp","双生视界":"assets/img/4154110682.webp","哈利波特：魔法觉醒":"assets/img/c0f25076b0.webp","宿命回响：弦上的叹息":"assets/img/0d5585d52e.webp","少女前线":"assets/img/03fc1d8e17.webp","少女前线：云图计划":"assets/img/7b789314ce.webp","山海镜花":"assets/img/409e0c78c0.webp","幻书启示录":"assets/img/a160d2f990.webp","恋与深空":"assets/img/e529e84402.webp","新月同行":"assets/img/a0be9caf37.webp","无期迷途":"assets/img/8c8d757d28.webp","时空中的绘旅人":"assets/img/9385c7b1b7.webp","未定事件簿":"assets/img/0f81898192.webp","溯回青空":"assets/img/99572b0193.webp","白夜极光":"assets/img/92f186ec29.webp","碧蓝航线":"assets/img/10ea0f3131.webp","空灵诗篇":"assets/img/8abd4964e5.webp","蔚蓝档案":"assets/img/1835a9eb5c.webp","雾境序列":"assets/img/6eecfe7238.webp","非人学园":"assets/img/58421a53b8.webp","食物语":"assets/img/57626cdffa.webp","驱入虚空":"assets/img/7f7b78af89.webp","黑色信标":"assets/img/d7a1a08707.webp","黑色四叶草：魔法帝之道":"assets/img/bbf90bfb3c.webp","剑与远征":"assets/img/8bd7ecc71a.webp","众神派对":"assets/img/bc1cc03425.webp","崩坏学园2":"assets/img/fa86dabf3a.webp","来自星尘":"assets/img/bae211e3da.webp","元气骑士":"assets/img/dda0cde901.webp","元气骑士前传":"assets/img/da1fa66fbd.webp"};
 
     const gamesData = rawData.map(g => ({
         ...g,
@@ -5605,15 +5797,29 @@ const rawData = [
        「上线时间（含定档）」：已上线 + 官方定档未上线的混在一起按日期排，新的在前。
        两档里「黄花菜」（已停服）永远垫在最底，按停运时间排。 */
     const isExactDate = d => /20\d{2}-\d{2}-\d{2}/.test(d || '');
+    /* 只有「现在真能玩到」的才算已上线：标了已上线但日期还挂在未来的，按未上线处理 */
+    const TODAY_STR = (() => { const d = new Date(); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+    const isPlayable = g => g.status === '已上线' && (!isExactDate(g.date) || g.date <= TODAY_STR);
+    /* 最近一次动静：刚上线的看上线日，老菜看最近一版更新时间，两者取更近的一天（还没上的版本不算） */
+    const activityDate = g => {
+        let best = g.date || '', bn = dateNum(best);
+        const L = (typeof LATEST !== 'undefined') && LATEST[g.name];
+        if (L && isExactDate(L.date) && L.date <= TODAY_STR) {
+            const ln = dateNum(L.date);
+            if (ln > bn) { best = L.date; bn = ln; }
+        }
+        return best;
+    };
     function compareRelease(a, b, includeDated) {
         const da = a.status === '已停服', db = b.status === '已停服';
         if (da !== db) return da ? 1 : -1;
         if (da && db) return (b.endDate || '').localeCompare(a.endDate || '');
         if (!includeDated) {
-            const ua = a.status === '未上线' ? 1 : 0, ub = b.status === '未上线' ? 1 : 0;
+            const ua = isPlayable(a) ? 0 : 1, ub = isPlayable(b) ? 0 : 1;
             if (ua !== ub) return ua - ub;
         }
-        const ka = dateNum(a.date), kb = dateNum(b.date);
+        const ka = (!includeDated && a.status === '已上线') ? dateNum(activityDate(a)) : dateNum(a.date);
+        const kb = (!includeDated && b.status === '已上线') ? dateNum(activityDate(b)) : dateNum(b.date);
         if (!ka || !kb) {                       // 没写日期的（仅测试、无定档）沉底，别跑到有日期的前面
             if (!ka && !kb) return a.name.localeCompare(b.name, 'zh');
             return ka ? -1 : 1;
@@ -6352,6 +6558,9 @@ const rawData = [
             </div>`;
 
         let rows = dateValue ? receiptRow(dateLabel, dateValue, dateTone(game)) : '';
+        // 靠新版本顶上来的老菜：补一行「最近更新」，别让人以为它是这几天才上线的
+        const recentAct = (game.status === '已上线' && game.date) ? activityDate(game) : '';
+        const bumped = !!recentAct && recentAct !== game.date; if (bumped) rows += receiptRow('新活动更新', recentAct);
         // Demo 之后还有正式版：单独一行，不编日期，只指向官网公告
         if (isDemo) rows += receiptRow('正式上线', '见官网公告');
         if (isDead && game.endDate) rows += receiptRow('停运时间', game.endDate);
@@ -6360,6 +6569,8 @@ const rawData = [
             ? `<div class="status-clip dead">黄花菜</div>`
             : isUpcoming ? `<div class="status-clip upcoming">暂未上线</div>`
             : '';
+        // 因为新版本 / 新活动被顶上前排的：挂一枚角标，免得看着像刚上线
+        const actClip = bumped ? `<div class="act-clip">新活动更新 ${recentAct.slice(5)}</div>` : '';
         const statusCls = isDead ? 'dead' : isUpcoming ? 'upcoming' : 'online';
         const statusText = statusLabel(game);
         const hoverText = isDead ? '看看停运说明' : isUpcoming ? (isDemo ? '去试玩 Demo' : '官网预约') : '打包带走';
@@ -6367,7 +6578,7 @@ const rawData = [
 
         card.innerHTML = `
             <div class="window-frame">
-                ${clipHtml}
+                ${clipHtml}${actClip}
 
                 <div class="window-interior">
                     <img src="${game.cover}" class="game-logo" alt="${game.name}" loading="lazy" decoding="async" onerror="c72err(this)">
@@ -6416,6 +6627,8 @@ const rawData = [
         bumpView(game.name);
         const isUpcoming = game.status === '未上线';
         const isDead = game.status === '已停服';
+        // 因为新版本 / 新活动被顶上前排的：挂一枚角标，免得看着像刚上线
+        const actClip = bumped ? `<div class="act-clip">新活动更新 ${recentAct.slice(5)}</div>` : '';
         const statusCls = isDead ? 'dead' : isUpcoming ? 'upcoming' : 'online';
         const statusText = statusLabel(game);
         const poster = game.poster || game.cover;
@@ -6525,8 +6738,8 @@ const rawData = [
     const GUIDE_URL = 'https://pupa-studio.itch.io/to-love-is-to-keep-a-pupa';
         /* ---------- v3.93 · 下载教程：itch.io 填生日确认成年即可下载，不用注册 ---------- */
     const GUIDE_IMGS = {
-        age: 'assets/img/4e6d8852e0.webp',
-        download: 'assets/img/6265eb2658.webp'
+        age: 'assets/img/ff7ca701e6.webp',
+        download: 'assets/img/80fbedf9f4.webp'
     };
 
     const guideEl = document.getElementById('guide-modal');
@@ -6747,7 +6960,7 @@ const rawData = [
             link: "https://www.kurogames.com/",
             desc: "在动作战斗系统和二次元美术上有深厚积累，战斗手感在二游中名列前茅；从横版动作做到高速动作开放世界。",
             games: [
-                { n: "战场双马尾", y: "2016 · 已停服" }, { n: "战双帕弥什", y: "2019" }, { n: "鸣潮", y: "2024" }
+                { n: "战场双马尾", y: "2016 · 已停服" }, { n: "战双帕弥什", y: "2019" }, { n: "鸣潮", y: "2024" }, { n: "不完全燃烧", y: "未上线" }
             ]
         },
         {
@@ -6769,7 +6982,7 @@ const rawData = [
                 { n: "王者荣耀", y: "2015" }, { n: "火影忍者", y: "2016" }, { n: "和平精英", y: "2019" },
                 { n: "王牌战士", y: "2019" }, { n: "暗区突围", y: "2022" }, { n: "元梦之星", y: "2023" },
                 { n: "洛克王国：世界", y: "2026" }, { n: "王者荣耀世界", y: "2026" },
-                { n: "异人之下", y: "未上线" }, { n: "归环", y: "未上线" }
+                { n: "异人之下", y: "未上线" }, { n: "归环", y: "未上线" }, { n: "虚环", y: "未上线" }
             ]
         },
         {
@@ -7825,6 +8038,44 @@ const rawData = [
         document.getElementById('cal-ji').innerText = s.ji.join(' · ');
     }
 
+    /* v4.07：小签固定停在导航栏正中，只有中间的空隙放不下时才收成印章两个字。
+       不用「导航总宽 − 兄弟项已用宽度」去推（flex 会先压兄弟项，推出来的数字虚高），
+       直接量中间那段真空隙：左边那串的右沿 → 右边那串的左沿，再跟小签「完整样子」的实宽比。 */
+    let ribbonFitTimers = [];
+    let ribbonNavW = -1;
+    /* 布局不是一次就位的：字体到位、图片出尺寸、侧栏渲染完，导航项宽度都会变。
+       所以每次触发连量几拍，最后一拍说了算，免得「量的时候刚好够、后面变挤了」却没人再管。 */
+    function scheduleFitRibbon() {
+        ribbonFitTimers.forEach(clearTimeout);
+        ribbonFitTimers = [0, 120, 320, 700, 1200].map(function (d) { return setTimeout(fitRibbon, d); });
+    }
+        function fitRibbon() {
+        if (!ribbonEl || !ribbonEl.classList.contains('show')) return;
+        const nav = ribbonEl.closest('.navbar');
+        if (!nav) return;
+        /* 先把紧凑态摘掉，量一次「完整样子」的实宽；同一帧内量完就按结果决定加不加回去，画面上不会闪 */
+        ribbonEl.classList.remove('fr-compact');
+        const fullW = Math.ceil(ribbonEl.getBoundingClientRect().width);
+        /* 中间空隙：以导航栏中线为界，左边那串取右沿最大值，右边那串取左沿最小值 */
+        const navR = nav.getBoundingClientRect();
+        const mid = navR.left + navR.width / 2;
+        let leftEnd = -1e9, rightStart = 1e9;
+        for (let i = 0; i < nav.children.length; i++) {
+            const k = nav.children[i];
+            if (k.classList.contains('fr-slot') || k.classList.contains('fortune-ribbon')) continue;
+            const r = k.getBoundingClientRect();
+            if (r.width < 1 || r.height < 1) continue;
+            if ((r.left + r.right) / 2 < mid) leftEnd = Math.max(leftEnd, r.right);
+            else rightStart = Math.min(rightStart, r.left);
+        }
+        /* 小签是居中的，能用的不是「空隙总宽」，而是中线到两侧里近的那一边 × 2；
+           边框允许压 10px（正文有 14px 内边距，压不到字） */
+        const near = Math.floor(Math.min(mid - leftEnd, rightStart - mid));
+        const room = (near + 10) * 2;
+        const squeezed = fullW > room;
+        ribbonEl.classList.toggle('fr-compact', squeezed);
+        ribbonEl.setAttribute('data-fr-fit', fullW + '/' + (isFinite(room) ? room : 'x'));
+    }
     function updateSealUI() {
         if (!visitBtn || !ribbonEl) return;
         /* 大吉才开背景流光，其他签当天不亮（挂元素自己身上，body 的 class 会被主题覆写） */
@@ -7833,6 +8084,9 @@ const rawData = [
         if (seal) {
             ribbonEl.innerHTML = `<span class="fr-seal">${seal.level}</span><span class="fr-txt">今日宜 ${seal.yi.join(' · ')}</span><span class="fr-yi">翻回来看 ↗</span>`;
             ribbonEl.classList.add('show');
+            /* 收成两个字时正文看不见，留个悬停提示 */
+            ribbonEl.title = '今日宜 ' + seal.yi.join(' · ') + ' · 点开看今天这道菜';
+            fitRibbon();
         } else {
             ribbonEl.classList.remove('show');
             ribbonEl.innerHTML = '';
@@ -8198,6 +8452,21 @@ const rawData = [
     updateSealUI();
 
     renderPublishers();
+    window.addEventListener('resize', scheduleFitRibbon);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(scheduleFitRibbon); }
+    window.addEventListener('load', scheduleFitRibbon);
+    /* 导航栏自身宽度变了（滚动条出现/消失、侧栏收合）也补一拍 */
+    if (window.ResizeObserver) {
+        new ResizeObserver(function () {
+            const nav = ribbonEl && ribbonEl.closest('.navbar');
+            if (!nav) return;
+            const w = nav.clientWidth;
+            if (w === ribbonNavW) return;
+            ribbonNavW = w;
+            scheduleFitRibbon();
+        }).observe(document.querySelector('.navbar'));
+    }
+
     renderMobileChips();
 
     renderSidebar();
@@ -10829,7 +11098,7 @@ body.eye .receipt-foot { color: #526246; }
         .navbar .open-sign, .navbar .on-pill,
         .navbar .fortune-ribbon .fr-yi { white-space: nowrap; flex-shrink: 0; }
         @media (max-width: 1700px) {
-            .navbar .fortune-ribbon { flex: 0 1 auto; min-width: 0; max-width: 285px; font-size: 0.74rem; }
+            .navbar .fortune-ribbon { flex: 0 1 auto; min-width: 0; max-width: min(620px, 46vw); font-size: 0.74rem; }
             .navbar .fortune-ribbon .fr-txt { overflow: hidden; text-overflow: ellipsis; }
         }
 
@@ -12368,48 +12637,79 @@ img.c72-ph.c72-fail{ animation:none !important; }
 <script id="v405-logfoldjs">
 (function () {
   function ready() {
-    var panel = document.getElementById('panel-log');
+    var panel = document.getElementById("panel-log");
     if (!panel || panel.__c72logfold) return;
-    var blocks = [].slice.call(panel.querySelectorAll('.log-block'));
+    var blocks = [].slice.call(panel.querySelectorAll(".log-block"));
     if (!blocks.length) return;
     panel.__c72logfold = 1;
 
-    var bar = document.createElement('div');
-    bar.className = 'log-toolbar';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'log-all';
+    var bar = document.createElement("div");
+    bar.className = "log-toolbar";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "log-all";
     btn.innerHTML = '<span class="log-all-ico" aria-hidden="true">▾</span><span class="log-all-txt">全部展开</span>';
 
     function sync() {
-      var allOpen = blocks.every(function (b) { return b.classList.contains('is-open'); });
-      btn.classList.toggle('is-all-open', allOpen);
-      btn.querySelector('.log-all-txt').textContent = allOpen ? '全部收起' : '全部展开';
-      btn.setAttribute('aria-label', allOpen ? '收起全部更新日志' : '展开全部更新日志');
+      var allOpen = blocks.every(function (b) { return b.classList.contains("is-open"); });
+      btn.classList.toggle("is-all-open", allOpen);
+      btn.querySelector(".log-all-txt").textContent = allOpen ? "全部收起" : "全部展开";
+      btn.setAttribute("aria-label", allOpen ? "收起全部更新日志" : "展开全部更新日志");
     }
 
     blocks.forEach(function (b) {
-      var head = b.querySelector('.log-head');
+      var head = b.querySelector(".log-head");
       if (!head) return;
-      var caret = document.createElement('span');
-      caret.className = 'log-caret';
-      caret.setAttribute('aria-hidden', 'true');
-      caret.textContent = '▾';
+
+      // 标题行右侧那颗小三角，v4.05 起就有，照旧保留
+      var caret = document.createElement("span");
+      caret.className = "log-caret";
+      caret.setAttribute("aria-hidden", "true");
+      caret.textContent = "▾";
       head.appendChild(caret);
-      head.setAttribute('role', 'button');
-      head.setAttribute('tabindex', '0');
-      head.setAttribute('aria-expanded', 'false');
+
+      head.setAttribute("role", "button");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
+
+      // v4.15：写了正文的条目（现在的 v1.2.6），正文后面再挂一颗圆形小三角
+      var brief = b.querySelector(".log-brief");
+      var inlineBtn = null;
+      if (brief) {
+        inlineBtn = document.createElement("button");
+        inlineBtn.type = "button";
+        inlineBtn.className = "log-brief-toggle";
+        inlineBtn.tabIndex = -1;
+        inlineBtn.setAttribute("aria-hidden", "true");
+        inlineBtn.textContent = "▾";
+        brief.appendChild(inlineBtn);
+      }
 
       function toggle(force) {
-        var open = (force === undefined) ? !b.classList.contains('is-open') : !!force;
-        b.classList.toggle('is-open', open);
-        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var open = (force === undefined) ? !b.classList.contains("is-open") : !!force;
+        b.classList.toggle("is-open", open);
+        head.setAttribute("aria-expanded", open ? "true" : "false");
         sync();
       }
 
-      head.addEventListener('click', function () { toggle(); });
-      head.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      if (inlineBtn) {
+        inlineBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggle();
+        });
+      }
+      if (brief) {
+        brief.addEventListener("click", function (e) {
+          if (inlineBtn && e.target === inlineBtn) return;
+          toggle();
+        });
+      }
+      head.addEventListener("click", function (e) {
+        if (inlineBtn && e.target === inlineBtn) return;
+        toggle();
+      });
+      head.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
           e.preventDefault();
           toggle();
         }
@@ -12417,20 +12717,21 @@ img.c72-ph.c72-fail{ animation:none !important; }
       b.__toggle = toggle;
     });
 
-    btn.addEventListener('click', function () {
-      var allOpen = blocks.every(function (b) { return b.classList.contains('is-open'); });
+    btn.addEventListener("click", function () {
+      var allOpen = blocks.every(function (b) { return b.classList.contains("is-open"); });
       blocks.forEach(function (b) { if (b.__toggle) b.__toggle(!allOpen); });
       sync();
     });
 
     bar.appendChild(btn);
     panel.insertBefore(bar, panel.firstChild);
-    // 打开面板时默认只展开最新一条，其余保持折起
-    if (blocks[0].__toggle) blocks[0].__toggle(true);
+    // 打开面板时默认只展开最新一条；带 data-collapse 的保持收起，只露一句话
+    var fb = blocks[0];
+    if (fb && fb.__toggle && !fb.hasAttribute("data-collapse")) fb.__toggle(true);
     sync();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
   else ready();
 })();
 </script>
