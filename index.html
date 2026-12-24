@@ -163,6 +163,33 @@
 <!DOCTYPE html>
 <!--
   ===========================================================================
+  C-72 自助馆 · v4.27（2026-12-24）· 对外 v1.3.0 上线
+  基线：v4.26（8 款新游已入库）· 对外 v1.2.9 → v1.3.0
+  1. 新增站内日志块 #log-v130（v1.3.0 2026-12-24，三条：6 款二游 / 奇遇动物城 / 神缺席），
+     不带 data-collapse；原 #log-v129 补 data-collapse="1"，默认收起。
+  2. v424-autolog 的 VER 由 1.2.9 改为 1.3.0，老访客进站会弹这一次的新日志；
+     首次访问仍是「欢迎窗 → 新手引导」走完再弹，只展开最新一条。
+  3. 数据与图片沿用 v4.26：176 款（未上线 44 / 在营 131），本轮不动游戏数据。
+  ===========================================================================
+ -->
+
+<!--
+  ===========================================================================
+  C-72 自助馆 · v4.26（2026-12-24）· 新收录 8 款未上线新游
+  基线：v4.25（对外 v1.2.9）· 本地未发布
+  1. 收录《元夜十二谈》《星溯》《奇遇动物城》《无限速》《叙世沙》《望月》《湍流》《神缺席》，
+     均为国产、均确认站内此前未收录；《奇遇动物城》记「非二游」，《神缺席》记「独游」，
+     其余 6 款记「二游」。
+  2. 图标：前 6 款取自各自 TapTap 应用图标（512×512）；《神缺席》取自官方 KV 角色特写。
+     海报：TapTap 官方 KV/首图裁 16:9 后 760×428；《神缺席》用官方 1200×630 KV 裁除右侧
+     水印后 760×428。《湍流》尚无官方图，暂用站内 iconTile 兜底、无海报。均为 JPEG q90。
+  3. 卡片数 168 → 176；未上线 36 → 44；二游 42、独游 85、其他 46。本轮只改本地，未动线上、
+     未加对外版本号与站内日志。
+  ===========================================================================
+ -->
+
+<!--
+  ===========================================================================
   C-72 自助馆 · v4.25（2026-12-24）· 更新日志 v1.2.9 · 站内信息复核
   基线：v4.24 · 对外版本 v1.2.8 → v1.2.9
   1. 二游「最新版本」刷新 16 条（原神 7.3、鸣潮 4.0、星铁 4.8、重返 1999 4.0、
@@ -5008,7 +5035,19 @@ body.eye .modal-main .cta-tab:hover {
             </div>
 
                     <div class="notice-panel" id="panel-log" hidden>
-                                                                <div class="log-block" id="log-v129">
+                                                                <div class="log-block" id="log-v130">
+                                                                    <div class="log-head">
+                                                                        <span class="log-ver">v1.3.0</span>
+                                                                        <span class="log-date">2026-12-24</span>
+                                                                    </div>
+                                                                    <div class="log-brief">新收录 8 款新游</div>
+                                                                    <ul class="log-list">
+                                                                        <li>新增 6 款二次元新游：《元夜十二谈》《星溯》《无限速》《叙世沙》《望月》《湍流》，都还没上线，点开能看各家的首曝和测试进度。</li>
+                                                                        <li>新增《奇遇动物城》：莉莉丝的都市生活模拟，「兔然测试」正在招募，12-24 到 2027-01-15。</li>
+                                                                        <li>新增《神缺席》：女性向文字冒险，信仰与憎恶双计数的卡牌战，2027 年上 EA。</li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="log-block" id="log-v129" data-collapse="1">
                                                                     <div class="log-head">
                                                                         <span class="log-ver">v1.2.9</span>
                                                                         <span class="log-date">2026-12-24</span>
@@ -5607,6 +5646,13 @@ body.eye .modal-main .cta-tab:hover {
     */
     /* 官方图标：国区 App Store 官方应用图标 / 官网 icon，base64 内嵌，离线可用 */
     const ICONS = {
+"元夜十二谈":"assets/img/81ad2bb09f.webp",
+"星溯":"assets/img/582f1c10a9.webp",
+"奇遇动物城":"assets/img/f77e4137de.webp",
+"无限速":"assets/img/266e83745b.webp",
+"叙世沙":"assets/img/f583bde10c.webp",
+"望月":"assets/img/49a0373c67.webp",
+"神缺席":"assets/img/b6f0848552.webp",
 "定海":"assets/img/14ef302c97.webp",
 "白银之城":"assets/img/ffa2a852df.webp",
 "虚环":"assets/img/3aa6c10158.webp",
@@ -5616,6 +5662,13 @@ body.eye .modal-main .cta-tab:hover {
 
     /* 弹窗海报：官方商店主视觉 / 官网主视觉，base64 内嵌，离线可用 */
     const POSTERS = {
+"元夜十二谈":"assets/img/f7b3e89417.webp",
+"星溯":"assets/img/4de53132c9.webp",
+"奇遇动物城":"assets/img/e2dad28066.webp",
+"无限速":"assets/img/78a9136e9e.webp",
+"叙世沙":"assets/img/11d372b6f0.webp",
+"望月":"assets/img/34a625e0b0.webp",
+"神缺席":"assets/img/06d2b298bd.webp",
 "定海":"assets/img/2cb77b9ae0.webp",
 "白银之城":"assets/img/607dee3d90.webp",
 "虚环":"assets/img/c7c6f15a9d.webp",
@@ -5848,6 +5901,15 @@ const rawData = [
                 { name: "烽火十四", dev: "烽火工作室", cat: "独立", status: "未上线", date: "", dateText: "待定", tags: ["射击", "剧情", "独立游戏"], intro: "抗战题材单机剧情射击，1931 到 1945 十四年，线性战役讲小人物眼里的战场。", link: "https://store.steampowered.com/app/4228810/", platform: "PC", note: "2026-12-04 公开 12 分钟实机（夜袭阳明堡、南京保卫战）；Steam 商店页写「即将宣布」，暂无确切发售日。" },
                 { name: "虚环", dev: "腾讯 CDD", cat: "二游", status: "未上线", date: "", dateText: "满月回测试进行中，12-24 10:00 开测至 2027-01-22", tags: ["策略", "养成"], intro: "腾讯 CDD 做的 V 圈题材，把虚拟主播丢进平行世界当战斗偶像，养成战队打回合制演出战；角色不设抽卡，只卖外观，收入跟主播分成。", link: "https://vo.qq.com/", platform: "PC / iOS / Android", note: "官方口径预计 2027 年上线；首测「初见回」3-24 跑完，二测「满月回」12-24 10:00 开测至 2027-01-22，PC + 移动互通。" },
         { name: "定海", dev: "杰仕登", cat: "非二游", status: "已上线", date: "2026-12-03", tags: ["类 Rogue","动作角色扮演"], intro: "山海经＋大禹治水题材的 ARPG 加 Roguelike，双手双武器来回切，边打边攒流派，死一次就重开一轮再变强。", link: "https://store.steampowered.com/app/4542740/", platform: "PC（Steam，¥68）", note: "杰仕登第一款自研，2026-12-03 发售，首周九折；Demo（v0.45.51.109 及以后通关）存档可继承到正式版。" },
+
+        { name: "元夜十二谈", dev: "游卡网络", cat: "二游", status: "未上线", date: "", dateText: "2026-03-03 首曝，多平台预约中", tags: ["策略角色扮演","箱庭探索","志怪"], intro: "游卡的志怪民俗新作：十二轮转、月碎傩生，3D 箱庭里边解谜边打策略战，把中式志怪搬进 RPG。", link: "https://www.taptap.cn/app/808743", platform: "多平台（iOS / Android / PC，待官方公布）", new: true, note: "2026-03-03 首曝 PV 并开启多平台预约；游卡网络（《三国杀》厂商）自研。" },
+        { name: "星溯", dev: "南棠羽网络", cat: "二游", status: "未上线", date: "", dateText: "2026-10-23 首曝，已开启预约", tags: ["动作","ARPG","箱庭","二次元"], intro: "成都百人团队的二次元箱庭动作 ARPG：削韧、弹反、极限闪避都在，弹反和技能共用技能点，得算着打。", link: "https://www.taptap.cn/app/971266", platform: "iOS / Android", new: true, note: "2026-10-23 首曝 PV 与两段 BOSS 实机（遗迹指挥官、冰晶兽）；制作人肖健文（蛋蛋），项目自 2022 年起在做。" },
+        { name: "奇遇动物城", dev: "莉莉丝 · 猫爪拿铁工作室", cat: "非二游", status: "未上线", date: "", dateText: "「兔然测试」招募中，12-24 至 2027-01-15", tags: ["模拟生活","动物","休闲"], intro: "动物和人混住的一座城，过日子、交朋友、慢慢把城市养起来，主打轻松的生活模拟。", link: "https://www.taptap.cn/app/904033", platform: "iOS / Android / PC", new: true, note: "2026-09-24 首曝；「兔然测试」报名 12-24 10:00 至 2027-01-15 23:59，测试 2027-01-21 10:00 开启，限量删档、不计费。" },
+        { name: "无限速", dev: "虹吸工作室", cat: "二游", status: "未上线", date: "", dateText: "2026-12-07 首曝，预约中", tags: ["赛车","角色扮演","二次元"], intro: "二次元赛车 RPG：引擎少女组队竞速，剧情和养成挂在赛道上，不只是跑圈。", link: "https://gt.siphongames.cn/", platform: "PC / iOS / Android", new: true, note: "上海虹吸工作室（Siphon Game Studio）研发，成员含《少女前线》《云图计划》前开发者；2026-12-07 首曝连同实机放出，首批角色蕾娜、希露德、艾米尔。" },
+        { name: "叙世沙", dev: "Pawphet Team（喵卜先知）", cat: "二游", status: "未上线", date: "", dateText: "「起笔测试」招募中；官方口径 2027 年上线", tags: ["卡牌","Roguelike","策略","西幻"], intro: "高奇幻西幻题材的构筑卡牌 RPG：三人小队、自己搭卡组，边肉鸽探索边捡牌，还带轻度非同步 PVP。", link: "https://www.taptap.cn/app/991552", platform: "PC / 移动端（基本免费）", new: true, note: "初创团队 Pawphet Team 研发、奥萌尼（NYOTA GAMES）发行；2026-12-19 11:00 首曝概念 PV 并开「起笔测试」招募，PV 当日 B 站数小时破百万播放。" },
+        { name: "望月", dev: "诗悦网络 · 星辰工作室", cat: "二游", status: "未上线", date: "", dateText: "重做后已公开试玩，未定档", tags: ["开放世界","都市","捉宠","二次元"], intro: "中国都市开放世界捉宠 RPG：天月市里跟月灵搭伙，净化月灵、经营城市、改装载具都塞进都市日常。", link: "https://www.taptap.cn/app/735263", platform: "iOS / Android / PC（待定）", new: true, note: "2025 年初首测后做了 15 个月重做，2026-06 端午线下试玩、07-09 发玩法 PV；2026-09-20 执行制作人华韬辞任，改由星辰工作室负责人宗寰带队。" },
+        { name: "湍流", dev: "鹰角网络", cat: "二游", status: "未上线", date: "", dateText: "未官宣；12-21 流出实机", tags: ["搜打撤","动作","多人"], intro: "鹰角在研的近战搜打撤：小队进图搜刮、打一场再撤，干员界面和 Boss 战都在，官方还没正式开口。", link: "https://www.hypergryph.com/", platform: "PC（未公布）", new: true, note: "前身《黑茧》，鹰角招聘代号 DI11；2026-10 被曝，2026-12-21 B 站流出干员界面 UI 与实战演示，尚无官方 PV 与上线时间。" },
+        { name: "神缺席", dev: "神缺席官方（独立团队）", cat: "独游", status: "未上线", date: "", dateText: "Steam 测试 9-10 月已跑；官方口径 2027 年 EA", tags: ["女性向","文字冒险","卡牌","养成"], intro: "女性向文字冒险：你是缺席几百年的女神，回来时记忆全无，人类的祈祷已经变成哀求与诅咒；信徒越多战力越强，也越容易养出狂信。", link: "https://store.steampowered.com/app/5842450/", platform: "PC（Steam）", new: true, note: "国产独立团队作品，2026 WePlay（11-21/22 上海）线下可玩；战斗是「信仰 / 憎恶」双计数卡牌，另有重建废城的沙盒经营层，2027 年发售 EA。" },
     ];
 
     /* 万一某个游戏拿不到官方图标：画一个 App 图标样式的圆角方块兜底，颜色跟着分区走 */
@@ -12933,7 +12995,7 @@ img.c72-ph.c72-fail{ animation:none !important; }
 <script id="v424-autolog">
 /* v4.24：有新版本时进站自动弹更新日志；首次造访等新手引导走完再弹 */
 (function () {
-  var VER = '1.2.9';
+  var VER = '1.3.0';
   var KEY = 'c72_seen_log';
   var TKEY = 'c72_tour_1';
   var done = false;
